@@ -351,9 +351,10 @@
 <body>
   <div class="toolbar">
     <div class="tb-left">
-      <span class="tb-label">定向简历版本切换：</span>
-      <button id="btn-intern" class="mode-btn active" onclick="setMode('intern')">版本 A · 重庆棪古园林（园林设计实习生）</button>
-      <button id="btn-freelance" class="mode-btn" onclick="setMode('freelance')">版本 B · 景观设计师（线上画图 / 独立全案）</button>
+      <span class="tb-label">简历版本切换：</span>
+      <button id="btn-general" class="mode-btn active" onclick="setMode('general')">通用版 · 风景园林/景观设计</button>
+      <button id="btn-intern" class="mode-btn" onclick="setMode('intern')">定向 A · 重庆棪古园林（实习生）</button>
+      <button id="btn-freelance" class="mode-btn" onclick="setMode('freelance')">定向 B · 景观设计师（线上画图）</button>
     </div>
     <div class="tb-right">
       <a class="tb-link" href="index.html">← 返回作品集主页</a>
@@ -445,6 +446,49 @@
 
   <script>
     const DATA = {
+      general: {
+        title: '王诚俊_风景园林设计_通用简历',
+        intent: '求职意向：风景园林设计师 / 景观设计助理·实习生',
+        summary: '<strong>风景园林专业全日制本科</strong>，具备从前期场地解析到成品交付的全流程实战能力。熟练运用 <strong>AutoCAD、SketchUp（SU）、Lumion / Blender</strong> 及 <strong>A0/A3 专业展板排版</strong>，覆盖<strong>公共滨水开放空间、私家别墅庭院（多风格）与新中式建筑单体</strong>三大业态。注重“科学推导与工程落地并重”，熟悉高程竖向分析、海绵生态、被动式微气候节能及工程造价估算，思维清晰、学习力强、出图规范高效。',
+        skills: [
+          '<strong>AutoCAD 工程制图：</strong>精通原始测绘 DWG 高程/红线套绘，规范分层绘制 1:100–1:500 总平、各层建筑平面及平立剖详图（累计 5 套标准 DXF/DWG、12,996 矢量图元）。',
+          '<strong>SketchUp (SU) 三维建模：</strong>熟练 1:1 建筑与山地景观精细建模，掌握 <strong>SU Ruby 脚本</strong>批量建组赋层与日照阴影实测，支持导出 <code>.dae/.glb</code> 无缝对接 Lumion / D5 / Blender 渲染。',
+          '<strong>展板排版与视觉传达：</strong>精通 A0 竞赛级双联展板、A3 深化汇报展板及完整图文说明书制作，擅长彩色总平面精绘与分区/流线/海绵/夜景/植物等专项图谱可视化。',
+          '<strong>场地分析与落地能力：</strong>熟悉重庆等山地地形高差处理、海绵城市策略、乡土植物配置、无障碍流线设计及分项工程量与造价预算编制，兼顾设计美感与可实施性。'
+        ],
+        projects: [
+          {
+            name: '《山湖叠韵 · 洄澜书境》山地校园滨水开放空间景观设计',
+            badge: '公共滨水景观 · A0 双联展板',
+            meta: '10,773.85 ㎡ · 9.94 m 高差 · 独立完成',
+            bullets: [
+              '<strong>测绘解析与分层 CAD 总平：</strong>解析原始测绘 DWG 中 159 个实测高程点，构建“一湖、一环、双心、四区、八景”空间格局，完成 1:500 规范分层 CAD 总平（7,774 图元 / 85 图层），陆地绿化率达 <strong>65.1%</strong>、综合蓝绿率 <strong>81.7%</strong>。',
+              '<strong>海绵生态与十大专项图谱：</strong>化东北角 2.7 m 负高差低谷为三级青石溢流跌水与净水湿地；独立输出 10 张专项分析图（总平/分区/节点/慢行流线/海绵生态/地形视线/材质铺装/防眩夜景/乡土植物/竖向剖立面）。',
+              '<strong>三维渲染与 A0 印刷展板：</strong>搭建真实 9.94 m 地形三维模型并输出整体鸟瞰及 3 处节点透视，完成 2 张 A0（1189×841 mm）印刷级展板及技术经济指标说明书。'
+            ]
+          },
+          {
+            name: '富源高海拔半山私家别墅园林景观设计（新中式 / 法式古典双风格）',
+            badge: '私家园林双风格 · 微气候 + 预算',
+            meta: '738.57 ㎡ · CAD + SU + Lumion · 独立完成',
+            bullets: [
+              '<strong>同场地双风格精准驾驭：</strong>1:1 毫米级套绘原始测绘 DWG，针对海拔 2,080 m“无采暖/无空调”与多代同堂需求，独立深化<strong>新中式自然山居</strong>与<strong>法式古典对称庄园</strong>两套全案，实现重力引泉水景、西北隐蔽茶座、三合一主仆分流及 30 秒双出口应急逃生环路。',
+              '<strong>SU 参数化建模与工程预算：</strong>编写 2 套 SketchUp Ruby 脚本实现一键 1:1 分层建模并导出 Lumion 12 对接底模与实时日照漫游模型；编制 7 大分项工程造价清单（预算余额 524 万，精准控价 <strong>288 万 / 312 万</strong>），交付 6 张 A3 深化展板。'
+            ]
+          },
+          {
+            name: '《曲水茶院》新中式临湖茶室建筑与水庭院设计',
+            badge: '建筑平立剖 · SU 1:1 精细建模',
+            meta: '487.50 ㎡ · 两层 74 座 · 1:100 独立完成',
+            bullets: [
+              '<strong>平立剖严格投影对位：</strong>独立绘制 1:100 一二层平面、90×90 m 总图、南/东立面及 1-1/2-2 剖面 CAD 底图（17 个国标图层，含轴网、柱网、门窗与三道尺寸链），统筹四级亲水标高过渡与 7.2 m 通高表演厅及露天竹影水庭。',
+              '<strong>建筑三维建模与实景表现：</strong>构建 43 构件组 1:1 建筑三维模型（24,618 三角面，含 1:3.5 双坡屋面与木构梁架），输出东南临湖主视角、室内表演厅、西侧林荫入口 3 张高品质实景效果图。'
+            ]
+          }
+        ],
+        footer: '<div><strong>自我评价：</strong>专业基础扎实、逻辑条理清晰，习惯以规范 CAD 图层、精准数据推导与可视化三维模型支撑方案落地；执行力与团队协作意识强，能够快速融入设计团队，胜任方案深化、施工图制图、三维表现及展板排版工作。</div>'
+      },
+
       intern: {
         title: '王诚俊_简历_园林设计实习生（重庆棪古园林）',
         intent: '求职意向：园林设计实习生（私家园林 · 施工图 · 预算）',
@@ -533,10 +577,12 @@
     };
 
     function setMode(mode) {
-      const d = DATA[mode] || DATA.intern;
+      const m = DATA[mode] ? mode : 'general';
+      const d = DATA[m];
       document.title = d.title;
-      document.getElementById('btn-intern').classList.toggle('active', mode === 'intern');
-      document.getElementById('btn-freelance').classList.toggle('active', mode === 'freelance');
+      document.getElementById('btn-general').classList.toggle('active', m === 'general');
+      document.getElementById('btn-intern').classList.toggle('active', m === 'intern');
+      document.getElementById('btn-freelance').classList.toggle('active', m === 'freelance');
 
       document.getElementById('r-intent').textContent = d.intent;
       document.getElementById('r-summary').innerHTML = d.summary;
@@ -554,7 +600,8 @@
     }
 
     const params = new URLSearchParams(window.location.search);
-    setMode(params.get('mode') === 'freelance' ? 'freelance' : 'intern');
+    const reqMode = params.get('mode');
+    setMode(DATA[reqMode] ? reqMode : 'general');
   </script>
 </body>
 </html>
