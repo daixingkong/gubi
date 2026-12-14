@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王诚俊 · 风景园林求职简历</title>
+  <style>
+    :root {
+      --ink: #161b22;
+      --ink-2: #333c48;
+      --muted: #5c6674;
+      --accent: #1d3545;
+      --bronze: #a87634;
+      --border: #d9dde2;
+      --soft: #f5f6f8;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e9ecf0;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Control Bar (Screen Only) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0f1722;
+      color: #f8fafc;
+      padding: 11px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #233348;
+    }
+    .tb-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tb-label { font-size: 12.5px; color: #94a3b8; font-weight: 600; }
+    .mode-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1px solid #334863;
+      background: #182638;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mode-btn:hover { border-color: #d6a96a; color: #fff; }
+    .mode-btn.active { background: #c69249; border-color: #c69249; color: #0f1722; }
+    .tb-right { display: flex; align-items: center; gap: 8px; }
+    .tb-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 6px;
+      text-decoration: none;
+      border: 1px solid #334863;
+      color: #e2e8f0;
+      background: transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tb-link:hover { background: #1e3147; }
+    .tb-link.primary { background: #38bdf8; border-color: #38bdf8; color: #091019; }
+
+    /* A4 Sheet Canvas */
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 20px auto;
+      background: var(--paper);
+      padding: 13mm 14.5mm 12mm;
+      box-shadow: 0 12px 36px rgba(15, 23, 34, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 9.5px;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .r-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 9px;
+      border-bottom: 2px solid var(--accent);
+    }
+    .r-name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .r-name {
+      margin: 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--accent);
+      line-height: 1.15;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .r-intent {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bronze);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .r-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+      margin-top: 6px;
+      font-size: 10.6px;
+      color: var(--ink-2);
+    }
+    .r-contacts span { white-space: nowrap; }
+    .r-contacts b { color: var(--accent); font-weight: 600; }
+
+    .portfolio-box {
+      flex-shrink: 0;
+      background: #0f1722;
+      color: #f8fafc;
+      padding: 7px 11px;
+      border-radius: 6px;
+      border-left: 3.5px solid #c69249;
+      text-align: left;
+      max-width: 245px;
+    }
+    .portfolio-box .pb-kicker {
+      font-size: 9px;
+      letter-spacing: 0.8px;
+      color: #d6a96a;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .portfolio-box a {
+      display: block;
+      color: #7dd3fc;
+      font-family: Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-decoration: none;
+      margin: 2px 0;
+    }
+    .portfolio-box .pb-sub {
+      font-size: 9px;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+
+    /* Section Styling */
+    .r-sec { display: flex; flex-direction: column; gap: 5px; }
+    .r-sec-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.8px;
+      padding-bottom: 3.5px;
+      border-bottom: 1px solid var(--border);
+    }
+    .r-sec-title::before {
+      content: "";
+      width: 3.5px;
+      height: 12.5px;
+      background: var(--bronze);
+      border-radius: 1px;
+    }
+    .r-sec-title small {
+      font-family: Consolas, monospace;
+      font-size: 9.2px;
+      font-weight: 600;
+      color: #8b95a3;
+      letter-spacing: 1px;
+      margin-left: auto;
+    }
+
+    /* Summary Strip */
+    .summary-text {
+      margin: 0;
+      font-size: 10.5px;
+      line-height: 1.58;
+      color: var(--ink-2);
+      background: var(--soft);
+      padding: 6.5px 10px;
+      border-radius: 5px;
+      border-left: 2.5px solid var(--accent);
+    }
+    .summary-text strong { color: var(--ink); }
+
+    /* Education */
+    .edu-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11px;
+    }
+    .edu-row strong { font-size: 11.8px; color: var(--ink); }
+    .edu-sub { font-size: 10.2px; color: var(--muted); margin-top: 2px; line-height: 1.48; }
+
+    /* Skills 2-col compact grid */
+    .skills-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      font-size: 10.3px;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+    .skill-item {
+      padding: 4.5px 8px;
+      background: #fafbfc;
+      border: 1px solid #e6e9ee;
+      border-radius: 4px;
+    }
+    .skill-item strong { color: var(--accent); display: inline; }
+
+    /* Projects */
+    .proj-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding-bottom: 6.5px;
+      border-bottom: 1px dashed #e1e5eb;
+    }
+    .proj-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .proj-name {
+      font-size: 11.6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .proj-name .badge {
+      display: inline-block;
+      font-size: 9.2px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background: rgba(29, 53, 69, 0.1);
+      color: var(--accent);
+      margin-left: 6px;
+      vertical-align: 1px;
+    }
+    .proj-meta {
+      font-family: Consolas, monospace;
+      font-size: 9.8px;
+      color: var(--bronze);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .proj-ul {
+      margin: 0;
+      padding-left: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+    }
+    .proj-ul li {
+      font-size: 10.3px;
+      line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .proj-ul li strong { color: var(--ink); }
+
+    /* Visual Portfolio Strip inside Resume */
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .thumb-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .thumb-card img {
+      width: 100%;
+      height: 64px;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-card span {
+      display: block;
+      font-size: 8.6px;
+      font-weight: 600;
+      color: var(--ink-2);
+      padding: 2.5px 5px;
+      background: #f8f9fb;
+      border-top: 1px solid #eaedf2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Bottom Self-Evaluation */
+    .footer-note {
+      margin-top: auto;
+      font-size: 10px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      background: var(--soft);
+      padding: 6px 9px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-note strong { color: var(--accent); }
+
+    @media print {
+      @page { size: A4 portrait; margin: 0; }
+      html, body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="tb-left">
+      <span class="tb-label">定向简历版本切换：</span>
+      <button id="btn-intern" class="mode-btn active" onclick="setMode('intern')">版本 A · 重庆棪古园林（园林设计实习生）</button>
+      <button id="btn-freelance" class="mode-btn" onclick="setMode('freelance')">版本 B · 景观设计师（线上画图 / 独立全案）</button>
+    </div>
+    <div class="tb-right">
+      <a class="tb-link" href="index.html">← 返回作品集主页</a>
+      <button class="tb-link primary" onclick="window.print()">🖨 导出单页 A4 PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet" id="resume-sheet">
+    <!-- Header -->
+    <header class="r-header">
+      <div>
+        <div class="r-name-row">
+          <h1 class="r-name">王诚俊</h1>
+          <span class="r-intent" id="r-intent">求职意向：园林设计实习生（重庆·大学城）</span>
+        </div>
+        <div class="r-contacts">
+          <span><b>院校专业：</b>重庆人文科技学院 · 风景园林（本科）</span>
+          <span><b>电话：</b>173-4326-6404</span>
+          <span><b>邮箱：</b>3536652851@qq.com</span>
+          <span><b>现居地：</b>重庆</span>
+        </div>
+      </div>
+
+      <div class="portfolio-box">
+        <div class="pb-kicker">交互式在线作品集 · 点击直达</div>
+        <a href="https://daixingkong.github.io/gubi/" target="_blank">daixingkong.github.io/gubi/</a>
+        <div class="pb-sub">含 5 套 CAD 矢量蓝图 · 3 套 1:1 SU 实时 3D 模型 · 8 张 A0/A3 展板（支持 400% 缩放）</div>
+      </div>
+    </header>
+
+    <!-- Core Advantage / Profile -->
+    <section class="r-sec">
+      <div class="r-sec-title">核心优势与岗位适配 <small>PROFILE &amp; HIGHLIGHTS</small></div>
+      <p class="summary-text" id="r-summary"></p>
+    </section>
+
+    <!-- Education -->
+    <section class="r-sec">
+      <div class="r-sec-title">教育背景 <small>EDUCATION</small></div>
+      <div>
+        <div class="edu-row">
+          <strong>重庆人文科技学院 · 风景园林专业（全日制本科）</strong>
+          <span style="font-size:10.5px;color:var(--muted);">重庆</span>
+        </div>
+        <div class="edu-sub">
+          主修课程：园林规划设计、公共开放空间设计、私家庭院景观设计、风景园林建筑设计、园林工程与施工图制图、园林植物配置、计算机辅助设计（AutoCAD / SketchUp / 渲染与展板排版）。
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="r-sec">
+      <div class="r-sec-title">专业软件与全流程制图能力 <small>TECHNICAL SKILLS</small></div>
+      <div class="skills-list" id="r-skills"></div>
+    </section>
+
+    <!-- Core Projects -->
+    <section class="r-sec">
+      <div class="r-sec-title">核心园林与建筑设计项目经历 <small>SELECTED PROJECTS</small></div>
+      <div id="r-projects" style="display:flex;flex-direction:column;gap:7px;"></div>
+    </section>
+
+    <!-- Visual Proof Strip -->
+    <section class="r-sec">
+      <div class="r-sec-title">作品集实景与图纸速览（完整高清及 3D 交互请点击右上角链接） <small>PORTFOLIO PREVIEW</small></div>
+      <div class="thumb-strip">
+        <div class="thumb-card">
+          <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="私家别墅新中式总平" />
+          <span>私家雅墅·新中式总平 1:150</span>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/images/villa_fr/board_03_3d_views.jpg" alt="私家别墅法式3D模型" />
+          <span>私家雅墅·法式 SU 3D 实景</span>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/cad/cad_shui_plan.png" alt="滨水景观CAD蓝图" />
+          <span>滨水景观·CAD 分层总平 1:500</span>
+        </div>
+        <div class="thumb-card">
+          <img src="assets/images/chashi/render_01_lakeside.jpg" alt="曲水茶院实景透视" />
+          <span>曲水茶院·平立剖 + 实景渲染</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Availability -->
+    <div class="footer-note" id="r-footer"></div>
+  </main>
+
+  <script>
+    const DATA = {
+      intern: {
+        title: '王诚俊_简历_园林设计实习生（重庆棪古园林）',
+        intent: '求职意向：园林设计实习生（私家园林 · 施工图 · 预算）',
+        summary: '<strong>风景园林专业本科在读（重庆本地）</strong>，熟练掌握 <strong>AutoCAD、SketchUp（SU）、Lumion</strong> 及展板排版全流程，具备扎实的<strong>私家别墅园林设计能力</strong>、分层施工图/总平规范制图能力及<strong>分项工程造价与预算编制</strong>经验。逻辑清晰、执行力强，熟悉重庆山地地貌与乡土植物，可高效配合设计师与项目负责人完成现场踏勘、施工图深化、SU 建模渲染及预算资料整理。',
+        skills: [
+          '<strong>AutoCAD 工程制图：</strong>精通原始测绘 DWG 高程/红线套绘，规范分层绘制 1:100–1:500 总平、建筑平立剖及大样（累计 5 套标准 DXF/DWG、12,996 矢量图元）。',
+          '<strong>SketchUp (SU) &amp; Lumion：</strong>熟练 1:1 建筑与私家庭院三维建模、掌握 SU Ruby 脚本批量建组赋层，支持导出 <code>.dae</code> 无缝对接 Lumion 12 渲染及日照阴影校核。',
+          '<strong>私家园林与预算资料：</strong>具备独立完成私家别墅庭院功能分区、微气候推导、水景/茶亭小品深化及分项工程量清单与造价预算编制能力（精确控价至余额 55%）。',
+          '<strong>展板排版与协同交付：</strong>熟练输出 A0 / A3 印刷级汇报展板、十类专项分析图谱及图文设计说明书，沟通顺畅、改图响应快。'
+        ],
+        projects: [
+          {
+            name: '富源高海拔半山私家别墅园林景观设计（新中式 / 法式古典双风格）',
+            badge: '私家园林 · 含预算清单',
+            meta: '738.57 ㎡ · CAD + SU + Lumion + 预算',
+            bullets: [
+              '<strong>测绘套绘与双风格方案：</strong>1:1 毫米级套绘原始测绘 DWG，针对业主 5 人常住家庭（含老人与住家工人）及海拔 2080m“无采暖/无空调”需求，在同一场地独立深化<strong>新中式自然山居</strong>与<strong>法式古典对称庄园</strong>两套完整方案。',
+              '<strong>私家庭院落地细化：</strong>解决四大刚需——重力自流山泉水系替代高耗能泳池、西北隐蔽茶座小品、三合一无障碍主仆分流兼 30 秒双出口应急逃生环路、冬至 41° 采暖与夏季过风降温微气候体系。',
+              '<strong>SU/Lumion 建模与工程预算：</strong>完成 1:1 <code>.skp</code> 原生模型、Ruby 脚本及 <code>Lumion12_Base.dae</code> 渲染底模；编制 7 大分项工程量与造价估算表（预算余额 524 万，新中式控价 <strong>288 万</strong> / 法式控价 <strong>312 万</strong>），交付 6 张 A3 展板与 2 份深度说明书。'
+            ]
+          },
+          {
+            name: '《山湖叠韵 · 洄澜书境》重庆山地校园滨水开放空间设计',
+            badge: '重庆本土山地 · A0 双联展板',
+            meta: '10,773.85 ㎡ · 9.94 m 高差',
+            bullets: [
+              '<strong>重庆山地高程解析与 CAD 总平：</strong>解析原始测绘 DWG 中 159 个重庆实测高程点（CQGC），绘制 1:500 规范分层 CAD 总平（7,774 图元 / 85 图层），将东北角 2.7m 负高差低谷转化为三级青石溢流跌水与海绵净水湿地。',
+              '<strong>专项配置与重庆乡土植物：</strong>完成 10 张专项分析与配置图（含竖向剖立面、防滑花岗岩/重竹栈道材质铺装、3000K/4000K 防眩夜景照明及黄葛树/蓝花楹/乌桕/水杉等 92 株乡土乔木配置），陆地绿化率达 65.1%。',
+              '<strong>三维渲染与展板成品：</strong>基于真实 9.94m 地形构建三维场景并输出整体鸟瞰及 3 处节点透视图，排版输出 2 张 A0（1189×841mm）印刷级展板与技术经济指标文档。'
+            ]
+          },
+          {
+            name: '《曲水茶院》新中式临湖茶室建筑与庭院设计',
+            badge: '建筑平立剖 · SU 精细建模',
+            meta: '487.50 ㎡ · 两层 74 座 · 1:100',
+            bullets: [
+              '<strong>建筑平立剖规范制图：</strong>独立完成 1:100 一二层建筑平面、90×90m 总图、南/东立面及 1-1/2-2 剖面 CAD 底图（17 个国标图层，轴网/柱网/门窗/三道尺寸链与标高严格投影对位）。',
+              '<strong>三维建模与空间表现：</strong>构建 43 构件组 1:1 建筑三维模型（含 1:3.5 双坡屋面、7.2m 通高表演厅木构梁架与亲水木平台），并输出东南临湖、室内表演厅、西侧林荫入口 3 视角实景效果图。'
+            ]
+          }
+        ],
+        footer: '<div><strong>个人优势与到岗说明：</strong>身处重庆本地，可配合重庆大学城 10:00–18:00 坐班及项目现场踏勘；思维条理清晰、学习吸收快，习惯用规范图层与精确数据推进方案落地，期待加入重庆棪古园林团队！</div>'
+      },
+
+      freelance: {
+        title: '王诚俊_简历_景观设计师（线上画图全案）',
+        intent: '求职意向：景观设计师（线上画图 / 独立全案交付）',
+        summary: '<strong>风景园林专业本科背景，具备个人独立完成全案设计的成熟落地能力</strong>。可独立承接并高质量交付「<strong>场地测绘解析 → 各层平面 / 总平 / 立剖 CAD → SketchUp 1:1 建模 → 效果图表现（Lumion / Blender / D5 协同）→ A0/A3 展板与完整图文图册</strong>」全流程。覆盖公共滨水空间、中小型公共建筑、私家别墅双风格（新中式 / 法式古典）等多种业态，线上沟通高效、按节点准时交付。',
+        skills: [
+          '<strong>全流程独立全案：</strong>全部 4 项代表作均为个人独立完成，打通“分析推导 → 平面/立剖 CAD → SU 建模 → 效果图 → 展板图册”全链路，无需他人接力收尾。',
+          '<strong>AutoCAD 规范出图：</strong>熟练绘制总平面图、建筑各层平面、立面与剖面图（1:100–1:500），图层命名规范清晰，累计独立输出 5 套分层 DXF/DWG（12,996 矢量图元）。',
+          '<strong>SketchUp 高效建模与渲染：</strong>熟练 1:1 SU 建筑与景观建模，掌握 <strong>SU Ruby 脚本</strong>自动化建组赋层，大幅缩短改图与多方案比选周期；熟练对接 Lumion / D5 / Blender 输出高清鸟瞰与人视效果图。',
+          '<strong>专业展板与图册排版：</strong>精通 A0 竞赛展板、A3 汇报展板及完整设计说明图册排版，擅长彩色总平精绘与分区/流线/海绵/夜景/植物/微气候等专项图谱绘制。'
+        ],
+        projects: [
+          {
+            name: '《山湖叠韵 · 洄澜书境》公共滨水开放空间全案设计',
+            badge: '个人独立全案 · 10 专项图 + A0 展板',
+            meta: '10,773.85 ㎡ · 公共景观全流程',
+            bullets: [
+              '<strong>全套图纸独立交付：</strong>基于测绘 DWG（159 个高程点）独立完成 1:500 分层 CAD 总平（7,774 图元 / 85 图层）、10 张高清专项分析图（彩色总平、分区、八大节点、慢行流线、海绵生态、地形视线、材质铺装、夜景照明、植物配置、竖向剖立面）。',
+              '<strong>三维建模、效果图与展板图册：</strong>搭建真实 9.94m 山地三维模型并渲染整体鸟瞰 + 3 张核心节点透视图；完成 2 张 A0（1189×841mm）排版成品（含印刷级 PDF）及完整设计说明与技术经济指标图册。'
+            ]
+          },
+          {
+            name: '《曲水茶院》公共建筑各层平面、立剖面及三维全案设计',
+            badge: '各层平面 · 平立剖 · SU 模型 · 效果图',
+            meta: '487.50 ㎡ · 两层 · 1:100 全套',
+            bullets: [
+              '<strong>各层平面与立剖精准对位：</strong>独立完成 90×90m 总平、一层/二层建筑平面（柱网 21.6×15.6m、74 座空间精细落位）、南/东立面及 1-1/2-2 剖面 CAD 底图（2,806 矢量图元、标准国标图层），并配套交互式 SVG 查图工具。',
+              '<strong>SU 1:1 模型与多视角效果图：</strong>构建 43 构件组 1:1 建筑三维模型（24,618 三角面，输出 <code>.dae/.glb/.obj</code>），输出临湖主视角、两层通高表演厅室内、西侧林荫入口 3 张高品质实景效果图。'
+            ]
+          },
+          {
+            name: '富源半山雅墅景观双风格全案设计（新中式 + 法式古典庄园）',
+            badge: '同基地双风格 · SU Ruby 高效建模',
+            meta: '738.57 ㎡ × 2 套全案 · 6 张 A3 展板',
+            bullets: [
+              '<strong>多风格快速切换与全案输出：</strong>针对同一原始 DWG 测绘基地，独立完成「新中式自然山居」与「法式古典对称庄园」两套全案交付包，均包含 1:150 分层 CAD 总平、四宫格微气候/风格解析展板、多角度 3D 日照实测图及完整图文说明书图册。',
+              '<strong>参数化提效与实时校核：</strong>编写 2 套 SketchUp Ruby 脚本实现一键 1:1 分层建模，同步输出 <code>.skp / Lumion12_Base.dae / .glb</code> 及离线 WebGL2 交互式日照漫游模型，支持客户在线实时旋转审图。'
+            ]
+          }
+        ],
+        footer: '<div><strong>线上接单配合度：</strong>电脑配置与软件环境齐全（CAD / SU / 渲染 / 排版一站式交付），响应及时、理解需求准确，支持选择性接单并严格按约定工期交付源文件（DWG/SKP/PDF/高清成图）。</div>'
+      }
+    };
+
+    function setMode(mode) {
+      const d = DATA[mode] || DATA.intern;
+      document.title = d.title;
+      document.getElementById('btn-intern').classList.toggle('active', mode === 'intern');
+      document.getElementById('btn-freelance').classList.toggle('active', mode === 'freelance');
+
+      document.getElementById('r-intent').textContent = d.intent;
+      document.getElementById('r-summary').innerHTML = d.summary;
+      document.getElementById('r-skills').innerHTML = d.skills.map(s => `<div class="skill-item">${s}</div>`).join('');
+      document.getElementById('r-projects').innerHTML = d.projects.map(p => `
+        <article class="proj-item">
+          <div class="proj-head">
+            <div class="proj-name">${p.name}<span class="badge">${p.badge}</span></div>
+            <div class="proj-meta">${p.meta}</div>
+          </div>
+          <ul class="proj-ul">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        </article>
+      `).join('');
+      document.getElementById('r-footer').innerHTML = d.footer;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    setMode(params.get('mode') === 'freelance' ? 'freelance' : 'intern');
+  </script>
+</body>
+</html>
