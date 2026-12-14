@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>曲水茶院 · 柱网与各层平面方案图</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      padding: 0;
+    }
+    .room-poly { transition: opacity 0.15s ease, filter 0.15s ease; cursor: pointer; }
+    .room-poly:hover { filter: brightness(0.95); }
+    .tab-btn { transition: all 0.15s ease; cursor: pointer; }
+    svg text { user-select: none; }
+    /* Offline fallback if Tailwind CDN is unavailable */
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="wrap max-w-7xl mx-auto p-3 sm:p-5 space-y-4">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--primary)] text-[var(--primary-foreground)]">新中式现代园林</span>
+          <span class="text-xs text-[var(--muted-foreground)]">总建面 487.50 m² · 两层 · 室内 74 座</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-semibold mt-1 tracking-tight">「曲水茶院」建筑柱网与平面布局方案</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button id="btn-f1" onclick="setView('f1')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">一层平面 (±0.000)</button>
+        <button id="btn-f2" onclick="setView('f2')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">二层平面 (+3.600)</button>
+        <button id="btn-site" onclick="setView('site')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">总平落位 (90×90m)</button>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="panel flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs">
+      <div class="flex flex-wrap items-center gap-4">
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input id="chk-grid" type="checkbox" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>轴网与尺寸链</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input id="chk-furn" type="checkbox" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>家具与座位</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer">
+          <input id="chk-flow" type="checkbox" checked onchange="render()" class="accent-[var(--primary)]" />
+          <span>流线与观景视线</span>
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 text-[var(--muted-foreground)]">
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:rgba(59,130,246,0.28);border:1px solid #3b82f6"></span>客用区</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:rgba(245,158,11,0.28);border:1px solid #d97706"></span>服务/后勤</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:rgba(16,185,129,0.28);border:1px solid #059669"></span>水庭/檐廊/露台</span>
+        <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background:rgba(139,92,246,0.24);border:1px solid #7c3aed"></span>交通/辅助</span>
+      </div>
+    </div>
+
+    <!-- Main Grid: SVG Canvas + Inspector -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Drawing Area -->
+      <div class="panel lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 overflow-x-auto">
+        <div id="svg-host" class="w-full min-w-[660px]"></div>
+      </div>
+
+      <!-- Right Inspector Panel -->
+      <div class="lg:col-span-4 space-y-3">
+        <!-- Selected Room Card -->
+        <div class="panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+            <h2 class="text-sm font-semibold">空间详情（点击图面房间查看）</h2>
+            <span id="room-tag" class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">概览</span>
+          </div>
+          <div id="room-detail" class="space-y-2 text-xs leading-relaxed">
+            <p class="text-[var(--muted-foreground)]">点击左侧平面图中的任意功能空间，可查看该空间的<strong>轴线范围、净尺寸、建筑面积、座位数及设备配置</strong>。</p>
+          </div>
+        </div>
+
+        <!-- Floor Metrics Summary -->
+        <div class="panel bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2.5">
+          <h2 class="text-sm font-semibold border-b border-[var(--border)] pb-2">主要技术经济指标核对</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">总建筑面积 (≤500±5%)</div>
+              <div class="text-base font-semibold font-mono mt-0.5">487.50 m²</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">室内座位数 (50-80)</div>
+              <div class="text-base font-semibold font-mono mt-0.5">74 座 <span class="text-xs font-normal text-[var(--muted-foreground)]">(+14户外)</span></div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">一层建筑面积</div>
+              <div class="font-semibold font-mono mt-0.5">279.96 m²</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">二层建筑面积</div>
+              <div class="font-semibold font-mono mt-0.5">207.54 m²</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">建筑轴网总尺寸</div>
+              <div class="font-semibold font-mono mt-0.5">21.6 × 15.6 m</div>
+            </div>
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]">
+              <div class="text-[var(--muted-foreground)]">层高 / 檐口 / 屋脊</div>
+              <div class="font-semibold font-mono mt-0.5">3.6 / 6.9 / 8.4 m</div>
+            </div>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)] pt-1 space-y-1">
+            <div>• <strong>±0.000</strong> 对应场地绝对标高 <strong>20.100 m</strong>（高于水面 0.6–1.1 m）</div>
+            <div>• <strong>给排水对齐</strong>：一层客厕/员工厕与二层辅助客厕垂直共井</div>
+            <div>• <strong>客货零交叉</strong>：西北独立后勤区直接对接付货柜台背后</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentView = 'f1';
+    let selectedId = null;
+
+    const X_AXES = [
+      { label: '1', m: 0 },
+      { label: '2', m: 4.2 },
+      { label: '3', m: 8.4 },
+      { label: '4', m: 12.6 },
+      { label: '5', m: 17.4 },
+      { label: '6', m: 21.6 }
+    ];
+    const Y_AXES = [
+      { label: 'E', m: 0 },
+      { label: 'D', m: 4.2 },
+      { label: 'C', m: 8.4 },
+      { label: 'B', m: 13.2 },
+      { label: 'A', m: 15.6 }
+    ];
+
+    const COLORS = {
+      guest:   { fill: 'rgba(59,130,246,0.14)', stroke: '#3b82f6' },
+      service: { fill: 'rgba(245,158,11,0.16)', stroke: '#d97706' },
+      nature:  { fill: 'rgba(16,185,129,0.16)', stroke: '#059669' },
+      circ:    { fill: 'rgba(139,92,246,0.14)', stroke: '#7c3aed' },
+      void:    { fill: 'rgba(148,163,184,0.10)', stroke: '#64748b' }
+    };
+
+    const F1_ROOMS = [
+      { id: 'f1-store', name: '库房', sub: '12.2 m²', x: 0, y: 0, w: 2.9, h: 4.2, cat: 'service',
+        axis: '1–2轴 × D–E轴 (西)', size: '2.9 × 4.2 m', area: '12.18 m²（任务书要求 12 m²）', seats: '—',
+        desc: '紧邻西北侧后勤次入口与卸货位，存放茶叶、点心与小食品，配置冷藏柜与干货食品柜。' },
+      { id: 'f1-wash', name: '洗涤消毒', sub: '12.2 m²', x: 2.9, y: 0, w: 2.9, h: 4.2, cat: 'service',
+        axis: '1–3轴 × D–E轴', size: '2.9 × 4.2 m', area: '12.18 m²（任务书要求 12 m²）', seats: '—',
+        desc: '位于库房与茶炉间之间，南墙直接贴着付货柜台设茶具回收窗，配置双洗涤池、消毒柜、暂放台。' },
+      { id: 'f1-boiler', name: '茶炉间', sub: '8.4 m²', x: 5.8, y: 0, w: 2.0, h: 4.2, cat: 'service',
+        axis: '2–3轴 × D–E轴 (东)', size: '2.0 × 4.2 m', area: '8.40 m²（任务书要求 6 m²）', seats: '—',
+        desc: '设商用茶炉与洗池，南墙紧贴付货柜台递茶口，北墙设排风窗，烧水沏茶动线最短。' },
+      { id: 'f1-locker', name: '员工更衣', sub: '男/女 12.2 m²', x: 7.8, y: 0, w: 2.9, h: 4.2, cat: 'service',
+        axis: '3–4轴 × D–E轴', size: '2.9 × 4.2 m', area: '12.18 m²（任务书要求共 12 m²）', seats: '—',
+        desc: '北外墙设独立员工入口，内分男、女更衣各 1 间，配更衣柜与洗手池，内部直接通往洗消/茶炉区。' },
+      { id: 'f1-stwc', name: '员工厕', sub: '男/女 8.0 m²', x: 10.7, y: 0, w: 1.9, h: 4.2, cat: 'service',
+        axis: '3–4轴 × D–E轴 (东)', size: '1.9 × 4.2 m', area: '7.98 m²（任务书要求共 6 m²）', seats: '—',
+        desc: '男、女各 1 间（各 1 厕位+1 洗手盆，男厕加 1 小便斗），与东侧客用厕所背靠背共用水井。' },
+      { id: 'f1-gwc', name: '客用男/女厕', sub: '20.2 m² (含玄关)', x: 12.6, y: 0, w: 4.8, h: 4.2, cat: 'circ',
+        axis: '4–5轴 × D–E轴', size: '4.8 × 4.2 m', area: '20.16 m²（净厕 15.4 m² + 隐蔽前室）', seats: '—',
+        desc: '男女各 2 厕位 + 带面板洗手台，男厕加 2 小便斗。入口面向楼梯转角并设隔景屏风，隐蔽又好找。' },
+
+      { id: 'f1-lobby', name: '门厅 / 门斗', sub: '17.6 m²', x: 0, y: 4.2, w: 4.2, h: 4.2, cat: 'guest',
+        axis: '1–2轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²（任务书 ≥10 m²）', seats: '候客 2 座',
+        desc: '主入口朝西承接西南 5 棵现状大树林荫步道；东墙设落地框景，步入即见中心竹影水庭院。' },
+      { id: 'f1-counter', name: '付货柜台', sub: '17.6 m²', x: 4.2, y: 4.2, w: 4.2, h: 4.2, cat: 'guest',
+        axis: '2–3轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²（柜台区 14 m² + 过道）', seats: '—',
+        desc: '北墙直接连通洗消间与茶炉间；配茶叶陈列货架、点心冷藏柜、收银付款机、洗池，面向茶厅敞开。' },
+      { id: 'f1-court', name: '竹影水庭院', sub: '露天内院 (不计)', x: 8.4, y: 4.2, w: 4.2, h: 4.2, cat: 'nature',
+        axis: '3–4轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²（露天不计建面）', seats: '—',
+        desc: '建筑中庭“气口”：浅水池、景石与修竹。为门厅提供对景、为表演厅提供水墨背景、引入自然采光与穿堂风。' },
+      { id: 'f1-stair', name: '观景主楼梯', sub: '20.2 m²', x: 12.6, y: 4.2, w: 4.8, h: 4.2, cat: 'circ',
+        axis: '4–5轴 × C–D轴', size: '4.8 × 4.2 m', area: '20.16 m²', seats: '—',
+        desc: '1.2 m 宽轻盈钢木双跑折梯（22 级，163.6×280 mm）。上楼西望竹影水庭、东望大湖，北侧衔接客厕隐蔽入口。' },
+      { id: 'f1-ne', name: '临湾静谧茶座', sub: '17.6 m² · 10座', x: 17.4, y: 4.2, w: 4.2, h: 4.2, cat: 'guest',
+        axis: '5–6轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²', seats: '10 座',
+        desc: '东北转角双面落地窗，北望中部湖湾、东望开阔大湖，设半私密博古架隔断卡座。' },
+
+      { id: 'f1-sw', name: '林下茶叙/展陈', sub: '20.2 m² · 8座', x: 0, y: 8.4, w: 4.2, h: 4.8, cat: 'guest',
+        axis: '1–2轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²', seats: '8 座',
+        desc: '紧贴西南侧 5 棵现状大树，兼顾陶艺/茶器文化展陈与临树散座，门厅进来向南自然展开。' },
+      { id: 'f1-west', name: '西侧散座区', sub: '20.2 m² · 8座', x: 4.2, y: 8.4, w: 4.2, h: 4.8, cat: 'guest',
+        axis: '2–3轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²', seats: '8 座',
+        desc: '位于付货柜台正南，点茶取水方便；南向落地窗直通滨水檐廊，东向可观看茶艺表演。' },
+      { id: 'f1-stage', name: '茶艺表演大厅', sub: '20.2 m² (两层通高)', x: 8.4, y: 8.4, w: 4.2, h: 4.8, cat: 'guest',
+        axis: '3–4轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²（净高 ~7.2 m 挑空）', seats: '观演 4 座',
+        desc: '核心精神空间！设抬高 150 mm 原木表演台（茶道/陶艺/插花），北背竹影水庭，南面开阔湖景，二层可俯瞰。' },
+      { id: 'f1-main', name: '主茶艺厅散座', sub: '23.0 m² · 12座', x: 12.6, y: 8.4, w: 4.8, h: 4.8, cat: 'guest',
+        axis: '4–5轴 × B–C轴', size: '4.8 × 4.8 m', area: '23.04 m²', seats: '12 座',
+        desc: '4.8 m 大跨无柱主厅，与表演区无隔断交融，布置灵活散座与大茶台，南向整面落地折叠玻璃门。' },
+      { id: 'f1-se', name: '东南观湖茶座', sub: '20.2 m² · 8座', x: 17.4, y: 8.4, w: 4.2, h: 4.8, cat: 'guest',
+        axis: '5–6轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²', seats: '8 座',
+        desc: '东南角 270° 观湖区，东、南双侧玻璃移门可全开启，与滨水檐廊及亲水木平台完全贯通。' },
+
+      { id: 'f1-veranda', name: '南侧滨水大檐廊（宽 2.4 m · 按 1/2 计 25.9 m²）', sub: '外接无顶亲水木平台', x: 0, y: 13.2, w: 21.6, h: 2.4, cat: 'nature',
+        axis: '1–6轴 × A–B轴', size: '21.6 × 2.4 m', area: '实际 51.84 m²（按 1/2 计 25.92 m²）', seats: '弹性户外 14 座',
+        desc: '深挑檐灰空间，遮阳挡雨并串联室内各茶厅与户外亲水木平台，形成丰富的滨水立面层次。' }
+    ];
+
+    const F2_ROOMS = [
+      { id: 'f2-office', name: '办公管理室', sub: '25.2 m²', x: 0, y: 0, w: 6.0, h: 4.2, cat: 'service',
+        axis: '1–3轴 × D–E轴 (西)', size: '6.0 × 4.2 m', area: '25.20 m²（任务书要求 24 m²）', seats: '—',
+        desc: '经理办公与值班室，置于二层西北端最安静独立位置，北向柔和采光，兼顾监控、财务与值班休憩。' },
+      { id: 'f2-prep', name: '二层备茶/储藏', sub: '10.1 m²', x: 6.0, y: 0, w: 2.4, h: 4.2, cat: 'service',
+        axis: '2–3轴 × D–E轴 (东)', size: '2.4 × 4.2 m', area: '10.08 m²', seats: '—',
+        desc: '正对一层洗消间与茶炉间上方，可设小型传茶梯与茶具暂存柜，大幅缩短二层雅间服务路径。' },
+      { id: 'f2-gallery', name: '茶器展陈观景廊', sub: '17.6 m²', x: 8.4, y: 0, w: 4.2, h: 4.2, cat: 'circ',
+        axis: '3–4轴 × D–E轴', size: '4.2 × 4.2 m', area: '17.64 m²', seats: '—',
+        desc: '连接二层西翼榻榻米/办公与东翼楼梯/雅间的宽敞内廊，南向落地窗俯瞰中心竹影水庭院。' },
+      { id: 'f2-wc', name: '二层辅助客厕', sub: '20.2 m² (含前厅)', x: 12.6, y: 0, w: 4.8, h: 4.2, cat: 'circ',
+        axis: '4–5轴 × D–E轴', size: '4.8 × 4.2 m', area: '20.16 m²（卫生间 10 m² + 走道）', seats: '—',
+        desc: '与一层客用卫生间给排水立管 100% 垂直对齐，方便二层雅间与榻榻米宾客就近使用。' },
+
+      { id: 'f2-tatami1', name: '榻榻米茶室 1', sub: '17.6 m² · 6座', x: 0, y: 4.2, w: 4.2, h: 4.2, cat: 'guest',
+        axis: '1–2轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²', seats: '6 座',
+        desc: '日式地台榻榻米包间，西向大窗正对西南 5 棵现状大树树冠，南向可步入林荫观景露台。' },
+      { id: 'f2-tatami2', name: '榻榻米茶室 2', sub: '17.6 m² · 6座', x: 4.2, y: 4.2, w: 4.2, h: 4.2, cat: 'guest',
+        axis: '2–3轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²', seats: '6 座',
+        desc: '日式榻榻米包间，东向木格栅推拉窗俯瞰中心竹影水庭院，室内静谧雅致。' },
+      { id: 'f2-court', name: '竹影水庭上空', sub: '露天中庭 (不计)', x: 8.4, y: 4.2, w: 4.2, h: 4.2, cat: 'nature',
+        axis: '3–4轴 × C–D轴', size: '4.2 × 4.2 m', area: '露天中庭上空（不计建面）', seats: '—',
+        desc: '上下贯通的露天内水院，为二层廊道、榻榻米与楼梯间引入天光与竹影。' },
+      { id: 'f2-stair', name: '楼梯 + 挑台品茗廊', sub: '20.2 m² · 4座', x: 12.6, y: 4.2, w: 4.8, h: 4.2, cat: 'circ',
+        axis: '4–5轴 × C–D轴', size: '4.8 × 4.2 m', area: '20.16 m²', seats: '4 座',
+        desc: '主楼梯上达点，向西临挑空处设 4 座观演吧台/茶席，可居高俯瞰一层茶道、插花与陶艺表演。' },
+      { id: 'f2-vip3', name: '临湾雅间 3 (VIP)', sub: '17.6 m² · 6座', x: 17.4, y: 4.2, w: 4.2, h: 4.2, cat: 'guest',
+        axis: '5–6轴 × C–D轴', size: '4.2 × 4.2 m', area: '17.64 m²', seats: '6 座',
+        desc: '东北转角景观雅间，北望中部湖湾、东览浩渺湖面，南门直通东南有盖观湖亭廊。' },
+
+      { id: 'f2-terrace-w', name: '林荫观景露台', sub: '无顶退台 (不计)', x: 0, y: 8.4, w: 4.2, h: 4.8, cat: 'nature',
+        axis: '1–2轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²（无顶屋面露台，不计建面）', seats: '弹性户外',
+        desc: '利用一层屋面形成的西侧退台露台，与大树树冠平视，柔化西侧建筑体量。' },
+      { id: 'f2-vip1', name: '临湖雅间 1', sub: '20.2 m² · 6座', x: 4.2, y: 8.4, w: 4.2, h: 4.8, cat: 'guest',
+        axis: '2–3轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²', seats: '6 座',
+        desc: '南向大开窗眺望南湖，带 1.8 m 深观湖挑阳台；东墙设可开合木格栅窗俯瞰一层表演厅。' },
+      { id: 'f2-void', name: '茶艺表演厅挑空', sub: '两层通高 (不计)', x: 8.4, y: 8.4, w: 4.2, h: 4.8, cat: 'void',
+        axis: '3–4轴 × B–C轴', size: '4.2 × 4.8 m', area: '20.16 m²（挑空不计二层面积）', seats: '—',
+        desc: '一层茶艺表演区上空，强化竖向空间渗透与坡屋顶室内木构张力。' },
+      { id: 'f2-vip2', name: '临湖雅间 2', sub: '23.0 m² · 6座', x: 12.6, y: 8.4, w: 4.8, h: 4.8, cat: 'guest',
+        axis: '4–5轴 × B–C轴', size: '4.8 × 4.8 m', area: '23.04 m²', seats: '6 座',
+        desc: '主景大雅间，正南向全景落地窗 + 挑阳台，东侧连接有盖观湖亭廊。' },
+      { id: 'f2-pavilion', name: '二层有盖观湖亭廊', sub: '半室外 (按1/2计 10.1 m²)', x: 17.4, y: 8.4, w: 4.2, h: 4.8, cat: 'nature',
+        axis: '5–6轴 × B–C轴', size: '4.2 × 4.8 m', area: '实际 20.16 m²（按 1/2 计 10.08 m²）', seats: '共享观景',
+        desc: '东南角退台形成的半室外空中茶亭，270° 环湖视野，形成错落轻盈的坡屋顶天际线。' },
+
+      { id: 'f2-balc1', name: '挑阳台', sub: '按1/2计 3.8 m²', x: 4.2, y: 13.2, w: 4.2, h: 1.8, cat: 'nature',
+        axis: '2–3轴 × A–B轴', size: '4.2 × 1.8 m', area: '实际 7.56 m²（按 1/2 计 3.78 m²）', seats: '—',
+        desc: '雅间 1 专属观湖挑阳台，与一层檐廊形成上下韵律。' },
+      { id: 'f2-balc2', name: '挑阳台', sub: '按1/2计 4.3 m²', x: 12.6, y: 13.2, w: 4.8, h: 1.8, cat: 'nature',
+        axis: '4–5轴 × A–B轴', size: '4.8 × 1.8 m', area: '实际 8.64 m²（按 1/2 计 4.32 m²）', seats: '—',
+        desc: '雅间 2 专属观湖挑阳台，与东南观湖亭廊相呼应。' }
+    ];
+
+    function setView(v) {
+      currentView = v;
+      selectedId = null;
+      ['f1', 'f2', 'site'].forEach(id => {
+        const el = document.getElementById('btn-' + id);
+        if (id === v) {
+          el.style.background = 'var(--primary)';
+          el.style.color = 'var(--primary-foreground)';
+          el.style.borderColor = 'transparent';
+        } else {
+          el.style.background = 'var(--card)';
+          el.style.color = 'var(--foreground)';
+          el.style.borderColor = 'var(--border)';
+        }
+      });
+      updateInspector(null);
+      render();
+    }
+
+    function updateInspector(room) {
+      const box = document.getElementById('room-detail');
+      const tag = document.getElementById('room-tag');
+      if (!room) {
+        tag.textContent = currentView === 'f1' ? '一层概览' : (currentView === 'f2' ? '二层概览' : '总图落位');
+        if (currentView === 'f1') {
+          box.innerHTML = `
+            <p><strong>一层（±0.000）</strong>轴线面积 <strong>279.96 m²</strong>，设室内散座 <strong>42 座</strong>（外加檐廊/亲水木平台弹性 14 座）。</p>
+            <p style="color:var(--muted-foreground)">布局亮点：北侧 1–4 轴一字排开服务核，洗消与茶炉紧贴付货柜台背后；中心 3–4×C–D 退让成露天竹影水庭院；南向全通透面向湖面。</p>
+            <p style="color:var(--muted-foreground)">点击任意房间可查看详细尺寸与设备清单。</p>`;
+        } else if (currentView === 'f2') {
+          box.innerHTML = `
+            <p><strong>二层（+3.600）</strong>轴线面积 <strong>207.54 m²</strong>，设雅间 3 间 + 日式榻榻米 2 间 + 观演挑廊，共 <strong>32 座</strong>。</p>
+            <p style="color:var(--muted-foreground)">布局亮点：完全对齐一层柱网与水井；3–4×B–C 挑空俯瞰一层茶艺表演；西侧与东南角分别做退台露台与有盖茶亭，屋顶层次丰富。</p>`;
+        } else {
+          box.innerHTML = `
+            <p><strong>90 m × 90 m 湖滨基地总平落位</strong>：主体落于中南部开阔半岛平地（标高 19.530–20.000），270° 环湖，完全避让 9 棵现状大树。</p>
+            <p style="color:var(--muted-foreground)">西侧旅游专线道路旁设 <strong>6 个生态小车位 + 1 个装卸货位</strong>，实现人车分流、客货分流。</p>`;
+        }
+        return;
+      }
+      const catNames = { guest: '客用空间', service: '服务/辅助', nature: '庭院/灰空间', circ: '交通/卫浴', void: '挑空空间' };
+      tag.textContent = catNames[room.cat] || '空间';
+      box.innerHTML = `
+        <div style="font-size:15px;font-weight:600">${room.name}</div>
+        <div class="grid grid-cols-2 gap-1.5 py-1">
+          <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]"><span style="color:var(--muted-foreground);display:block">轴线位置</span><strong>${room.axis}</strong></div>
+          <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)]"><span style="color:var(--muted-foreground);display:block">开间 × 进深</span><strong>${room.size}</strong></div>
+          <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)] col-span-2"><span style="color:var(--muted-foreground);display:block">建筑面积 / 核对</span><strong>${room.area}</strong></div>
+          <div class="p-1.5 rounded bg-[var(--background)] border border-[var(--border)] col-span-2"><span style="color:var(--muted-foreground);display:block">座位配置</span><strong>${room.seats}</strong></div>
+        </div>
+        <p style="color:var(--muted-foreground)">${room.desc}</p>`;
+    }
+
+    function selectRoom(id) {
+      selectedId = id;
+      const list = currentView === 'f1' ? F1_ROOMS : F2_ROOMS;
+      const found = list.find(r => r.id === id);
+      updateInspector(found || null);
+      render();
+    }
+
+    function renderPlan(rooms, isF1) {
+      const showGrid = document.getElementById('chk-grid').checked;
+      const showFurn = document.getElementById('chk-furn').checked;
+      const showFlow = document.getElementById('chk-flow').checked;
+
+      const S = 26;
+      const ox = 95, oy = 82;
+      const W = 740, H = 560;
+      const px = m => ox + m * S;
+      const py = m => oy + m * S;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr-guest" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+          </marker>
+          <marker id="arr-serv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+          </marker>
+          <pattern id="water-pat" width="14" height="8" patternUnits="userSpaceOnUse">
+            <path d="M0 4 Q 3.5 2 7 4 T 14 4" fill="none" stroke="rgba(14,165,233,0.35)" stroke-width="1"/>
+          </pattern>
+        </defs>`;
+
+      svg += `<rect x="${px(0) - 20}" y="${py(15.6) + 12}" width="${21.6 * S + 56}" height="44" rx="6" fill="url(#water-pat)" stroke="rgba(14,165,233,0.35)" stroke-dasharray="4 3"/>`;
+      svg += `<text x="${px(10.8)}" y="${py(15.6) + 38}" text-anchor="middle" font-size="12" fill="#0284c7" font-weight="600">东南淡水湖面（水面标高 19.000–19.500） · 亲水木平台延伸区</text>`;
+      svg += `<rect x="${px(21.6) + 10}" y="${py(3.5)}" width="54" height="${12.1 * S}" rx="6" fill="url(#water-pat)" stroke="rgba(14,165,233,0.35)" stroke-dasharray="4 3"/>`;
+      svg += `<text x="${px(21.6) + 37}" y="${py(9.5)}" text-anchor="middle" font-size="12" fill="#0284c7" transform="rotate(90, ${px(21.6) + 37}, ${py(9.5)})">东侧湖面与湖湾</text>`;
+
+      [[ -1.7, 5.2, 1.3 ], [ -1.9, 9.8, 1.5 ], [ -1.6, 13.0, 1.3 ]].forEach(([tx, ty, tr]) => {
+        svg += `<circle cx="${px(tx)}" cy="${py(ty)}" r="${tr * S * 0.72}" fill="rgba(16,185,129,0.14)" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+        svg += `<circle cx="${px(tx)}" cy="${py(ty)}" r="2" fill="#059669"/>`;
+      });
+      svg += `<text x="${px(-1.9)}" y="${py(7.6)}" text-anchor="middle" font-size="12" fill="#059669">现状大树</text>`;
+
+      rooms.forEach(r => {
+        const c = COLORS[r.cat];
+        const isSel = selectedId === r.id;
+        const dash = (r.cat === 'void' || r.cat === 'nature') ? 'stroke-dasharray="5 3"' : '';
+        svg += `<g class="room-poly" onclick="selectRoom('${r.id}')">
+          <rect x="${px(r.x)}" y="${py(r.y)}" width="${r.w * S}" height="${r.h * S}"
+                fill="${c.fill}" stroke="${c.stroke}" stroke-width="${isSel ? 2.8 : 1.4}" ${dash} />`;
+        if (r.cat === 'void') {
+          svg += `<line x1="${px(r.x)}" y1="${py(r.y)}" x2="${px(r.x + r.w)}" y2="${py(r.y + r.h)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+                  <line x1="${px(r.x + r.w)}" y1="${py(r.y)}" x2="${px(r.x)}" y2="${py(r.y + r.h)}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>`;
+        }
+        const cx = px(r.x + r.w / 2);
+        const cy = py(r.y + r.h / 2);
+        svg += `<text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${r.name}</text>`;
+        svg += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="11.5" fill="var(--muted-foreground)">${r.sub}</text>`;
+        svg += `</g>`;
+      });
+
+      if (showFurn) {
+        const sx = px(13.1), sy = py(4.7), sw = 3.6 * S, sh = 1.3 * S;
+        svg += `<g stroke="var(--muted-foreground)" stroke-width="1" opacity="0.7">`;
+        for (let i = 0; i <= 10; i++) {
+          const lx = sx + (sw / 10) * i;
+          svg += `<line x1="${lx}" y1="${sy}" x2="${lx}" y2="${sy + sh}"/>`;
+          svg += `<line x1="${lx}" y1="${sy + sh + 8}" x2="${lx}" y2="${sy + 2 * sh + 8}"/>`;
+        }
+        svg += `<path d="M ${sx + 6} ${sy + sh / 2} L ${sx + sw - 6} ${sy + sh / 2}" fill="none" stroke="var(--foreground)" stroke-width="1.2"/>`;
+        svg += `</g>`;
+
+        const bx = px(10.5), by = py(6.3);
+        svg += `<circle cx="${bx - 16}" cy="${by - 12}" r="9" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="1"/>`;
+        svg += `<circle cx="${bx + 18}" cy="${by + 14}" r="11" fill="rgba(14,165,233,0.18)" stroke="#0284c7" stroke-width="1"/>`;
+
+        if (isF1) {
+          svg += `<rect x="${px(9.0)}" y="${py(9.1)}" width="${3.0 * S}" height="${2.6 * S}" rx="4" fill="rgba(217,119,6,0.12)" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+          svg += `<path d="M ${px(4.7)} ${py(4.8)} H ${px(7.8)} V ${py(6.1)}" fill="none" stroke="#b45309" stroke-width="6" stroke-linecap="round" opacity="0.45"/>`;
+          [[1.4,10.5],[2.8,11.6],[5.5,10.0],[7.0,11.5],[14.0,9.8],[16.0,9.8],[14.0,11.8],[16.0,11.8],[19.0,10.2],[20.2,11.8],[19.2,6.0],[20.3,7.1]].forEach(([tx, ty]) => {
+            svg += `<rect x="${px(tx)-8}" y="${py(ty)-5}" width="16" height="10" rx="2" fill="none" stroke="var(--foreground)" opacity="0.38"/>`;
+          });
+        } else {
+          [[2.1,6.3],[6.3,6.3],[6.3,10.8],[15.0,10.8],[19.5,6.3]].forEach(([tx, ty]) => {
+            svg += `<rect x="${px(tx)-13}" y="${py(ty)-9}" width="26" height="18" rx="3" fill="none" stroke="var(--foreground)" opacity="0.38"/>`;
+          });
+        }
+      }
+
+      const colPts = [];
+      X_AXES.forEach(xa => {
+        Y_AXES.forEach(ya => {
+          if (xa.m === 21.6 && ya.m === 0) return;
+          if (!isF1 && ya.m === 15.6 && (xa.m < 4.2 || xa.m > 17.4)) return;
+          colPts.push([xa.m, ya.m]);
+        });
+      });
+      colPts.forEach(([cx, cy]) => {
+        svg += `<rect x="${px(cx) - 4}" y="${py(cy) - 4}" width="8" height="8" fill="var(--foreground)" opacity="0.85"/>`;
+      });
+
+      if (showGrid) {
+        X_AXES.forEach(xa => {
+          const x = px(xa.m);
+          svg += `<line x1="${x}" y1="${oy - 32}" x2="${x}" y2="${py(15.6) + 8}" stroke="var(--muted-foreground)" stroke-width="0.7" stroke-dasharray="6 4" opacity="0.45"/>`;
+          svg += `<circle cx="${x}" cy="${oy - 44}" r="11" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.2"/>`;
+          svg += `<text x="${x}" y="${oy - 40}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${xa.label}</text>`;
+        });
+        Y_AXES.forEach(ya => {
+          const y = py(ya.m);
+          svg += `<line x1="${ox - 32}" y1="${y}" x2="${px(21.6) + 8}" y2="${y}" stroke="var(--muted-foreground)" stroke-width="0.7" stroke-dasharray="6 4" opacity="0.45"/>`;
+          svg += `<circle cx="${ox - 44}" cy="${y}" r="11" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.2"/>`;
+          svg += `<text x="${ox - 44}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">${ya.label}</text>`;
+        });
+        for (let i = 0; i < X_AXES.length - 1; i++) {
+          const x1 = px(X_AXES[i].m), x2 = px(X_AXES[i + 1].m);
+          const span = Math.round((X_AXES[i + 1].m - X_AXES[i].m) * 1000);
+          svg += `<line x1="${x1}" y1="${oy - 20}" x2="${x2}" y2="${oy - 20}" stroke="var(--muted-foreground)" stroke-width="1"/>`;
+          svg += `<text x="${(x1 + x2) / 2}" y="${oy - 24}" text-anchor="middle" font-size="11.5" font-family="monospace" fill="var(--muted-foreground)">${span}</text>`;
+        }
+        svg += `<text x="${px(10.8)}" y="${oy - 62}" text-anchor="middle" font-size="12" font-family="monospace" font-weight="600" fill="var(--foreground)">总宽 21600 mm</text>`;
+
+        for (let i = 0; i < Y_AXES.length - 1; i++) {
+          const y1 = py(Y_AXES[i].m), y2 = py(Y_AXES[i + 1].m);
+          const span = Math.round((Y_AXES[i + 1].m - Y_AXES[i].m) * 1000);
+          svg += `<line x1="${ox - 20}" y1="${y1}" x2="${ox - 20}" y2="${y2}" stroke="var(--muted-foreground)" stroke-width="1"/>`;
+          svg += `<text x="${ox - 24}" y="${(y1 + y2) / 2 + 4}" text-anchor="end" font-size="11.5" font-family="monospace" fill="var(--muted-foreground)">${span}</text>`;
+        }
+      }
+
+      if (showFlow) {
+        if (isF1) {
+          svg += `<path d="M ${px(-1.2)} ${py(6.3)} L ${px(2.1)} ${py(6.3)} L ${px(6.0)} ${py(6.8)} L ${px(6.0)} ${py(10.6)} L ${px(14.5)} ${py(10.6)} L ${px(14.5)} ${py(14.3)}"
+                  fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-guest)"/>`;
+          svg += `<path d="M ${px(14.5)} ${py(10.6)} L ${px(14.8)} ${py(7.0)}" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-guest)"/>`;
+          svg += `<path d="M ${px(1.5)} ${py(-0.9)} L ${px(1.5)} ${py(2.0)} L ${px(6.6)} ${py(2.0)} L ${px(6.6)} ${py(4.7)}"
+                  fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="6 3" marker-end="url(#arr-serv)"/>`;
+          svg += `<rect x="${px(-2.2)}" y="${py(5.8)}" width="48" height="20" rx="4" fill="#2563eb"/>
+                  <text x="${px(-2.2) + 24}" y="${py(5.8) + 14}" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">主入口</text>`;
+          svg += `<rect x="${px(0.3)}" y="${py(-1.4)}" width="62" height="20" rx="4" fill="#d97706"/>
+                  <text x="${px(0.3) + 31}" y="${py(-1.4) + 14}" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="600">后勤入口</text>`;
+        } else {
+          svg += `<path d="M ${px(15.0)} ${py(6.2)} L ${px(15.0)} ${py(2.4)} L ${px(6.4)} ${py(2.4)} L ${px(6.4)} ${py(4.9)}"
+                  fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-guest)"/>`;
+          svg += `<path d="M ${px(15.0)} ${py(6.2)} L ${px(15.0)} ${py(9.4)}" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-guest)"/>`;
+          svg += `<path d="M ${px(15.0)} ${py(6.2)} L ${px(18.6)} ${py(6.2)}" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-guest)"/>`;
+        }
+      }
+
+      svg += `<g transform="translate(${W - 44}, 36)">
+        <circle cx="0" cy="0" r="18" fill="none" stroke="var(--foreground)" stroke-width="1.2"/>
+        <polygon points="0,-14 -5,8 0,3 5,8" fill="var(--foreground)"/>
+        <text x="0" y="-22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">N</text>
+      </g>`;
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderSite() {
+      const showFlow = document.getElementById('chk-flow').checked;
+      const ox = 70, oy = 40, S = 5.4;
+      const px = mFromWest => ox + mFromWest * S;
+      const py = mFromNorth => oy + mFromNorth * S;
+      const W = 680, H = 560;
+
+      let svg = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="s-guest" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb"/>
+          </marker>
+          <marker id="s-serv" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#d97706"/>
+          </marker>
+        </defs>`;
+
+      svg += `<rect x="${px(0)}" y="${py(0)}" width="${90*S}" height="${90*S}" fill="rgba(16,185,129,0.06)" stroke="var(--foreground)" stroke-width="1.5"/>`;
+
+      svg += `<path d="M ${px(80)} ${py(0)}
+                C ${px(82)} ${py(15)}, ${px(76)} ${py(28)}, ${px(60)} ${py(30)}
+                C ${px(48)} ${py(32)}, ${px(45)} ${py(39)}, ${px(47)} ${py(45)}
+                C ${px(51)} ${py(52)}, ${px(66)} ${py(56)}, ${px(67)} ${py(66)}
+                C ${px(68)} ${py(76)}, ${px(58)} ${py(78)}, ${px(45)} ${py(76)}
+                C ${px(32)} ${py(74)}, ${px(25)} ${py(81)}, ${px(23)} ${py(90)}
+                L ${px(90)} ${py(90)} L ${px(90)} ${py(0)} Z"
+              fill="rgba(14,165,233,0.18)" stroke="#0284c7" stroke-width="2"/>`;
+      svg += `<text x="${px(74)}" y="${py(42)}" text-anchor="middle" font-size="13" font-weight="600" fill="#0284c7">淡水湖面</text>`;
+      svg += `<text x="${px(74)}" y="${py(46)}" text-anchor="middle" font-size="11.5" fill="#0284c7">19.000–19.500</text>`;
+      svg += `<text x="${px(56)}" y="${py(85)}" text-anchor="middle" font-size="12" fill="#0284c7">南侧湖面 (19.000–19.500)</text>`;
+
+      const contours = [
+        { d: `M ${px(0)} ${py(11)} Q ${px(8)} ${py(9)}, ${px(12)} ${py(0)}`, lbl: '24.0', lx: 6, ly: 5 },
+        { d: `M ${px(0)} ${py(22)} Q ${px(14)} ${py(16)}, ${px(23)} ${py(0)}`, lbl: '23.0', lx: 13, ly: 11 },
+        { d: `M ${px(0)} ${py(32)} Q ${px(20)} ${py(22)}, ${px(32)} ${py(0)}`, lbl: '22.0', lx: 22, ly: 15 },
+        { d: `M ${px(0)} ${py(40)} Q ${px(24)} ${py(29)}, ${px(39)} ${py(0)}`, lbl: '21.0', lx: 29, ly: 20 }
+      ];
+      contours.forEach(c => {
+        svg += `<path d="${c.d}" fill="none" stroke="var(--muted-foreground)" stroke-width="1" opacity="0.55"/>`;
+        svg += `<text x="${px(c.lx)}" y="${py(c.ly)}" font-size="11" fill="var(--muted-foreground)">${c.lbl}</text>`;
+      });
+
+      svg += `<path d="M ${px(49)} ${py(0)} C ${px(47)} ${py(16)}, ${px(34)} ${py(27)}, ${px(24)} ${py(39)} C ${px(16)} ${py(47)}, ${px(8)} ${py(48)}, ${px(0)} ${py(48)}"
+              fill="none" stroke="rgba(100,116,139,0.45)" stroke-width="${6 * S}"/>`;
+      svg += `<path d="M ${px(49)} ${py(0)} C ${px(47)} ${py(16)}, ${px(34)} ${py(27)}, ${px(24)} ${py(39)} C ${px(16)} ${py(47)}, ${px(8)} ${py(48)}, ${px(0)} ${py(48)}"
+              fill="none" stroke="var(--foreground)" stroke-width="1.2" stroke-dasharray="7 5" opacity="0.7"/>`;
+      svg += `<text x="${px(33)}" y="${py(28)}" font-size="12" font-weight="600" fill="var(--foreground)" transform="rotate(-40, ${px(33)}, ${py(28)})">6m 旅游专线道路</text>`;
+
+      const trees = [
+        [60, 6, 5.5], [56, 13, 4.5],
+        [26, 23, 5.5], [24, 28, 4.2],
+        [28, 48, 4.5], [22, 55, 5.8], [16, 61, 5.2], [14, 57, 4.0], [6, 59, 4.5]
+      ];
+      trees.forEach(([x, y, r]) => {
+        svg += `<circle cx="${px(x)}" cy="${py(y)}" r="${r * S}" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="1.3"/>`;
+        svg += `<circle cx="${px(x)}" cy="${py(y)}" r="1.8" fill="#059669"/>`;
+      });
+      svg += `<text x="${px(14)}" y="${py(69)}" text-anchor="middle" font-size="12" fill="#059669" font-weight="600">保留 5 棵现状大树</text>`;
+
+      svg += `<g transform="translate(${px(31)}, ${py(36)}) rotate(-42)">
+        <rect x="-18" y="-8" width="52" height="14" rx="2" fill="rgba(100,116,139,0.28)" stroke="var(--foreground)" stroke-width="1"/>
+        <text x="8" y="3" text-anchor="middle" font-size="11" fill="var(--foreground)">6车位+卸货</text>
+      </g>`;
+
+      const bx = 35, by = 50;
+      svg += `<rect x="${px(bx - 1)}" y="${py(by + 15.6)}" width="${24.5 * S}" height="${4.0 * S}" rx="4" fill="rgba(217,119,6,0.2)" stroke="#b45309" stroke-dasharray="3 2"/>`;
+      svg += `<rect x="${px(bx + 21.6)}" y="${py(by + 4)}" width="${3.2 * S}" height="${15.6 * S}" rx="4" fill="rgba(217,119,6,0.2)" stroke="#b45309" stroke-dasharray="3 2"/>`;
+      svg += `<path d="M ${px(bx)} ${py(by)} H ${px(bx+17.4)} V ${py(by+4.2)} H ${px(bx+21.6)} V ${py(by+15.6)} H ${px(bx)} Z"
+              fill="rgba(59,130,246,0.32)" stroke="#1d4ed8" stroke-width="2.2"/>`;
+      svg += `<rect x="${px(bx+8.4)}" y="${py(by+4.2)}" width="${4.2*S}" height="${4.2*S}" fill="rgba(16,185,129,0.45)" stroke="#059669" stroke-width="1.2"/>`;
+      svg += `<text x="${px(bx+10.5)}" y="${py(by+11.2)}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">曲水茶院 (2F)</text>`;
+      svg += `<text x="${px(bx+10.5)}" y="${py(by+14.0)}" text-anchor="middle" font-size="11" fill="var(--foreground)">21.6 × 15.6 m</text>`;
+
+      svg += `<path d="M ${px(bx+21.6)} ${py(by+4.5)} Q ${px(43)} ${py(42)}, ${px(55)} ${py(26)}" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+      svg += `<text x="${px(56)}" y="${py(23)}" text-anchor="middle" font-size="11.5" fill="#b45309">滨水散步栈道</text>`;
+
+      if (showFlow) {
+        svg += `<path d="M ${px(29)} ${py(41)} Q ${px(31)} ${py(51)}, ${px(bx - 0.5)} ${py(by + 6.5)}"
+                fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#s-guest)"/>`;
+        svg += `<path d="M ${px(36)} ${py(36)} Q ${px(38)} ${py(44)}, ${px(bx + 2)} ${py(by - 0.6)}"
+                fill="none" stroke="#d97706" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#s-serv)"/>`;
+      }
+
+      svg += `<text x="${px(45)}" y="${py(0) - 12}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">场地范围：90 m × 90 m（中南部半岛选址落位示意）</text>`;
+      svg += `<g transform="translate(${px(9)}, ${py(80)})">
+        <circle cx="0" cy="0" r="18" fill="var(--card)" stroke="var(--foreground)" stroke-width="1.2"/>
+        <polygon points="0,-14 -5,8 0,3 5,8" fill="var(--foreground)"/>
+        <text x="0" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="var(--foreground)">N</text>
+      </g>`;
+
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function render() {
+      const host = document.getElementById('svg-host');
+      if (currentView === 'f1') host.innerHTML = renderPlan(F1_ROOMS, true);
+      else if (currentView === 'f2') host.innerHTML = renderPlan(F2_ROOMS, false);
+      else host.innerHTML = renderSite();
+    }
+
+    setView('f1');
+  </script>
+</body>
+</html>

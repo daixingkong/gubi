@@ -1,695 +1,1079 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>地铁跑酷 3D</title>
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { height: 100%; }
-body {
-  background: #0a0f1e;
-  overflow: hidden;
-  font-family: 'Microsoft YaHei', sans-serif;
-  user-select: none; -webkit-user-select: none;
-  touch-action: none;
-}
-canvas { display: block; width: 100vw; height: 100vh; }
-#ui {
-  position: fixed; top: 12px; left: 0; right: 0;
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 0 20px; pointer-events: none; font-size: 18px; color: #fff;
-  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
-}
-#ui .coin { color: #ffcc00; }
-#ui .panel { background: rgba(0,0,0,0.35); padding: 4px 14px; border-radius: 20px; }
-#pauseBtn {
-  pointer-events: all; background: rgba(255,255,255,0.2); color: #fff;
-  border: 1px solid rgba(255,255,255,0.4); border-radius: 8px;
-  padding: 4px 12px; font-size: 14px; cursor: pointer; font-family: inherit;
-}
-#overlay {
-  position: fixed; inset: 0; display: flex;
-  flex-direction: column; justify-content: center; align-items: center;
-  background: rgba(0,0,0,0.6); z-index: 5;
-}
-#overlay.hidden { display: none; }
-#overlay h1 { font-size: 56px; color: #ffcc00; text-shadow: 0 0 24px #ff6600, 0 2px 4px #000; margin-bottom: 14px; }
-#overlay p { font-size: 18px; color: #ddd; margin-bottom: 26px; text-align: center; line-height: 1.8; }
-#overlay button {
-  pointer-events: all; padding: 14px 52px; font-size: 22px;
-  background: linear-gradient(135deg, #ff6600, #ff3300); color: #fff;
-  border: none; border-radius: 30px; cursor: pointer;
-  box-shadow: 0 4px 15px rgba(255,102,0,0.5);
-  transition: transform 0.15s;
-}
-#overlay button:hover { transform: scale(1.08); }
-#overlay button:active { transform: scale(0.95); }
-#hint {
-  position: fixed; bottom: 18px; left: 0; right: 0; text-align: center;
-  color: rgba(255,255,255,0.55); font-size: 13px; pointer-events: none;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>建筑与景观设计作品集 · SELECTED WORKS | AutoCAD · SketchUp · 展板设计</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div id="scroll-progress"></div>
 
-<canvas id="game"></canvas>
-<div id="ui">
-  <div class="panel">🪙 <span id="coins" class="coin">0</span></div>
-  <div class="panel">🏃 <span id="score">0</span>m</div>
-  <div class="panel">最高: <span id="high">0</span>m</div>
-  <button id="pauseBtn">⏸</button>
-</div>
-<div id="overlay">
-  <h1>🚇 地铁跑酷 3D</h1>
-  <p>⬅ ➡ 或 A/D 切换跑道 &nbsp;|&nbsp; ⬆ W 跳跃 &nbsp;|&nbsp; ⬇ S 滑铲<br>手机端左右滑动切道，上滑跳跃，下滑滑铲<br>黄色横幅必须滑铲躲过！P / Esc 暂停</p>
-  <button id="startBtn">开始游戏</button>
-</div>
-<div id="hint">黄色"注意！"横幅 → 滑铲 &nbsp;|&nbsp; 其他障碍 → 跳跃</div>
+  <!-- ======================================================================
+       TOP ARCHITECTURAL NAVIGATION BAR
+       ====================================================================== -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">PF</span>
+        <span class="brand-text">
+          <strong>建筑与景观设计作品集</strong>
+          <span>ARCHITECTURE &amp; LANDSCAPE PORTFOLIO</span>
+        </span>
+      </a>
 
-<script src="vendor/three.min.js"></script>
-<script>
-'use strict';
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#skills"><span class="num">01</span>核心技能</a>
+        <a href="#cad-lab"><span class="num">02</span>CAD 制图</a>
+        <a href="#su-lab"><span class="num">03</span>SU 建模</a>
+        <a href="#projects"><span class="num">04</span>精选作品</a>
+        <a href="#boards"><span class="num">05</span>展板设计</a>
+        <a href="#archive"><span class="num">06</span>工程源文件</a>
+      </nav>
 
-// ---------------- 基础 ----------------
-const canvas = document.getElementById('game');
-const elScore = document.getElementById('score');
-const elCoins = document.getElementById('coins');
-const elHigh = document.getElementById('high');
-const overlay = document.getElementById('overlay');
-const startBtn = document.getElementById('startBtn');
-const pauseBtn = document.getElementById('pauseBtn');
+      <div class="nav-actions">
+        <button class="btn-outline-sm" onclick="window.print()" title="一键打印或另存为横版 A3 PDF 作品集">
+          🖨 导出 / 打印 PDF
+        </button>
+      </div>
+    </div>
+  </header>
 
-let highScore = parseInt(localStorage.getItem('subwayHigh3d')) || 0;
-elHigh.textContent = highScore;
+  <!-- ======================================================================
+       HERO MONOGRAPH COVER
+       ====================================================================== -->
+  <section id="top" class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">SELECTED WORKS · 2024 – 2026 · FULL-WORKFLOW PORTFOLIO</div>
+        <h1>建筑与景观设计<br />全流程专业作品集</h1>
+        <div class="hero-en">AUTOCAD ENGINEERING · SKETCHUP 3D · A0/A3 BOARD LAYOUT</div>
+        <p class="hero-lead">
+          汇集山地校园滨水开放空间、新中式临湖茶室建筑、以及高海拔半山雅墅双风格（新中式 / 法式古典）四项完整设计实践。
+          从原始 DWG 测绘解析、1:100–1:500 规范化 AutoCAD 制图、SketchUp 1:1 三维建模与 Ruby 参数化脚本，到微气候日照实测、效果表现与 A0/A3 印刷级展板排版，全面呈现工程落地与视觉叙事能力。
+        </p>
 
-const LANE_X = [-1.7, 0, 1.7]; // 三条车道 x
-const PLAYER_Z = 0;            // 玩家所在 z 平面
-const GRAVITY = 30;
-const JUMP_V = 11.6;           // 跳跃初速 → 最高点约 2.24
-const MAX_JUMP_H = 2.24;
+        <div class="hero-pills">
+          <span class="hero-pill cyan">AutoCAD 规范制图 (DWG/DXF)</span>
+          <span class="hero-pill">SketchUp (SU) 1:1 建模 + Ruby 脚本</span>
+          <span class="hero-pill">A0 / A3 竞赛级展板排版</span>
+          <span class="hero-pill cyan">海绵城市 &amp; 微气候定量推导</span>
+          <span class="hero-pill">三维渲染与实时漫游</span>
+        </div>
 
-// 游戏状态
-let player, obstacles, coins, particles;
-let score, coinCount, gameRunning, paused;
-let gameSpeed, spawnTimer, elapsed;
-let highScoreLive = false;
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">浏览四大核心作品 ↓</a>
+          <a href="#su-lab" class="btn-ghost-dark">🧊 实时体验 3D SU 模型</a>
+          <a href="#cad-lab" class="btn-ghost-dark">📐 检视 CAD 矢量图纸</a>
+        </div>
+      </div>
 
-// ---------------- Three.js 场景 ----------------
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = false;
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img
+            src="assets/images/chashi/render_01_lakeside.jpg"
+            alt="曲水茶院 东南临湖主视角透视图"
+            style="cursor:zoom-in"
+            data-lightbox="assets/images/chashi/render_01_lakeside.jpg"
+            data-title="曲水茶院 · 东南临湖主视角透视图"
+            data-sub="新中式现代园林茶室 · 487.50 ㎡ · 滨水檐廊与亲水木栈台"
+          />
+          <div class="hero-frame-caption">
+            <span>FEATURED // PROJECT 02 · 曲水茶院临湖视角</span>
+            <span>SCALE 1:100 · CAD + SU + RENDER</span>
+          </div>
+        </div>
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x141e3c);
-scene.fog = new THREE.Fog(0x141e3c, 40, 110);
+        <div class="hero-mini-strip">
+          <a href="#proj-01" class="hero-mini-card">
+            <img src="assets/images/shui/render_01_aerial.jpg" alt="山湖叠韵 滨水景观鸟瞰" />
+            <span>01 · 山湖叠韵滨水景观</span>
+          </a>
+          <a href="#proj-03" class="hero-mini-card">
+            <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="富源半山雅墅 新中式总平" />
+            <span>03 · 富源半山雅墅 (新中式)</span>
+          </a>
+          <a href="#proj-04" class="hero-mini-card">
+            <img src="assets/images/villa_fr/board_01_masterplan.jpg" alt="富源半山雅墅 法式古典总平" />
+            <span>04 · 法式古典对称庄园</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 300);
-camera.position.set(0, 3.4, 6.6);
-camera.lookAt(0, 1.1, -14);
+  <!-- Quantitative Summary Bar -->
+  <div class="metrics-bar">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-val">04<span>项</span></div>
+          <div class="metric-lbl">完整架构与景观作品</div>
+          <div class="metric-sub">滨水公建 · 建筑单体 · 庭院双风格</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">11,999<span>㎡</span></div>
+          <div class="metric-lbl">累计规划与建筑设计范围</div>
+          <div class="metric-sub">10,774㎡ 校园滨水 + 487.5㎡ 茶院 + 738.6㎡ 雅墅</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">12,996<span>+</span></div>
+          <div class="metric-lbl">真实 CAD 矢量图元</div>
+          <div class="metric-sub">跨 5 套 DXF/DWG · 136 个标准图层</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">03<span>套</span></div>
+          <div class="metric-lbl">可交互 1:1 SU 三维模型</div>
+          <div class="metric-sub">支持白模/线框/日照实时漫游 + Ruby 脚本</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-val">08<span>张</span></div>
+          <div class="metric-lbl">A0 / A3 印刷级展板</div>
+          <div class="metric-sub">2 张 A0 (1189×841mm) + 6 张 A3 深化展板</div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-// 灯光
-const hemi = new THREE.HemisphereLight(0x9db8ff, 0x241a10, 1.05);
-scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xffd9a0, 1.1);
-sun.position.set(6, 12, 4);
-scene.add(sun);
-const fill = new THREE.DirectionalLight(0x4488ff, 0.35);
-fill.position.set(-8, 4, -6);
-scene.add(fill);
+  <!-- ======================================================================
+       SECTION 01 — CORE PROFESSIONAL COMPETENCY MATRIX
+       ====================================================================== -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 / CORE COMPETENCIES &amp; TECHNICAL STACK</div>
+          <h2 class="sec-title">核心专业软件能力与全流程工作流</h2>
+        </div>
+        <p class="sec-desc">
+          聚焦建筑与风景园林设计核心生产力工具——每一项技能均直接对应本作品集中的真实工程文件与可交互验证成果。
+        </p>
+      </div>
 
-// ---------------- 轨道场景 ----------------
-const track = new THREE.Group();
-scene.add(track);
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-idx">SKILL // 01</span>
+            <span class="skill-badge">DWG · DXF</span>
+          </div>
+          <h3>AutoCAD 工程制图与底图解析</h3>
+          <p>精通地形测绘底图解析、1:1 毫米级分层制图、建筑柱网平立剖严格投影对位及工程量精确核算。</p>
+          <ul class="skill-bullets">
+            <li>提取 159 个重庆实测高程点（CQGC）完成竖向放坡</li>
+            <li>标准图层管理（轴网/柱网/墙体/门窗/尺寸链/水景/乔木）</li>
+            <li>涵盖 1:100 建筑平立剖、1:150 庭院、1:500 滨水总平</li>
+          </ul>
+          <div class="skill-proof">✓ 已归档 5 套分层 DXF/DWG（12,996 矢量图元）</div>
+        </article>
 
-// 地面
-const ground = new THREE.Mesh(
-  new THREE.BoxGeometry(30, 0.4, 140),
-  new THREE.MeshLambertMaterial({ color: 0x2c3e50 })
-);
-ground.position.set(0, -0.2, -55);
-track.add(ground);
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-idx">SKILL // 02</span>
+            <span class="skill-badge">SKP · RB · GLB</span>
+          </div>
+          <h3>SketchUp (SU) 1:1 建模与表现</h3>
+          <p>熟练构建建筑与山地景观 1:1 精细三维模型，并结合 SketchUp Ruby 自动化脚本与 Lumion/Blender 协同渲染。</p>
+          <ul class="skill-bullets">
+            <li>编写 <code>Build_In_SketchUp.rb</code> 实现一键分层原生建模</li>
+            <li>支持白模体块推敲、结构线框检视与 1:1 实景材质表达</li>
+            <li>实时太阳高度角模拟（冬至 41.0° / 夏至 87.9° 阴影校核）</li>
+          </ul>
+          <div class="skill-proof">✓ 附 3 套离线可交互 WebGL2 三维实景模型</div>
+        </article>
 
-// 站台边条
-const edgeMat = new THREE.MeshLambertMaterial({ color: 0xffb300 });
-for (const x of [-2.9, 2.9]) {
-  const e = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.25, 140), edgeMat);
-  e.position.set(x, 0.05, -55);
-  track.add(e);
-}
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-idx">SKILL // 03</span>
+            <span class="skill-badge">A0 · A3 · PDF</span>
+          </div>
+          <h3>A0 / A3 专业展板排版与视觉表达</h3>
+          <p>擅长竞赛级大尺度展板的信息层级规划、网格系统控制、彩色总平面绘制与多维专项图谱可视化。</p>
+          <ul class="skill-bullets">
+            <li>A0 双联展板（1189×841mm）完整叙事：总平+分析+剖立面+透视</li>
+            <li>十类专项分析图谱（海绵、视线、夜景照明、植物季相、铺装）</li>
+            <li>清晰图例、色板基因、技术经济指标与印刷级 PDF 输出</li>
+          </ul>
+          <div class="skill-proof">✓ 含 8 张高清 A0/A3 成品展板（支持 400% 放大检视）</div>
+        </article>
 
-// 铁轨（每车道两条钢轨）
-const railMat = new THREE.MeshLambertMaterial({ color: 0x9e9e9e });
-for (const lx of LANE_X) {
-  for (const off of [-0.55, 0.55]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 140), railMat);
-    rail.position.set(lx + off, 0.12, -55);
-    track.add(rail);
-  }
-}
+        <article class="skill-card">
+          <div class="skill-top">
+            <span class="skill-idx">SKILL // 04</span>
+            <span class="skill-badge">CLIMATE · COST</span>
+          </div>
+          <h3>场地逻辑推导与落地造价控制</h3>
+          <p>坚持“科学推导先于形式表达”，将海绵韧性、高海拔被动式节能、无障碍流线与工程造价预算落到实处。</p>
+          <ul class="skill-bullets">
+            <li>海绵城市“渗滞蓄净用排” + 东北 2.7m 负高差跌水湿地转化</li>
+            <li>海拔 2080m 无空调被动式节能（风速降 45–65%、能耗降 85%+）</li>
+            <li>全分项工程量清单估算（288 万 / 312 万精准控预算）</li>
+          </ul>
+          <div class="skill-proof">✓ 附 3 份深度图文设计推导说明书与指标表</div>
+        </article>
+      </div>
 
-// 枕木组（循环移动制造前进感）
-const sleeperMat = new THREE.MeshLambertMaterial({ color: 0x5d4037 });
-const sleepers = [];
-for (let i = 0; i < 36; i++) {
-  const s = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.12, 0.9), sleeperMat);
-  s.position.set(0, 0.06, -i * 4);
-  track.add(s);
-  sleepers.push(s);
-}
+      <div class="workflow-box">
+        <div class="workflow-label">END-TO-END DIGITAL DESIGN PIPELINE · 数字化全流程设计链路</div>
+        <div class="workflow-steps">
+          <div class="wf-step">
+            <span class="wf-n">STEP 01</span>
+            <strong>测绘 DWG 解析</strong>
+            <span>坐标校准、高程点/等高线读取、建筑基底与红线提取</span>
+          </div>
+          <div class="wf-step">
+            <span class="wf-n">STEP 02</span>
+            <strong>场地与微气候推导</strong>
+            <span>风向/日照高度角定量计算、视线通廊与三合一交通环路</span>
+          </div>
+          <div class="wf-step">
+            <span class="wf-n">STEP 03</span>
+            <strong>AutoCAD 规范出图</strong>
+            <span>分层矢量总平、建筑柱网平面、平立剖投影对位（DXF/DWG）</span>
+          </div>
+          <div class="wf-step">
+            <span class="wf-n">STEP 04</span>
+            <strong>SketchUp 三维建模</strong>
+            <span>1:1 SU 建模 / Ruby 脚本、冬夏日照阴影校核与 Lumion 渲染</span>
+          </div>
+          <div class="wf-step">
+            <span class="wf-n">STEP 05</span>
+            <strong>A0/A3 展板与交互交付</strong>
+            <span>多图谱视觉排版、指标核验、PDF 印刷稿与 Web 实景漫游</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-// 两侧建筑
-const bldMat = new THREE.MeshLambertMaterial({ color: 0x22335c });
-const bldWin = new THREE.MeshLambertMaterial({ color: 0xffcc44 });
-function addBuilding(x, z, w, h) {
-  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w * 0.8), bldMat);
-  b.position.set(x, h / 2, z);
-  track.add(b);
-  const winMat = bldWin;
-  for (let wy = 1; wy < h; wy += 1.6) {
-    for (let wx = -w / 2 + 0.35; wx <= w / 2 - 0.35; wx += 0.9) {
-      const win = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.4, 0.06), winMat);
-      win.position.set(x + wx, wy, z + (x > 0 ? w * 0.4 : -w * 0.4));
-      track.add(win);
-    }
-  }
-  return b;
-}
-const buildings = [];
-for (let z = 0; z >= -130; z -= 12) {
-  const side = Math.random() > 0.5 ? 1 : -1;
-  buildings.push(addBuilding(side * (5 + Math.random() * 6), z, 2.5 + Math.random() * 2.5, 4 + Math.random() * 6));
-  if (Math.random() > 0.5) {
-    const s2 = side * -1;
-    buildings.push(addBuilding(s2 * (5 + Math.random() * 6), z - 5, 2 + Math.random() * 2, 3 + Math.random() * 4));
-  }
-}
+  <!-- ======================================================================
+       SECTION 02 — INTERACTIVE AUTOCAD BLUEPRINT LAB
+       ====================================================================== -->
+  <section id="cad-lab" class="section section-dark">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 / AUTOCAD VECTOR DRAFTING LAB</div>
+          <h2 class="sec-title">AutoCAD 工程图纸互动检视台</h2>
+        </div>
+        <p class="sec-desc">
+          下方全部深色蓝图均由原始 <code>.dxf</code> 工程文件直接矢量解析渲染，保留真实图层结构与精确坐标网格；支持切换对比彩色总平/效果，并可一键打开交互式 SVG 建筑平立剖图。
+        </p>
+      </div>
 
-// ---------------- 玩家 ----------------
-function createPlayer() {
-  const g = new THREE.Group();
-  const bodyMat = new THREE.MeshLambertMaterial({ color: 0xe53935 });
-  const pantsMat = new THREE.MeshLambertMaterial({ color: 0x1976d2 });
-  const skinMat = new THREE.MeshLambertMaterial({ color: 0xffcc80 });
-  const capMat = new THREE.MeshLambertMaterial({ color: 0x333333 });
-  const shoeMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+      <div id="cad-tabs" class="cad-tabs"></div>
 
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.55, 0.3), bodyMat);
-  body.position.y = 0.95;
-  g.add(body);
+      <div class="cad-workbench">
+        <div class="cad-viewport">
+          <div class="cad-vp-bar">
+            <span id="cad-vp-meta">AUTOCAD VECTOR VIEWPORT</span>
+            <div class="cad-vp-actions">
+              <button id="btn-cad-mode-bp" class="cad-btn active">CAD 矢量蓝图</button>
+              <button id="btn-cad-mode-col" class="cad-btn">对比彩色方案/效果</button>
+            </div>
+          </div>
+          <div id="cad-img-stage" class="cad-img-stage" title="点击进入 400% 高清缩放放大镜">
+            <img id="cad-main-img" src="assets/cad/cad_shui_plan.png" alt="CAD 图纸预览" />
+            <span class="cad-zoom-hint">🔍 点击图纸进入 400% 无损拖拽缩放检视</span>
+          </div>
+        </div>
 
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), skinMat);
-  head.position.y = 1.5;
-  g.add(head);
+        <aside class="cad-inspector">
+          <div class="cad-insp-head">
+            <h3 id="cad-title">山湖叠韵 · 滨水景观方案总平面 CAD</h3>
+            <div id="cad-fname" class="fname">滨水景观设计-方案总平面图.dxf</div>
+          </div>
 
-  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.1, 0.32), capMat);
-  cap.position.y = 1.63;
-  g.add(cap);
-  const capPeak = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, 0.16), capMat);
-  capPeak.position.set(0, 1.57, 0.2);
-  g.add(capPeak);
+          <p id="cad-desc" style="margin:0;font-size:12.8px;color:#94a3b8;line-height:1.65;"></p>
 
-  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.5, 0.2), pantsMat);
-  legL.position.set(-0.12, 0.35, 0);
-  g.add(legL);
-  const legR = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.5, 0.2), pantsMat);
-  legR.position.set(0.12, 0.35, 0);
-  g.add(legR);
-  const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.3), shoeMat);
-  shoeL.position.set(-0.12, 0.06, 0.05);
-  g.add(shoeL);
-  const shoeR = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.12, 0.3), shoeMat);
-  shoeR.position.set(0.12, 0.06, 0.05);
-  g.add(shoeR);
+          <div class="cad-stat-row">
+            <div class="cad-stat">
+              <strong id="cad-stat-ent">7,774</strong>
+              <span>矢量图元数</span>
+            </div>
+            <div class="cad-stat">
+              <strong id="cad-stat-lay">85</strong>
+              <span>CAD 图层数</span>
+            </div>
+            <div class="cad-stat">
+              <strong id="cad-stat-scl">1:500</strong>
+              <span>出图比例</span>
+            </div>
+          </div>
 
-  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.45, 0.14), skinMat);
-  armL.position.set(-0.34, 0.75, 0);
-  g.add(armL);
-  const armR = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.45, 0.14), skinMat);
-  armR.position.set(0.34, 0.75, 0);
-  g.add(armR);
+          <div>
+            <div style="font-family:var(--font-mono);font-size:10.5px;color:#c69249;letter-spacing:1px;margin-bottom:8px;">
+              REAL DXF LAYER HIERARCHY · 真实提取主要图层分布
+            </div>
+            <div id="cad-layer-list" class="cad-layer-list"></div>
+          </div>
 
-  g.userData = { body, legL, legR, armL, armR };
-  // 运动状态
-  g.userData.lane = 1;
-  g.userData.targetX = LANE_X[1];
-  g.userData.vy = 0;
-  g.userData.jumping = false;
-  g.userData.sliding = false;
-  g.userData.slideTimer = 0;
-  g.position.set(LANE_X[1], 0, PLAYER_Z);
-  return g;
-}
+          <div id="cad-interactive-box" class="cad-interactive-launch" style="display:none;">
+            <p>该图纸配套提供可点击交互的矢量 SVG 建筑图：</p>
+            <div class="btn-row">
+              <button id="btn-cad-launch" class="btn-primary" style="width:100%;justify-content:center;font-size:12.5px;padding:9px 14px;"></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-// ---------------- 障碍物 ----------------
-// 类型：贴地障碍（跳）/ 悬空横幅 sign（滑铲）
-const OBS = {
-  train:   { w: 1.0, d: 1.5, h: 1.3, y: 0.65, color: 0xff6f00 },
-  barrier: { w: 0.9, d: 0.4, h: 0.75, y: 0.375, color: 0xf44336 },
-  tall:    { w: 0.9, d: 0.5, h: 1.9, y: 0.95, color: 0x7b1fa2 },
-  double:  { w: 1.1, d: 0.7, h: 1.2, y: 0.6, color: 0x00897b },
-  sign:    { w: 1.2, d: 0.3, h: 1.3, y: 1.85, color: 0xfbc02d }, // 1.2 ~ 2.5 悬空
-};
+  <!-- ======================================================================
+       SECTION 03 — INTERACTIVE SKETCHUP (SU) 3D MODELING WORKSHOP
+       ====================================================================== -->
+  <section id="su-lab" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 / SKETCHUP (SU) 3D MODELING &amp; REAL-TIME WALKTHROUGH</div>
+          <h2 class="sec-title">SketchUp 三维建模与 1:1 实时漫游工坊</h2>
+        </div>
+        <p class="sec-desc">
+          无需安装 SketchUp 客户端，直接在浏览器内 360° 旋转、平移、缩放体验 3 套真实 1:1 建筑与景观三维模型，支持材质实体 / SU 白模推敲 / 结构线框切换、逐构件图层开关及冬夏日照实时阴影校核。
+        </p>
+      </div>
 
-function pickType() {
-  const r = Math.random();
-  const signP = Math.min(0.22, 0.04 + score / 3000);
-  const tallP = Math.min(0.24, 0.05 + score / 2000);
-  if (r < signP) return 'sign';
-  if (r < signP + tallP) return 'tall';
-  if (r < 0.58) return 'train';
-  if (r < 0.8) return 'double';
-  return 'barrier';
-}
+      <div class="su-tabs">
+        <button class="su-tab active">
+          <span class="su-tag">MODEL 01 · SKP + WEBGL2 实时阴影</span>
+          <strong>富源半山雅墅 · 新中式实景漫游</strong>
+          <span>支持 25.56°N 冬至 41° / 夏至 87.9° 日照模拟、6 视角与 16 节点标注</span>
+        </button>
+        <button class="su-tab">
+          <span class="su-tag">MODEL 02 · 43 SU GROUPS · 24,618 TRIS</span>
+          <strong>曲水茶院 · 建筑 1:1 三维模型</strong>
+          <span>柱网、双坡屋顶、两层通高表演厅与亲水栈台 · 支持白模/线框切换</span>
+        </button>
+        <button class="su-tab">
+          <span class="su-tag">MODEL 03 · 24 SU GROUPS · RUBY 脚本</span>
+          <strong>富源半山雅墅 · 法式古典对称庄园</strong>
+          <span>十字双轴三层喷泉、八角穹顶茶亭、罗马柱花架与修剪绿篱墙</span>
+        </button>
+      </div>
 
-function buildObstacleMesh(type) {
-  const t = OBS[type];
-  const g = new THREE.Group();
-  if (type === 'train') {
-    const body = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h * 0.7, t.d), new THREE.MeshLambertMaterial({ color: t.color }));
-    body.position.y = t.h * 0.35;
-    g.add(body);
-    const roof = new THREE.Mesh(new THREE.BoxGeometry(t.w * 0.9, 0.15, t.d * 0.9), new THREE.MeshLambertMaterial({ color: 0xffe082 }));
-    roof.position.y = t.h * 0.75;
-    g.add(roof);
-    for (const sx of [-t.w / 4, t.w / 4]) {
-      const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.1, 10), new THREE.MeshLambertMaterial({ color: 0x555555 }));
-      wheel.rotation.z = Math.PI / 2;
-      wheel.position.set(sx, 0.1, t.d / 2 - 0.1);
-      g.add(wheel);
-      const wheel2 = wheel.clone();
-      wheel2.position.z = -t.d / 2 + 0.1;
-      g.add(wheel2);
-    }
-  } else if (type === 'barrier') {
-    const postL = new THREE.Mesh(new THREE.BoxGeometry(0.1, t.h, 0.1), new THREE.MeshLambertMaterial({ color: 0x333333 }));
-    postL.position.set(-t.w / 2 + 0.08, t.h / 2, 0);
-    g.add(postL);
-    const postR = postL.clone();
-    postR.position.x = t.w / 2 - 0.08;
-    g.add(postR);
-    for (let i = 0; i < 3; i++) {
-      const bar = new THREE.Mesh(new THREE.BoxGeometry(t.w - 0.06, 0.08, 0.06), new THREE.MeshLambertMaterial({ color: t.color }));
-      bar.position.y = 0.15 + i * 0.22;
-      g.add(bar);
-    }
-  } else if (type === 'tall') {
-    const wall = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, t.d), new THREE.MeshLambertMaterial({ color: t.color }));
-    wall.position.y = t.h / 2;
-    g.add(wall);
-    const stripe = new THREE.Mesh(new THREE.BoxGeometry(t.w + 0.04, 0.3, t.d + 0.04), new THREE.MeshLambertMaterial({ color: 0xce93d8 }));
-    stripe.position.y = t.h * 0.55;
-    g.add(stripe);
-  } else if (type === 'double') {
-    const a = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h * 0.45, t.d * 0.8), new THREE.MeshLambertMaterial({ color: t.color }));
-    a.position.set(-t.w / 4, t.h * 0.25, 0);
-    g.add(a);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h * 0.45, t.d * 0.8), new THREE.MeshLambertMaterial({ color: 0x80cbc4 }));
-    b.position.set(t.w / 4, t.h * 0.75, 0);
-    g.add(b);
-  } else if (type === 'sign') {
-    // 吊绳
-    const ropeMat = new THREE.MeshLambertMaterial({ color: 0x666666 });
-    for (const sx of [-t.w / 2 + 0.15, t.w / 2 - 0.15]) {
-      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.9, 6), ropeMat);
-      rope.position.set(sx, t.y - 0.45, 0);
-      g.add(rope);
-    }
-    // 横幅
-    const board = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h, t.d), new THREE.MeshLambertMaterial({ color: t.color }));
-    board.position.y = t.y;
-    g.add(board);
-    const bottom = new THREE.Mesh(new THREE.BoxGeometry(t.w, t.h * 0.2, t.d + 0.02), new THREE.MeshLambertMaterial({ color: 0xf57f17 }));
-    bottom.position.y = t.y - t.h / 2 + t.h * 0.1;
-    g.add(bottom);
-  }
-  return g;
-}
+      <div class="su-stage-wrap">
+        <div class="su-stage-bar">
+          <span id="su-stage-label">正在加载交互式 3D 模型...</span>
+          <button id="btn-su-fullscreen" class="cad-btn">⛶ 全屏沉浸体验</button>
+        </div>
+        <div class="su-iframe-box">
+          <iframe id="su-iframe" title="SketchUp 1:1 交互式三维模型" loading="lazy"></iframe>
+        </div>
+      </div>
 
-class Obstacle {
-  constructor(speed, lane) {
-    this.type = pickType();
-    this.t = OBS[this.type];
-    this.lane = lane;
-    this.mesh = buildObstacleMesh(this.type);
-    this.mesh.position.set(LANE_X[lane], 0, -130);
-    scene.add(this.mesh);
-    this.speed = speed;
-    this.scored = false;
-  }
-  update(dt) {
-    this.mesh.position.z += this.speed * dt;
-  }
-  get z() { return this.mesh.position.z; }
-  get cx() { return this.mesh.position.x; }
-  get cy() { return this.t.y; }
-  dispose() { scene.remove(this.mesh); }
-}
+      <div class="su-tech-strip">
+        <div class="su-tech-card">
+          <h4>⚙ SketchUp Ruby 参数化自动化建模能力</h4>
+          <p>除传统手动推拉精细建模（<code>模型.skp</code>）外，掌握利用 SketchUp Ruby API 脚本实现基于 CAD 精准坐标的 1:1 自动分组、自动赋图层与材质生成，大幅提升方案比选与改图效率。</p>
+          <pre class="code-snippet"><span class="cm"># 富源半山雅墅 — SketchUp 原生一键三维建模脚本 (兼容 SU 2014–2026)</span>
+<span class="kw">module</span> FuyuanVillaBuilder
+  PARTS = [
+    { name: <span class="st">'Mountain_Ctx'</span>,   layer: <span class="st">'07_Mountain_Context'</span>, rgb: [173,189,153] },
+    { name: <span class="st">'Villa_Main'</span>,     layer: <span class="st">'01_Architecture'</span>,     rgb: [232,226,214] },
+    { name: <span class="st">'Pond_Water'</span>,     layer: <span class="st">'03_Water_Features'</span>,   rgb: [108,184,205] },
+    { name: <span class="st">'Tea_Pavilion'</span>,   layer: <span class="st">'04_Landscape_Struct'</span>, rgb: [112,84,62]   }
+  ]
+  <span class="cm"># 在 SU Ruby 控制台执行一键生成完整分组与图层：</span>
+  <span class="kw">load</span> File.expand_path(<span class="st">'Build_In_SketchUp.rb'</span>, <span class="st">'SU_3D_Models'</span>)
+<span class="kw">end</span></pre>
+        </div>
 
-// ---------------- 金币 ----------------
-const coinGeom = new THREE.TorusGeometry(0.26, 0.09, 10, 18);
-const coinMat = new THREE.MeshLambertMaterial({ color: 0xffd700 });
-class Coin {
-  constructor(speed, lane, z) {
-    this.mesh = new THREE.Mesh(coinGeom, coinMat);
-    this.mesh.position.set(LANE_X[lane], 1.05, z ?? -130);
-    scene.add(this.mesh);
-    this.lane = lane;
-    this.speed = speed;
-    this.taken = false;
-  }
-  update(dt) {
-    this.mesh.position.z += this.speed * dt;
-    this.mesh.rotation.y += 3 * dt;
-    this.mesh.rotation.x = Math.PI / 3;
-  }
-  get z() { return this.mesh.position.z; }
-  dispose() { scene.remove(this.mesh); }
-}
+        <div class="su-tech-card">
+          <h4>🧩 多软件协同与三维资产全格式交付</h4>
+          <p>打通“CAD 矢量底图 → SketchUp 实体建模 → Lumion 12 / Blender 渲染表现 → WebGL 交互汇报”完整三维管线，保障不同甲方与团队间的无缝协作。</p>
+          <div class="format-chips" style="margin-bottom:14px;">
+            <span class="format-chip">.SKP 原生模型</span>
+            <span class="format-chip">.RB Ruby 建模脚本</span>
+            <span class="format-chip">.DAE (Lumion 12 对接)</span>
+            <span class="format-chip">.GLB / .OBJ 通用网格</span>
+            <span class="format-chip">.BLEND (Blender 场景)</span>
+            <span class="format-chip">WebGL2 离线漫游</span>
+          </div>
+          <div style="font-size:12.6px;color:var(--ink-2);line-height:1.7;border-top:1px dashed var(--rule);padding-top:12px;">
+            <strong>模型实测亮点：</strong><br />
+            • <strong>曲水茶院</strong>：输出 <code>.dae / .glb / .obj / .mtl</code>，精准呈现 1:3.5 双坡屋面与通高木构梁架；<br />
+            • <strong>富源半山雅墅双方案</strong>：同基地两套独立 SU 模型，同步验证冬至 41° 南向无遮挡采暖与夏季 32° 午后西晒遮荫效果；<br />
+            • <strong>山湖叠韵滨水景观</strong>：基于真实 9.94m 山地高程构建 <code>.blend</code> 全场地形三维模型并输出鸟瞰及 3 处节点透视。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-// ---------------- 粒子 ----------------
-const PARTICLE_MATS = [0xff5722, 0xffd700, 0xffffff].map(c => new THREE.MeshLambertMaterial({ color: c }));
-class Particle {
-  constructor(x, y, z, colorIdx) {
-    this.mesh = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), PARTICLE_MATS[colorIdx ?? 0]);
-    this.mesh.position.set(x, y, z);
-    scene.add(this.mesh);
-    this.vx = (Math.random() - 0.5) * 4;
-    this.vy = 1 + Math.random() * 3;
-    this.vz = (Math.random() - 0.5) * 3;
-    this.life = 0.7 + Math.random() * 0.4;
-    this.age = 0;
-  }
-  update(dt) {
-    this.age += dt;
-    this.vy -= 8 * dt;
-    this.mesh.position.x += this.vx * dt;
-    this.mesh.position.y += this.vy * dt;
-    this.mesh.position.z += this.vz * dt;
-    this.mesh.rotation.x += 4 * dt;
-    this.mesh.rotation.y += 4 * dt;
-    const k = 1 - this.age / this.life;
-    this.mesh.scale.setScalar(Math.max(0.01, k));
-  }
-  get dead() { return this.age >= this.life; }
-  dispose() { scene.remove(this.mesh); }
-}
+  <!-- ======================================================================
+       SECTION 04 — FOUR COMPLETE PROJECT MONOGRAPHS
+       ====================================================================== -->
+  <div id="projects">
+    <!-- ==================== PROJECT 01 ==================== -->
+    <section id="proj-01" class="project-block">
+      <div class="container">
+        <div class="proj-header">
+          <div>
+            <div class="proj-num">PROJECT 01 // 山地校园公共滨水开放空间设计</div>
+            <h2 class="proj-title">《山湖叠韵 · 洄澜书境》重庆高校滨水景观设计</h2>
+            <p class="proj-sub">RESILIENT SPONGE WATERFRONT OPEN SPACE · 重庆山地校园 · 个人独立完成 · 完整 A0 双联展板 + 10 项专项分析</p>
+          </div>
+          <div class="proj-tags">
+            <span class="proj-tag">AutoCAD 1:500</span>
+            <span class="proj-tag">Blender 3D</span>
+            <span class="proj-tag">A0 双联展板</span>
+            <span class="proj-tag">海绵城市</span>
+          </div>
+        </div>
 
-// ---------------- 音效（Web Audio 合成） ----------------
-let actx = null;
-function initAudio() {
-  if (!actx) {
-    try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
-  }
-  if (actx && actx.state === 'suspended') actx.resume();
-}
-function beep(freq, dur, type, vol, slideTo) {
-  if (!actx || actx.state !== 'running') return;
-  const t = actx.currentTime;
-  const o = actx.createOscillator();
-  const g = actx.createGain();
-  o.type = type || 'square';
-  o.frequency.setValueAtTime(freq, t);
-  if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(slideTo, 1), t + dur);
-  g.gain.setValueAtTime(vol || 0.1, t);
-  g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-  o.connect(g); g.connect(actx.destination);
-  o.start(t); o.stop(t + dur);
-}
-const SFX = {
-  jump:  () => beep(260, 0.12, 'square', 0.06, 520),
-  slide: () => beep(220, 0.15, 'sawtooth', 0.05, 90),
-  coin:  () => beep(880, 0.09, 'sine', 0.12, 1320),
-  crash: () => beep(160, 0.4, 'sawtooth', 0.18, 40),
-  lane:  () => beep(520, 0.06, 'sine', 0.05, 640),
-};
+        <div class="kpi-strip">
+          <div class="kpi-box"><strong>10,773.85 ㎡</strong><span>总用地面积</span></div>
+          <div class="kpi-box"><strong>4,507.87 ㎡</strong><span>中心静湖 (41.8%)</span></div>
+          <div class="kpi-box"><strong>65.1%</strong><span>陆地绿化率 (达标)</span></div>
+          <div class="kpi-box"><strong>81.7%</strong><span>综合蓝绿率</span></div>
+          <div class="kpi-box"><strong>9.94 m</strong><span>实测山地高差</span></div>
+          <div class="kpi-box"><strong>283.15 m</strong><span>四类柔性生态岸线</span></div>
+        </div>
 
-// ---------------- 初始化 ----------------
-function init() {
-  // 清理旧对象
-  for (const o of obstacles || []) o.dispose();
-  for (const c of coins || []) c.dispose();
-  for (const p of particles || []) p.dispose();
+        <div class="proj-hero-grid">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_01_aerial.jpg" data-group="shui-renders" data-title="《山湖叠韵 · 洄澜书境》整体鸟瞰效果图" data-sub="东南向西北俯瞰全园 · 呈现环湖慢行闭环、临波书阁栈道、枕山剧场与东北叠水湿地">
+              <img src="assets/images/shui/render_01_aerial.jpg" alt="山湖叠韵整体鸟瞰图" />
+              <span class="figure-badge">3D AERIAL RENDER · 东南向西北俯瞰</span>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>整体三维鸟瞰表现</strong> — 依山就势、层层退台的山地校园活力客厅</span>
+              <small>点击放大检视</small>
+            </figcaption>
+          </figure>
 
-  if (player) scene.remove(player);
-  player = createPlayer();
-  scene.add(player);
+          <div class="narrative-card">
+            <div>
+              <h4>设计构思：“一湖、一环、双心、四区、八景”</h4>
+              <p>
+                解析原始测绘 DWG 中 159 个重庆高程点，直面场地南高北低、东南高东北低（高差 9.94 m）的环湖盆地特征，不搞大挖大填，以柔和退台与海绵生态策略重构校园公共客厅。
+              </p>
+              <div class="point-list">
+                <div class="point-item"><strong>一湖四驳岸</strong>：完整保留 4,508 ㎡ 自然湖域，以草岸、置石、架空栈道、湿地挺水植物柔性化 283 m 岸线。</div>
+                <div class="point-item"><strong>一平一坡双主场</strong>：西北 395.8 ㎡「洄澜水门」迎宾广场 + 南岸 1,065 ㎡「枕山剧场 &amp; 晴川草坪」活力主场。</div>
+                <div class="point-item"><strong>化弊为利·落英跌谷</strong>：将东北角低于常水位 2.7 m 的天然低谷转化为三级青石溢流跌水与梯级雨水净化湿地。</div>
+              </div>
+            </div>
 
-  obstacles = []; coins = []; particles = [];
-  score = 0; coinCount = 0;
-  gameSpeed = 12;
-  elapsed = 0;
-  spawnTimer = 0;
-  paused = false;
-  elScore.textContent = '0'; elCoins.textContent = '0';
-}
+            <div class="action-bar">
+              <button class="btn-ink" data-lightbox="assets/images/shui/board_a0_01.jpg" data-group="a0-boards" data-title="A0 展板 01/02 · 方案总平与场地分析" data-sub="1189 × 841 mm · 原图比例 1:500 · 支持滚轮 400% 放大检视细节">
+                📋 检视 A0 展板 01
+              </button>
+              <button class="btn-subtle" data-lightbox="assets/images/shui/board_a0_02.jpg" data-group="a0-boards" data-title="A0 展板 02/02 · 专项配置与效果表现" data-sub="1189 × 841 mm · 节点/材质/夜景/植物/剖立面与节点透视">
+                📋 检视 A0 展板 02
+              </button>
+              <a class="btn-subtle" href="assets/pdfs/A0_01_滨水景观_方案总平与场地分析.pdf" target="_blank">📄 下载 A0 PDF</a>
+            </div>
+          </div>
+        </div>
 
-// ---------------- 波次生成（保证至少一条通路） ----------------
-function spawnWave() {
-  const freeLane = Math.floor(Math.random() * 3);
-  const blockCount = (score > 500 && Math.random() < 0.5) ? 2 : 1;
-  const candidates = [0, 1, 2].filter(l => l !== freeLane);
-  for (let i = candidates.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-  }
-  const blocked = candidates.slice(0, blockCount);
-  for (const lane of blocked) obstacles.push(new Obstacle(gameSpeed, lane));
+        <!-- 10-Map Interactive Analysis Deck -->
+        <div class="analysis-deck">
+          <div class="deck-head">
+            <h4>📊 十大专项分析与设计配置图谱（点击切换检视）</h4>
+            <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-muted);">10 SPECIALIZED LANDSCAPE DIAGRAMS</span>
+          </div>
+          <div id="shui-map-pills" class="map-pills"></div>
+          <div class="deck-stage">
+            <div id="shui-deck-zoom" class="deck-img-box" title="点击进入高清画廊放大镜">
+              <img id="shui-deck-img" src="assets/images/shui/map_01_masterplan.jpg" alt="滨水景观专项分析图" />
+            </div>
+            <div class="deck-info">
+              <div id="shui-deck-meta" class="deck-meta">ANALYSIS SHEET 01 / 10</div>
+              <h5 id="shui-deck-title">方案彩色总平面图</h5>
+              <p id="shui-deck-desc"></p>
+              <button class="btn-subtle" onclick="document.getElementById('shui-deck-zoom').click()">🔍 高清放大浏览全套 10 张图谱</button>
+            </div>
+          </div>
+        </div>
 
-  const n = 3 + Math.floor(Math.random() * 2);
-  for (let i = 0; i < n; i++) coins.push(new Coin(gameSpeed, freeLane, -130 + i * 4.2));
-}
+        <!-- 3 Local Perspective Renderings -->
+        <div class="gallery-3">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_02_amphitheater.jpg" data-group="shui-renders" data-title="节点 05/06 · 枕山剧场与晴川草坪" data-sub="6 级青石嵌草扇形露天剧场（可容 250 人）衔接 770 ㎡ 向阳大草坪">
+              <img src="assets/images/shui/render_02_amphitheater.jpg" alt="枕山剧场与晴川草坪" />
+              <span class="figure-badge">NODE 05 / 06</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>枕山剧场与晴川草坪</strong>（+296.8m）</span><small>可容 250 人</small></figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_03_deck.jpg" data-group="shui-renders" data-title="节点 02 · 临波书阁亲水挑台" data-sub="紧贴二教学楼南岸的碳化重竹架空栈道、观水挑台与阅读廊架">
+              <img src="assets/images/shui/render_03_deck.jpg" alt="临波书阁亲水挑台" />
+              <span class="figure-badge">NODE 02</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>临波书阁亲水挑台</strong>（+294.5m）</span><small>碳化重竹栈道</small></figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_04_cascade.jpg" data-group="shui-renders" data-title="节点 03 · 落英跌谷溢流叠水湿地" data-sub="化东北角 2.7 m 负高差为三级青石溢流跌水与水杉净水湿地栈桥">
+              <img src="assets/images/shui/render_04_cascade.jpg" alt="落英跌谷叠水湿地" />
+              <span class="figure-badge">NODE 03</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>落英跌谷叠水湿地</strong>（+292.5m）</span><small>2.7m 跌水净化</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-// ---------------- 碰撞 ----------------
-function aabbOverlap(px, py, pw, ph, ox, oy, ow, oh, pz, oz) {
-  if (Math.abs(pz - oz) > 0.85) return false;
-  return Math.abs(px - ox) < (pw + ow) / 2 && Math.abs(py - oy) < (ph + oh) / 2;
-}
+    <!-- ==================== PROJECT 02 ==================== -->
+    <section id="proj-02" class="project-block">
+      <div class="container">
+        <div class="proj-header">
+          <div>
+            <div class="proj-num">PROJECT 02 // 新中式现代园林茶室建筑设计</div>
+            <h2 class="proj-title">《曲水茶院》临湖茶室建筑与竹影水庭院设计</h2>
+            <p class="proj-sub">NEW-CHINESE LAKESIDE TEA PAVILION · 平立剖 CAD 严格对位 + SU 1:1 建模 + 实景透视表现</p>
+          </div>
+          <div class="proj-tags">
+            <span class="proj-tag">AutoCAD 平立剖</span>
+            <span class="proj-tag">SketchUp 3D</span>
+            <span class="proj-tag">交互式 SVG 图纸</span>
+            <span class="proj-tag">建筑单体</span>
+          </div>
+        </div>
 
-// ---------------- 更新 ----------------
-function update(dt) {
-  elapsed += dt;
-  gameSpeed = Math.min(26, 12 + score / 250);
-  spawnTimer -= dt;
-  if (spawnTimer <= 0) {
-    spawnWave();
-    spawnTimer = Math.max(0.9, 2.1 - score / 1200);
-  }
+        <div class="kpi-strip cols-5">
+          <div class="kpi-box"><strong>487.50 ㎡</strong><span>总建筑面积 (两层)</span></div>
+          <div class="kpi-box"><strong>21.6 × 15.6 m</strong><span>1–6 / A–E 标准柱网</span></div>
+          <div class="kpi-box"><strong>74 + 14 座</strong><span>室内 / 户外亲水茶座</span></div>
+          <div class="kpi-box"><strong>~7.2 m</strong><span>表演厅两层通高净高</span></div>
+          <div class="kpi-box"><strong>1 : 3.5</strong><span>深灰平瓦轻缓双坡</span></div>
+        </div>
 
-  // 玩家
-  const u = player.userData;
-  player.position.x += (player.userData.targetX - player.position.x) * Math.min(1, dt * 12);
-  if (player.userData.jumping) {
-    player.userData.vy -= GRAVITY * dt;
-    player.position.y += player.userData.vy * dt;
-    if (player.position.y <= 0) {
-      player.position.y = 0;
-      player.userData.jumping = false;
-      player.userData.vy = 0;
-    }
-  }
-  if (player.userData.sliding) {
-    player.userData.slideTimer -= dt;
-    if (player.userData.slideTimer <= 0) player.userData.sliding = false;
-  }
+        <div class="proj-hero-grid">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/chashi/render_02_interior.jpg" data-group="chashi-renders" data-title="《曲水茶院》室内两层通高表演厅与露天竹影水庭院" data-sub="左借露天竹影水庭天光，右揽折叠门外开阔湖景，顶部外露暖胡桃木双坡梁架">
+              <img src="assets/images/chashi/render_02_interior.jpg" alt="曲水茶院室内表演厅透视图" />
+              <span class="figure-badge">INTERIOR PERSPECTIVE · 两层通高表演厅</span>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>室内表演厅空间剖视体验</strong> — 露天水庭 × 通高木构 × 折叠门借湖</span>
+              <small>净高 7.2 m</small>
+            </figcaption>
+          </figure>
 
-  // 跑步/跳跃动画
-  const run = player.userData.jumping ? 0 : Math.sin(elapsed * 14) * 0.35;
-  u.legL.rotation.x = run;
-  u.legR.rotation.x = -run;
-  const armSwing = player.userData.jumping ? 0.9 : run * 0.6;
-  u.armL.rotation.x = -armSwing;
-  u.armR.rotation.x = armSwing;
+          <div class="narrative-card">
+            <div>
+              <h4>空间营造与建筑语汇</h4>
+              <p>
+                立足 90×90 m 滨湖公园基地，以“粉墙、黛瓦、暖木、曲水、修竹”为当代新中式材料基调，构建外显水平舒展、内藏立体互动的东方茶文化公共建筑。
+              </p>
+              <div class="point-list">
+                <div class="point-item"><strong>四级亲水标高过渡</strong>：湖面 (-0.800) → 亲水木栈台 (-0.450) → 2.4 m 深滨水檐廊 (±0.000) → 茶艺表演台 (+0.150)。</div>
+                <div class="point-item"><strong>露天竹影天光水庭</strong>：C–D 轴局部敞开屋顶引入自然天光与修竹，二层雅间木格栅窗俯瞰表演厅，实现动静分离与立体视线互动。</div>
+                <div class="point-item"><strong>跌落江南双坡天际线</strong>：西翼 1–2 轴退让成林荫露台，东翼 5–6 轴微降一级做有盖观湖亭廊（檐口 +6.500），轻盈灵动。</div>
+              </div>
+            </div>
 
-  // 滑铲姿态（压低 + 倾斜）
-  const slideK = player.userData.sliding ? 1 : 0;
-  u.body.rotation.x = -0.5 * slideK;
-  u.legL.position.y = 0.35 - 0.22 * slideK;
-  u.legR.position.y = 0.35 - 0.22 * slideK;
-  u.body.position.y = 0.95 - 0.35 * slideK;
-  u.armL.position.y = 0.75 - 0.45 * slideK;
-  u.armR.position.y = 0.75 - 0.45 * slideK;
-  player.rotation.x = 0.35 * slideK;
+            <div class="action-bar">
+              <button class="btn-ink" data-studio-title="曲水茶院 · 交互式柱网与各层平面方案图" data-studio-url="assets/interactive/chashi_plan.html">
+                📐 交互式各层平面图
+              </button>
+              <button class="btn-ink" data-studio-title="曲水茶院 · 南/东立面与 1-1/2-2 剖面深化方案" data-studio-url="assets/interactive/chashi_elev.html">
+                📏 交互式平立剖图纸
+              </button>
+              <button class="btn-subtle" data-studio-title="曲水茶院 · SketchUp 1:1 建筑三维模型" data-studio-url="assets/interactive/chashi_3d.html">
+                🧊 打开 3D SU 模型
+              </button>
+            </div>
+          </div>
+        </div>
 
-  // 枕木移动（前进感）
-  for (const s of sleepers) {
-    s.position.z += gameSpeed * dt;
-    if (s.position.z > 8) s.position.z -= 144;
-  }
+        <div class="gallery-2">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/chashi/render_01_lakeside.jpg" data-group="chashi-renders" data-title="《曲水茶院》东南临湖主视角透视图" data-sub="主檐口 +6.900 / 屋脊 +8.400 · 素白粉墙、深灰钛锌板屋面与超白落地折叠门">
+              <img src="assets/images/chashi/render_01_lakeside.jpg" alt="东南临湖主视角透视图" />
+              <span class="figure-badge">EXTERIOR 01 · 东南临湖主视角</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>东南临湖主立面透视</strong> — 全长 2.4 m 深挑檐压低亲水尺度</span><small>轴 1–6 (21.6 m)</small></figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/chashi/render_03_entrance.jpg" data-group="chashi-renders" data-title="《曲水茶院》西侧林荫入口透视图" data-sub="素白景墙水平画框透视远湖，青石步径穿林引客入竹影门厅">
+              <img src="assets/images/chashi/render_03_entrance.jpg" alt="西侧林荫入口透视图" />
+              <span class="figure-badge">EXTERIOR 02 · 西侧林荫入口</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>西侧林荫入口透视</strong> — 景墙画框漏景与苔藓青石归茶径</span><small>人行主入口</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  // 障碍/金币/粒子
-  for (const o of obstacles) o.update(dt);
-  for (const c of coins) c.update(dt);
-  for (const p of particles) p.update(dt);
+    <!-- ==================== PROJECT 03 ==================== -->
+    <section id="proj-03" class="project-block">
+      <div class="container">
+        <div class="proj-header">
+          <div>
+            <div class="proj-num">PROJECT 03 // 高海拔半山私家别墅园林景观设计（方案 A · 新中式自然山居）</div>
+            <h2 class="proj-title">《依山引泉 · 隐翠康养》富源半山雅墅景观推导设计</h2>
+            <p class="proj-sub">HIGH-ALTITUDE PASSIVE ENERGY VILLA GARDEN · 云南曲靖富源 · 海拔 2080.55 m · 零采暖零空调微气候节能方案</p>
+          </div>
+          <div class="proj-tags">
+            <span class="proj-tag">AutoCAD 1:150</span>
+            <span class="proj-tag">SU + Ruby 脚本</span>
+            <span class="proj-tag">日照阴影实测</span>
+            <span class="proj-tag">288 万预算控制</span>
+          </div>
+        </div>
 
-  // 玩家碰撞盒（站立/滑铲；跳跃时整体上移）
-  const jumpY = player.position.y;
-  let phw = 0.42, phh = 1.55, phy = 1.0 + jumpY;
-  if (player.userData.sliding) { phh = 0.6; phy = 0.5 + jumpY; }
-  const px = player.position.x, py = phy, pz = PLAYER_Z;
+        <div class="kpi-strip cols-5">
+          <div class="kpi-box"><strong>738.57 ㎡</strong><span>用地面积 (景观 520㎡)</span></div>
+          <div class="kpi-box"><strong>2080.55 m</strong><span>海拔高度 (25.56°N)</span></div>
+          <div class="kpi-box"><strong>41.0° / 87.9°</strong><span>冬至 / 夏至正午太阳角</span></div>
+          <div class="kpi-box"><strong>288.0 万</strong><span>估算造价 (余额 524万)</span></div>
+          <div class="kpi-box"><strong>85% +</strong><span>园林运行能耗降幅</span></div>
+        </div>
 
-  // 玩家 vs 障碍
-  for (const o of obstacles) {
-    if (aabbOverlap(px, py, phw, phh, o.cx, o.cy, o.t.w, o.t.h, pz, o.z)) {
-      for (let i = 0; i < 14; i++) particles.push(new Particle(px, py + 0.8, pz, 0));
-      SFX.crash();
-      gameOver();
-      return;
-    }
-  }
+        <div class="proj-hero-grid">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/villa_cn/board_01_masterplan.jpg" data-group="villa-cn" data-title="富源半山雅墅 · 新中式园林景观设计总平面图 (LD-01)" data-sub="1:150 @ A3 · 16 大景观节点 + 原始测绘底图零误差套绘">
+              <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="富源半山雅墅总平面图" />
+              <span class="figure-badge">SHEET LD-01 · 1:150 彩色总平面图</span>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>新中式总平面展板 (LD-01)</strong> — 一环贯通、一池映翠、北屏南敞、六区共生</span>
+              <small>16 大节点</small>
+            </figcaption>
+          </figure>
 
-  // 玩家 vs 金币
-  for (let i = coins.length - 1; i >= 0; i--) {
-    const c = coins[i];
-    if (!c.taken && Math.abs(c.z - pz) < 1.1 && Math.abs(c.mesh.position.x - px) < 0.6 && Math.abs(c.mesh.position.y - (py + 0.5)) < 1.0) {
-      c.taken = true;
-      coins.splice(i, 1);
-      c.dispose();
-      coinCount++;
-      elCoins.textContent = coinCount;
-      SFX.coin();
-      for (let j = 0; j < 5; j++) particles.push(new Particle(c.mesh.position.x, 1.0, pz, 1));
-    }
-  }
+          <div class="narrative-card">
+            <div>
+              <h4>四大业主刚性需求 × 被动式节能逻辑</h4>
+              <p>
+                针对高海拔“冬寒非夏热”气候（昆明准静止锋东北寒风）及家中 2 位年迈父母 + 2 位住家工人的真实生活场景，以定量微气候推导取代空洞造景。
+              </p>
+              <div class="point-list">
+                <div class="point-item"><strong>重力引泉替代高耗能泳池</strong>：利用东北既有圆井承接山顶溪泉（+19.6 m 落差）重力自流，营造 78.4 ㎡ 喀斯特叠瀑与浅水生态锦鲤池，夏季西南风过水降温 2–4℃。</div>
+                <div class="point-item"><strong>西北隅「隐翠」私密茶座</strong>：距大门对角最远（&gt;28 m），叠石+漏窗影壁+翠竹障景，北西挡风、东南纳 41° 冬阳。</div>
+                <div class="point-item"><strong>三合一无障碍 + 30 秒双出口逃生</strong>：全园零台阶 1.5–1.8 m 环路，东侧 4.85 m 廊道实现彻底主仆分流，增设西南 1.8 m 应急次门与太阳能断电地灯。</div>
+              </div>
+            </div>
 
-  // 清理出屏
-  for (let i = obstacles.length - 1; i >= 0; i--) {
-    if (obstacles[i].z > 12) { obstacles[i].dispose(); obstacles.splice(i, 1); }
-  }
-  for (let i = coins.length - 1; i >= 0; i--) {
-    if (coins[i].z > 12) { coins[i].dispose(); coins.splice(i, 1); }
-  }
-  for (let i = particles.length - 1; i >= 0; i--) {
-    if (particles[i].dead) { particles[i].dispose(); particles.splice(i, 1); }
-  }
+            <div class="action-bar">
+              <button class="btn-ink" data-studio-title="富源半山雅墅 · 1:1 交互式 3D 实景漫游与日照校核" data-studio-url="assets/interactive/villa_cn_3d.html">
+                🧊 启动 1:1 交互式 3D 漫游
+              </button>
+              <a class="btn-subtle" href="assets/pdfs/A3_富源半山雅墅_新中式总平面图.pdf" target="_blank">📄 打开 LD-01 PDF</a>
+            </div>
+          </div>
+        </div>
 
-  // 计分
-  for (const o of obstacles) {
-    if (o.z > 2 && !o.scored) { o.scored = true; score += 10; }
-  }
-  score += Math.floor(gameSpeed * dt);
-  elScore.textContent = score;
+        <div class="gallery-2">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/villa_cn/board_02_analysis.jpg" data-group="villa-cn" data-title="富源半山雅墅 · 场地微气候、功能流线与低能耗推导分析图 (LD-02)" data-sub="A3 四宫格推导展板：微气候水文 / 功能分区 / 三合一逃生环路 / 南北与东西节能剖面">
+              <img src="assets/images/villa_cn/board_02_analysis.jpg" alt="微气候与流线推导分析图" />
+              <span class="figure-badge">SHEET LD-02 · 微气候与节能推导</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>四宫格推导分析展板 (LD-02)</strong> — 含 41° 冬阳与过风降温双剖面</span><small>A3 横版</small></figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/villa_cn/board_03_3d_views.jpg" data-group="villa-cn" data-title="富源半山雅墅 · 1:1 三维建筑景观模型与微气候日照实测图 (LD-03)" data-sub="实测冬至 12:00 (41.0°) 采暖透光与夏季 16:30 (32°) 西晒落叶林+紫藤花架控晒">
+              <img src="assets/images/villa_cn/board_03_3d_views.jpg" alt="3D多角度鸟瞰与日照实测图" />
+              <span class="figure-badge">SHEET LD-03 · SU 3D 日照阴影实测</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>三维日照阴影实测展板 (LD-03)</strong> — 冬至采暖与夏季控晒可视化校核</span><small>GLB / SKP 1:1</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  if (score > highScore) {
-    highScore = score;
-    localStorage.setItem('subwayHigh3d', highScore);
-    elHigh.textContent = highScore;
-  }
-}
+    <!-- ==================== PROJECT 04 (WITH DUAL-STYLE SLIDER!) ==================== -->
+    <section id="proj-04" class="project-block">
+      <div class="container">
+        <div class="proj-header">
+          <div>
+            <div class="proj-num">PROJECT 04 // 同场地风格深化与多方案比选能力展示（方案 B · 法式古典对称庄园）</div>
+            <h2 class="proj-title">《礼序山居》富源半山雅墅 · 法式古典对称庄园方案</h2>
+            <p class="proj-sub">FRENCH CLASSICAL FORMAL CHATEAU GARDEN · 建筑欧式基因统一 · 十字双轴 × 被动式低能耗深度耦合</p>
+          </div>
+          <div class="proj-tags">
+            <span class="proj-tag">双风格同基地对比</span>
+            <span class="proj-tag">法式十字轴线</span>
+            <span class="proj-tag">SU Ruby 参数化</span>
+            <span class="proj-tag">312 万预算</span>
+          </div>
+        </div>
 
-// ---------------- 游戏状态 ----------------
-function gameOver() {
-  gameRunning = false;
-  paused = false;
-  overlay.classList.remove('hidden');
-  overlay.querySelector('h1').textContent = '💥 撞上了！';
-  overlay.querySelector('p').textContent = `跑了 ${score}m &nbsp;|&nbsp; 收集 🪙${coinCount}`;
-  startBtn.textContent = '再来一局';
-}
+        <!-- SIGNATURE INTERACTIVE DUAL-STYLE COMPARISON SLIDER -->
+        <div class="compare-shell">
+          <div class="compare-top">
+            <div>
+              <h4>⇄ 同场地双风格像素级交互对比滑块（拖动中间滑块实时比选）</h4>
+              <p>基于同一份 <code>富源-晏总半山别墅.dwg</code> 测绘底图，演示面对同一业主需求与高海拔气候约束时的多风格精准驾驭能力</p>
+            </div>
+            <div class="compare-controls">
+              <button class="cad-btn active" data-cmp-mode="plan">对比总平面图 (LD-01 vs FL-01)</button>
+              <button class="cad-btn" data-cmp-mode="3d">对比 3D 实景模型 (LD-03 vs FL-03)</button>
+              <button class="cad-btn" data-cmp-pos="100">仅新中式</button>
+              <button class="cad-btn" data-cmp-pos="50">50 / 50</button>
+              <button class="cad-btn" data-cmp-pos="0">仅法式古典</button>
+            </div>
+          </div>
 
-function togglePause() {
-  if (!gameRunning || paused) return;
-  paused = true;
-  overlay.classList.remove('hidden');
-  overlay.querySelector('h1').textContent = '⏸ 已暂停';
-  overlay.querySelector('p').textContent = '休息一下，随时继续';
-  startBtn.textContent = '继续';
-}
-function resumeGame() {
-  paused = false;
-  overlay.classList.add('hidden');
-}
-function startGame() {
-  initAudio();
-  init();
-  gameRunning = true;
-  paused = false;
-  overlay.classList.add('hidden');
-}
+          <div id="compare-viewport" class="compare-viewport">
+            <img id="cmp-img-right" src="assets/images/villa_fr/board_01_masterplan.jpg" alt="方案 B 法式古典庄园" />
+            <div id="compare-overlay" class="compare-overlay">
+              <img id="cmp-img-left" src="assets/images/villa_cn/board_01_masterplan.jpg" alt="方案 A 新中式自然山居" />
+            </div>
+            <div id="compare-divider" class="compare-divider">
+              <div class="compare-handle">⇄</div>
+            </div>
+            <span id="cmp-lbl-left" class="compare-label left">方案 A · 新中式自然山居总平 (LD-01)</span>
+            <span id="cmp-lbl-right" class="compare-label right">方案 B · 法式古典对称庄园总平 (FL-01)</span>
+          </div>
 
-// ---------------- 主循环 ----------------
-let lastTime = 0;
-function loop(time) {
-  const dt = Math.min(0.05, (time - lastTime) / 1000 || 0.016);
-  lastTime = time;
-  if (gameRunning && !paused) update(dt);
-  renderer.render(scene, camera);
-  requestAnimationFrame(loop);
-}
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th>方案 A · 新中式自然山居（LD 系列）</th>
+                <th>方案 B · 法式古典对称庄园（FL 系列）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>空间骨架与构图</td>
+                <td>有机自然曲线，“一环贯通、一池映翠、曲径通幽”</td>
+                <td>严整十字双轴（对齐客厅西窗），左右镜像对称礼序</td>
+              </tr>
+              <tr>
+                <td>重力山泉水景核</td>
+                <td>78.4 ㎡ 喀斯特叠石瀑布 + 有机生态锦鲤浅水池</td>
+                <td>68.5 ㎡ 直径 6.3 m 三层圆形古典涌泉 + 直线镜面水渠</td>
+              </tr>
+              <tr>
+                <td>西北隐蔽私密茶座</td>
+                <td>16 ㎡ 新中式碳化木构「隐翠茶亭」+ 漏窗照壁翠竹障景</td>
+                <td>8 柱托斯卡纳八角穹顶茶亭 + 2.1 m 修剪绿墙“秘密花园”</td>
+              </tr>
+              <tr>
+                <td>南向采暖与铺装</td>
+                <td>低矮阳光草坪 + 云南烧面青石板无障碍环路</td>
+                <td>高度 ≤0.55 m 对称刺绣模纹花坛 + 45° 凡尔赛莱姆石菱格拼花</td>
+              </tr>
+              <tr>
+                <td>工程造价与余额</td>
+                <td>约 <strong>288.0 万元</strong>（预算余额 524 万，节余 236 万）</td>
+                <td>约 <strong>312.0 万元</strong>（预算余额 524 万，节余 212 万）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-// ---------------- 控制 ----------------
-startBtn.addEventListener('click', () => {
-  initAudio();
-  if (gameRunning && paused) resumeGame();
-  else startGame();
-});
-pauseBtn.addEventListener('click', () => {
-  initAudio();
-  if (gameRunning && !paused) togglePause();
-  else if (paused) resumeGame();
-});
+        <div class="gallery-2">
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/villa_fr/board_02_analysis.jpg" data-group="villa-fr" data-title="富源半山雅墅 · 法式古典风格特征解析与微气候耦合展板 (FL-02)" data-sub="拆解三层重力喷泉立面、八角穹顶亭、凡尔赛菱格铺装、刺绣模纹色板与节能剖面">
+              <img src="assets/images/villa_fr/board_02_analysis.jpg" alt="法式古典风格解析展板" />
+              <span class="figure-badge">SHEET FL-02 · 法式语汇拆解与色板</span>
+            </div>
+            <figcaption class="figure-cap"><span><strong>风格语汇拆解展板 (FL-02)</strong> — 古典构筑立面、材质基因色板与节能剖面</span><small>A3 横版</small></figcaption>
+          </figure>
+          <figure class="figure-card">
+            <div class="figure-img-wrap" data-lightbox="assets/images/villa_fr/board_03_3d_views.jpg" data-group="villa-fr" data-title="富源半山雅墅 · 法式古典对称庄园 1:1 三维实景与日照阴影图 (FL-03)" data-sub="基于 Build_French_In_SketchUp.rb 生成，对接 Lumion 12 渲染底模">
+              <img src="assets/images/villa_fr/board_03_3d_views.jpg" alt="法式古典庄园3D多角度实景图" />
+              <span class="figure-badge">SHEET FL-03 · 法式 3D 实景表现</span>
+            </div>
+            <figcaption class="figure-cap">
+              <span><strong>法式 3D 多角度实景展板 (FL-03)</strong></span>
+              <button class="btn-subtle" style="padding:4px 10px;font-size:11.5px;" data-studio-title="富源半山雅墅 · 法式古典对称庄园 SU 1:1 三维模型" data-studio-url="assets/interactive/villa_fr_3d.html">🧊 打开 3D 模型</button>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </div>
 
-document.addEventListener('keydown', (e) => {
-  initAudio();
-  if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') {
-    if (gameRunning && !paused) togglePause();
-    else if (paused) resumeGame();
-    e.preventDefault(); return;
-  }
-  if (!gameRunning) {
-    if (e.key === ' ') startGame();
-    return;
-  }
-  if (paused) return;
-  const ud = player.userData;
-  if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
-    if (ud.lane > 0) { ud.lane--; ud.targetX = LANE_X[ud.lane]; SFX.lane(); }
-  }
-  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
-    if (ud.lane < 2) { ud.lane++; ud.targetX = LANE_X[ud.lane]; SFX.lane(); }
-  }
-  if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
-    if (!ud.jumping && !ud.sliding) { ud.vy = JUMP_V; ud.jumping = true; SFX.jump(); }
-  }
-  if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
-    if (!ud.jumping && !ud.sliding) { ud.sliding = true; ud.slideTimer = 0.5; SFX.slide(); }
-  }
-  e.preventDefault();
-});
+  <!-- ======================================================================
+       SECTION 05 — A0 / A3 PRESENTATION BOARD & LAYOUT GALLERY
+       ====================================================================== -->
+  <section id="boards" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 / PRESENTATION BOARD DESIGN &amp; VISUAL COMMUNICATION</div>
+          <h2 class="sec-title">A0 / A3 专业展板排版设计画廊</h2>
+        </div>
+        <p class="sec-desc">
+          完整呈现 8 张印刷级成品展板，突出展示版面网格结构、图文信息层级、图例与指标排版及色彩系统控制；点击任意展板可进入 <strong>400% 高清缩放放大镜</strong> 审阅每一处标注细节。
+        </p>
+      </div>
 
-// 触屏
-let touchStartX = 0, touchStartY = 0;
-canvas.addEventListener('touchstart', (e) => {
-  initAudio();
-  touchStartX = e.touches[0].clientX; touchStartY = e.touches[0].clientY;
-}, { passive: false });
-canvas.addEventListener('touchend', (e) => {
-  const dx = (e.changedTouches[0]?.clientX || touchStartX) - touchStartX;
-  const dy = (e.changedTouches[0]?.clientY || touchStartY) - touchStartY;
-  const ud = player.userData;
-  if (Math.abs(dx) > Math.abs(dy)) {
-    if (dx < -30 && ud.lane > 0) { ud.lane--; ud.targetX = LANE_X[ud.lane]; SFX.lane(); }
-    else if (dx > 30 && ud.lane < 2) { ud.lane++; ud.targetX = LANE_X[ud.lane]; SFX.lane(); }
-  } else {
-    if (dy < -30 && !ud.jumping && !ud.sliding) { ud.vy = JUMP_V; ud.jumping = true; SFX.jump(); }
-    else if (dy > 30 && !ud.jumping && !ud.sliding) { ud.sliding = true; ud.slideTimer = 0.5; SFX.slide(); }
-  }
-  e.preventDefault();
-});
+      <div class="board-filters">
+        <button class="map-pill board-filter-btn active" data-filter="all">全部展板 (8)</button>
+        <button class="map-pill board-filter-btn" data-filter="a0">A0 竞赛级大展板 (2)</button>
+        <button class="map-pill board-filter-btn" data-filter="plan">A3 总平面图展板 (2)</button>
+        <button class="map-pill board-filter-btn" data-filter="analysis">A3 分析推导展板 (2)</button>
+        <button class="map-pill board-filter-btn" data-filter="render3d">A3 三维实景展板 (2)</button>
+      </div>
 
-// ---------------- 视口适配 ----------------
-function fit() {
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-}
-window.addEventListener('resize', fit);
-fit();
+      <div class="board-grid">
+        <!-- Board 1 -->
+        <article class="board-card" data-cat="a0">
+          <div class="board-thumb" data-lightbox="assets/images/shui/board_a0_01.jpg" data-group="all-boards" data-title="A0 展板 01/02 · 《山湖叠韵 · 洄澜书境》方案总平与场地分析" data-sub="1189 × 841 mm · 双栏非对称网格 · 深蓝页眉 + 指标表 + 4 宫格分析 + 1:500 总平 + 鸟瞰">
+            <img src="assets/images/shui/board_a0_01.jpg" alt="A0展板 01" loading="lazy" />
+            <span class="board-size-pill">A0 · 1189×841mm</span>
+          </div>
+          <div class="board-body">
+            <h4>A0 SHEET 01/02 — 滨水景观方案总平与场地分析</h4>
+            <p>左栏纵列设计综述、指标表与 4 项前期分析，右栏大视觉突出 1:500 彩色总平、整体鸟瞰及八大节点索引，疏密节奏分明。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">GRID: 1:2 ASYMMETRIC</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A0_01_滨水景观_方案总平与场地分析.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
 
-// ---------------- 启动 ----------------
-init();
-gameRunning = false;
-requestAnimationFrame(loop);
-</script>
+        <!-- Board 2 -->
+        <article class="board-card" data-cat="a0">
+          <div class="board-thumb" data-lightbox="assets/images/shui/board_a0_02.jpg" data-group="all-boards" data-title="A0 展板 02/02 · 《山湖叠韵 · 洄澜书境》专项配置与效果表现" data-sub="1189 × 841 mm · 上中下三段式叙事：4 专项图谱 + 4 剖立面详图 + 3 节点透视">
+            <img src="assets/images/shui/board_a0_02.jpg" alt="A0展板 02" loading="lazy" />
+            <span class="board-size-pill">A0 · 1189×841mm</span>
+          </div>
+          <div class="board-body">
+            <h4>A0 SHEET 02/02 — 专项系统配置、竖向剖立面与效果表现</h4>
+            <p>顶栏四联专项配置（含高反差深色夜景照明图形成视觉锚点），中栏精确竖向剖立面与说明，底栏三联节点透视收束全板。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">GRID: 3-TIER HORIZONTAL</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A0_02_滨水景观_专项配置与效果表现.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 3 -->
+        <article class="board-card" data-cat="plan">
+          <div class="board-thumb" data-lightbox="assets/images/villa_cn/board_01_masterplan.jpg" data-group="all-boards" data-title="A3 图号 LD-01 · 富源半山雅墅新中式景观总平面图" data-sub="420 × 297 mm · 1:150 · 规范工程图框 + 右侧深青色图签栏 + 16 节点精准引线">
+            <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="LD-01 总平面图" loading="lazy" />
+            <span class="board-size-pill">A3 · LD-01</span>
+          </div>
+          <div class="board-body">
+            <h4>LD-01 — 富源半山雅墅 · 新中式园林景观设计总平面图</h4>
+            <p>标准建筑工程图签版式：左侧大画幅 1:150 精绘总平叠加风向与地形批注，右侧集中排布策略摘要、图例、16 节点表与技术指标。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SCALE 1:150 @ A3</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A3_富源半山雅墅_新中式总平面图.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 4 -->
+        <article class="board-card" data-cat="plan">
+          <div class="board-thumb" data-lightbox="assets/images/villa_fr/board_01_masterplan.jpg" data-group="all-boards" data-title="A3 图号 FL-01 · 法式古典对称庄园景观设计总平面图" data-sub="420 × 297 mm · 1:150 · 与 LD-01 统一工程图签模板，突出法式十字轴线与刺绣模纹">
+            <img src="assets/images/villa_fr/board_01_masterplan.jpg" alt="FL-01 法式总平面图" loading="lazy" />
+            <span class="board-size-pill">A3 · FL-01</span>
+          </div>
+          <div class="board-body">
+            <h4>FL-01 — 富源半山雅墅 · 法式古典对称庄园总平面图</h4>
+            <p>延续统一工程图框规范，精细表达 45° 凡尔赛菱格铺装、三层圆形喷泉水纹、对称模纹花坛与列植塔柏的法式平面图面质感。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SCALE 1:150 @ A3</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A3_富源半山雅墅_法式古典总平面图.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 5 -->
+        <article class="board-card" data-cat="analysis">
+          <div class="board-thumb" data-lightbox="assets/images/villa_cn/board_02_analysis.jpg" data-group="all-boards" data-title="A3 图号 LD-02 · 场地微气候与功能流线推导分析图" data-sub="420 × 297 mm · 模块化四宫格信息图表设计">
+            <img src="assets/images/villa_cn/board_02_analysis.jpg" alt="LD-02 分析图" loading="lazy" />
+            <span class="board-size-pill">A3 · LD-02</span>
+          </div>
+          <div class="board-body">
+            <h4>LD-02 — 场地微气候、功能流线与低能耗推导分析展板</h4>
+            <p>四宫格高逻辑信息图设计，通过矢量箭头、虚线流线、色块分区与双方向微气候剖面，直观讲透无空调高海拔节能原理。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">4-PANEL INFOGRAPHIC</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A3_富源半山雅墅_微气候与流线推导.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 6 -->
+        <article class="board-card" data-cat="analysis">
+          <div class="board-thumb" data-lightbox="assets/images/villa_fr/board_02_analysis.jpg" data-group="all-boards" data-title="A3 图号 FL-02 · 法式古典风格特征解析与微气候耦合展板" data-sub="420 × 297 mm · 包含喷泉立面、八角亭细部、铺装大样与材质基因色板">
+            <img src="assets/images/villa_fr/board_02_analysis.jpg" alt="FL-02 法式风格推导展板" loading="lazy" />
+            <span class="board-size-pill">A3 · FL-02</span>
+          </div>
+          <div class="board-body">
+            <h4>FL-02 — 法式古典风格特征拆解、材质色板与节能推导展板</h4>
+            <p>右上模块专设“法式核心语汇与材质基因色板（PALETTE）”，将古典喷泉、八角亭、铺装模纹与植物雕塑系统图解化呈现。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">STYLE GRAMMAR + PALETTE</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A3_富源半山雅墅_法式风格解析展板.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 7 -->
+        <article class="board-card" data-cat="render3d">
+          <div class="board-thumb" data-lightbox="assets/images/villa_cn/board_03_3d_views.jpg" data-group="all-boards" data-title="A3 图号 LD-03 · 新中式 1:1 三维模型与微气候日照实测图" data-sub="420 × 297 mm · 四视角统一深色图头与半透明注解条排版">
+            <img src="assets/images/villa_cn/board_03_3d_views.jpg" alt="LD-03 3D实景展板" loading="lazy" />
+            <span class="board-size-pill">A3 · LD-03</span>
+          </div>
+          <div class="board-body">
+            <h4>LD-03 — 1:1 三维建筑景观模型与微气候日照实测展板</h4>
+            <p>四联视窗均标注精确太阳时刻与高度角（冬至 12:00 / 10:30、夏季 16:30 西晒），将三维模型从“看效果”升级为“看实测”。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">SOLAR SHADOW PROOF</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A3_富源半山雅墅_3D实景效果图.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Board 8 -->
+        <article class="board-card" data-cat="render3d">
+          <div class="board-thumb" data-lightbox="assets/images/villa_fr/board_03_3d_views.jpg" data-group="all-boards" data-title="A3 图号 FL-03 · 法式古典对称庄园 1:1 三维实景与日照阴影图" data-sub="420 × 297 mm · 西南全景 / 东南门庭 / 中心喷泉西晒实测 / 西北秘密花园">
+            <img src="assets/images/villa_fr/board_03_3d_views.jpg" alt="FL-03 法式3D展板" loading="lazy" />
+            <span class="board-size-pill">A3 · FL-03</span>
+          </div>
+          <div class="board-body">
+            <h4>FL-03 — 法式古典对称庄园 1:1 三维实景与日照阴影展板</h4>
+            <p>严格沿用与 LD-03 完全一致的四个相机机位与日照时段，让评审者可在同一视角下直观比较两种设计风格的体量与阴影表现。</p>
+            <div class="board-foot">
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);">CAMERA-MATCHED SERIES</span>
+              <div style="display:flex;gap:7px;">
+                <button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" onclick="this.closest('.board-card').querySelector('.board-thumb').click()">🔍 放大检视</button>
+                <a class="btn-ink" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A3_富源半山雅墅_法式3D实景效果图.pdf" target="_blank">PDF 原稿</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SECTION 06 — COMPLETE DELIVERABLES ARCHIVE
+       ====================================================================== -->
+  <section id="archive" class="section" style="background:var(--paper-soft);">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">06 / COMPLETE ENGINEERING DELIVERABLES INDEX</div>
+          <h2 class="sec-title">全套工程源文件与交付成果清单</h2>
+        </div>
+        <p class="sec-desc">
+          所有作品均具备完整的 CAD 矢量底图、三维模型源码、高分辨率展板 PDF 及设计说明书，可随时提供面试复核或工程深化对接。
+        </p>
+      </div>
+
+      <div class="archive-table-wrap">
+        <table class="archive-table">
+          <thead>
+            <tr>
+              <th>项目编号与名称</th>
+              <th>CAD 工程图纸</th>
+              <th>SU / 3D 模型源文件</th>
+              <th>展板成品与图谱</th>
+              <th>快速打开 / 体验</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01 · 山湖叠韵滨水景观</strong><br /><span style="color:var(--ink-muted);font-size:12px;">重庆高校山地校园 · 10,774 ㎡</span></td>
+              <td><span class="ext-badge cad">.DWG</span><span class="ext-badge cad">.DXF</span><br /><small>方案总平 (7,774 图元 / 85 图层)</small></td>
+              <td><span class="ext-badge su">.BLEND</span><br /><small>真实 9.94m 地形三维模型 + 4 渲染图</small></td>
+              <td><span class="ext-badge pdf">2× A0 PDF</span><br /><small>10 张专项分析图 + Word/MD 说明书</small></td>
+              <td><a class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" href="assets/pdfs/A0_01_滨水景观_方案总平与场地分析.pdf" target="_blank">打开 A0 展板</a></td>
+            </tr>
+            <tr>
+              <td><strong>02 · 曲水茶院建筑设计</strong><br /><span style="color:var(--ink-muted);font-size:12px;">新中式临湖茶室 · 487.50 ㎡</span></td>
+              <td><span class="ext-badge cad">2× .DXF</span><br /><small>平总图 (1,159 图元) + 立剖面 (1,647 图元)</small></td>
+              <td><span class="ext-badge su">.GLB</span><span class="ext-badge su">.DAE</span><span class="ext-badge su">.OBJ</span><br /><small>43 构件建筑实体 + 3 实景透视</small></td>
+              <td><span class="ext-badge">2× SVG 交互图</span><br /><small>点击查房间面积、座位数与立剖解析</small></td>
+              <td><button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" data-studio-title="曲水茶院 · 交互式各层平面方案图" data-studio-url="assets/interactive/chashi_plan.html">打开交互平面</button></td>
+            </tr>
+            <tr>
+              <td><strong>03 · 富源半山雅墅 (新中式)</strong><br /><span style="color:var(--ink-muted);font-size:12px;">高海拔被动节能庭院 · 738.57 ㎡</span></td>
+              <td><span class="ext-badge cad">.DWG</span><span class="ext-badge cad">.DXF</span><br /><small>1:1 测绘套绘 (1,231 图元 / 11 图层)</small></td>
+              <td><span class="ext-badge su">.SKP</span><span class="ext-badge su">.RB</span><span class="ext-badge su">.GLB</span><span class="ext-badge su">.DAE</span><br /><small>Ruby 一键建模脚本 + Lumion 底模</small></td>
+              <td><span class="ext-badge pdf">3× A3 PDF</span><br /><small>LD-01/02/03 展板 + 完整推导说明书</small></td>
+              <td><button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" data-studio-title="富源半山雅墅 · 1:1 交互式 3D 实景漫游" data-studio-url="assets/interactive/villa_cn_3d.html">启动 3D 漫游</button></td>
+            </tr>
+            <tr>
+              <td><strong>04 · 法式古典对称庄园</strong><br /><span style="color:var(--ink-muted);font-size:12px;">同场地法式深化方案 · 738.57 ㎡</span></td>
+              <td><span class="ext-badge cad">.DXF</span><br /><small>法式双轴总平 (1,185 图元 / 12 图层)</small></td>
+              <td><span class="ext-badge su">.RB</span><span class="ext-badge su">.GLB</span><span class="ext-badge su">.DAE</span><br /><small>Build_French_In_SketchUp.rb</small></td>
+              <td><span class="ext-badge pdf">3× A3 PDF</span><br /><small>FL-01/02/03 展板 + 风格说明书</small></td>
+              <td><button class="btn-subtle" style="padding:5px 10px;font-size:11.5px;" data-studio-title="富源半山雅墅 · 法式古典对称庄园 SU 3D 模型" data-studio-url="assets/interactive/villa_fr_3d.html">启动 3D 模型</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>建筑与景观设计作品集 · SELECTED WORKS</strong>
+        <span>AutoCAD 工程制图 · SketchUp (SU) 三维建模 · A0/A3 专业展板排版 · 全流程离线可交互作品集</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <button class="btn-ghost-dark" style="padding:7px 14px;font-size:12px;" onclick="window.print()">🖨 打印 / 另存为 PDF</button>
+        <a href="#top" class="btn-ghost-dark" style="padding:7px 14px;font-size:12px;">↑ 返回封面</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       HIGH-RES PAN & ZOOM LIGHTBOX LOUPE
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <div>
+        <div id="lb-title" class="lb-title"></div>
+        <div id="lb-sub" class="lb-sub"></div>
+      </div>
+      <div class="lb-controls">
+        <button id="lb-zoom-out" class="lb-btn">－</button>
+        <span id="lb-zoom-val" style="font-family:var(--font-mono);font-size:12px;min-width:44px;text-align:center;">100%</span>
+        <button id="lb-zoom-in" class="lb-btn">＋</button>
+        <button id="lb-reset" class="lb-btn">重置适应</button>
+        <button id="lb-close" class="lb-btn" style="background:#7f1d1d;border-color:#991b1b;">✕ 关闭 (Esc)</button>
+      </div>
+    </div>
+    <div id="lb-stage" class="lb-stage">
+      <button id="lb-prev" class="lb-nav lb-prev" aria-label="上一张">‹</button>
+      <img id="lb-img" src="" alt="高清图纸放大检视" />
+      <button id="lb-next" class="lb-nav lb-next" aria-label="下一张">›</button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FULL-VIEWPORT INTERACTIVE STUDIO MODAL (3D SU / CAD SVG)
+       ====================================================================== -->
+  <div id="studio-modal" class="studio-modal" role="dialog" aria-modal="true">
+    <div class="lb-bar">
+      <div id="studio-modal-title" class="lb-title">交互式三维与图纸检视</div>
+      <div class="lb-controls">
+        <a id="studio-modal-open-tab" class="lb-btn" href="#" target="_blank">↗ 新窗口全屏打开</a>
+        <button id="studio-modal-close" class="lb-btn" style="background:#7f1d1d;border-color:#991b1b;">✕ 返回作品集 (Esc)</button>
+      </div>
+    </div>
+    <iframe id="studio-modal-iframe" title="全屏交互式检视"></iframe>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>

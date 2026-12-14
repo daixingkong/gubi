@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>曲水茶院 · 南/东立面及 1-1/2-2 剖面方案图</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-foreground: #ffffff;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      margin: 0;
+    }
+    .tab-btn { transition: all 0.15s ease; cursor: pointer; }
+    svg text { user-select: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-7xl mx-auto p-4 sm:p-6 space-y-4">
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 text-xs font-medium rounded bg-[var(--primary)] text-[var(--primary-foreground)]">平立剖严格对位</span>
+          <span class="text-xs text-[var(--muted-foreground)]">±0.000 = 20.100m · 主檐口 +6.900 · 主屋脊 +8.400 · 坡度 1:3.5</span>
+        </div>
+        <h1 class="text-xl font-semibold mt-1">「曲水茶院」主要立面与剖面深化方案</h1>
+      </div>
+      <div class="flex flex-wrap gap-1.5 text-xs">
+        <button id="btn-south" onclick="setView('south')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">南立面 (1–6轴)</button>
+        <button id="btn-east" onclick="setView('east')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">东立面 (A–E轴)</button>
+        <button id="btn-sec1" onclick="setView('sec1')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">1-1 中轴纵剖面</button>
+        <button id="btn-sec2" onclick="setView('sec2')" class="tab-btn px-3 py-1.5 rounded-md font-medium border border-[var(--border)]">2-2 横剖面</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-9 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+        <div id="svg-host" class="w-full min-w-[680px]"></div>
+      </div>
+
+      <div class="lg:col-span-3 space-y-3 text-xs">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h2 class="text-sm font-semibold border-b border-[var(--border)] pb-2">当前图纸构思要点</h2>
+          <div id="desc-box" class="space-y-2 text-[var(--muted-foreground)] leading-relaxed"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+          <h2 class="text-sm font-semibold border-b border-[var(--border)] pb-2">立面材质与色彩控制</h2>
+          <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+            <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#334155"></span><span><strong>屋面</strong>：深灰平瓦 / 钛锌板（1:3.5 轻缓坡）</span></li>
+            <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block border" style="background:#f8fafc"></span><span><strong>实墙</strong>：素白微肌理涂料（新中式粉墙）</span></li>
+            <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#b45309"></span><span><strong>木构</strong>：暖胡桃木格栅、挑檐吊顶、栈道</span></li>
+            <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#bae6fd"></span><span><strong>洞口</strong>：超白落地折叠门与画框景窗</span></li>
+            <li class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm inline-block" style="background:#94a3b8"></span><span><strong>基座</strong>：浅灰毛面花岗岩驳岸与踏步</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentView = 'south';
+
+    const DESCS = {
+      south: `
+        <p class="text-[var(--foreground)] font-medium">南立面（临湖主立面，轴 1–6，宽 21.6 m）</p>
+        <p>• <strong>水平舒展</strong>：一层全长展开 2.4 m 深滨水檐廊与亲水木平台，深挑檐压低建筑亲水尺度。</p>
+        <p>• <strong>虚实韵律</strong>：中轴 3–4 轴为两层通高玻璃幕墙 + 竖向木格栅，成为全立面视觉焦点；两侧雅间带挑阳台与实墙呼应。</p>
+        <p>• <strong>跌落天际线</strong>：最左 1–2 轴退让成林荫露台，最右 5–6 轴微降一级做有盖观湖亭廊（檐口 +6.500 / 脊 +7.600），呈现灵动江南双坡轮廓。</p>`,
+      east: `
+        <p class="text-[var(--foreground)] font-medium">东立面（湖湾景观立面，轴 A–E，宽 15.6 m）</p>
+        <p>• <strong>双坡山墙对话</strong>：B–C 轴为微降一级的全开敞观湖亭廊山墙，C–E 轴为主屋顶高坡山墙，前后高低交错。</p>
+        <p>• <strong>画框借景</strong>：二层临湾雅间 3 在素白实墙中开出深框水平景窗，与左侧通透亭廊形成经典虚实对比。</p>
+        <p>• <strong>退让层次</strong>：最北 D–E 轴外体块内收 4.2 m，前景以修竹庭院柔化后勤区实墙。</p>`,
+      sec1: `
+        <p class="text-[var(--foreground)] font-medium">1-1 中轴纵剖面（沿 3–4 轴中线剖切 A–E）</p>
+        <p>• <strong>四级亲水过渡</strong>：湖面 (-0.800) → 亲水木平台 (-0.450) → 滨水檐廊 (±0.000) → 表演台 (+0.150)。</p>
+        <p>• <strong>两层通高表演厅</strong>：B–C 轴取消二层楼板，净高达 ~7.2 m，顶部外露坡屋顶木构梁架，二层雅间木格栅窗可俯瞰表演。</p>
+        <p>• <strong>露天竹影水庭院</strong>：C–D 轴屋顶完全敞开作天光井，修竹直冲二层，把天光与微风引入建筑核心。</p>`,
+      sec2: `
+        <p class="text-[var(--foreground)] font-medium">2-2 横剖面（沿 B–C 主景带剖切 1–6 轴）</p>
+        <p>• <strong>空间收放</strong>：从西侧林下展陈 (3.6 m 高) 步入中部表演厅挑空 (~7.2 m 高)，再舒展至东侧临湖茶座与亲水木栈道。</p>
+        <p>• <strong>立体互动</strong>：4–5 轴背景清晰呈现双跑 22 级观景楼梯上行至二层雅间与挑台廊；两侧雅间夹抱挑空，动静分离。</p>
+        <p>• <strong>双侧退台</strong>：西端 1–2 轴无顶林荫露台与东端 5–6 轴有盖观湖亭廊形成均衡而富变化的两翼。</p>`
+    };
+
+    function setView(v) {
+      currentView = v;
+      ['south', 'east', 'sec1', 'sec2'].forEach(id => {
+        const el = document.getElementById('btn-' + id);
+        if (id === v) {
+          el.style.background = 'var(--primary)';
+          el.style.color = 'var(--primary-foreground)';
+          el.style.borderColor = 'transparent';
+        } else {
+          el.style.background = 'var(--card)';
+          el.style.color = 'var(--foreground)';
+          el.style.borderColor = 'var(--border)';
+        }
+      });
+      document.getElementById('desc-box').innerHTML = DESCS[v];
+      render();
+    }
+
+    function levelBadge(x, y, txt) {
+      return `<g>
+        <polygon points="${x},${y} ${x-5},${y-6} ${x+5},${y-6}" fill="none" stroke="#0f172a" stroke-width="1"/>
+        <line x1="${x}" y1="${y-6}" x2="${x+62}" y2="${y-6}" stroke="#0f172a" stroke-width="1"/>
+        <text x="${x+8}" y="${y-9}" font-size="11" font-family="monospace" fill="#0f172a">${txt}</text>
+      </g>`;
+    }
+
+    function axisRow(ox, baseY, S, coords, labels) {
+      let s = '';
+      coords.forEach((m, i) => {
+        const x = ox + m * S;
+        s += `<line x1="${x}" y1="${baseY - 290}" x2="${x}" y2="${baseY + 28}" stroke="#94a3b8" stroke-width="0.7" stroke-dasharray="5 4"/>`;
+        s += `<circle cx="${x}" cy="${baseY + 42}" r="11" fill="#fff" stroke="#334155" stroke-width="1.2"/>`;
+        s += `<text x="${x}" y="${baseY + 46}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">${labels[i]}</text>`;
+      });
+      return s;
+    }
+
+    function renderSouth() {
+      const S = 26, ox = 110, y0 = 330; // y0 = ±0.000
+      const px = m => ox + m * S;
+      const py = m => y0 - m * S;
+      let svg = `<svg viewBox="0 0 820 410" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">`;
+      // Sky & Water backdrop
+      svg += `<rect x="0" y="0" width="820" height="${py(-0.45)}" fill="#f8fafc"/>`;
+      svg += `<rect x="0" y="${py(-0.8)}" width="820" height="${410 - py(-0.8)}" fill="#e0f2fe"/>`;
+      svg += `<line x1="20" y1="${py(-0.8)}" x2="800" y2="${py(-0.8)}" stroke="#0284c7" stroke-width="1.4"/>`;
+      // West Trees silhouette
+      svg += `<circle cx="${px(-1.8)}" cy="${py(5.8)}" r="54" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-dasharray="3 2"/>`;
+      svg += `<line x1="${px(-1.8)}" y1="${py(-0.45)}" x2="${px(-1.8)}" y2="${py(4.0)}" stroke="#059669" stroke-width="3" opacity="0.5"/>`;
+
+      svg += axisRow(ox, y0, S, [0, 4.2, 8.4, 12.6, 17.4, 21.6], ['1','2','3','4','5','6']);
+
+      // Plinth & Deck
+      svg += `<rect x="${px(-0.4)}" y="${py(0)}" width="${22.4*S}" height="${0.45*S}" fill="#cbd5e1" stroke="#334155"/>`;
+      // Main body white walls (1-5 F2 & F1 background)
+      svg += `<rect x="${px(0)}" y="${py(6.9)}" width="${17.4*S}" height="${6.9*S}" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>`;
+      svg += `<rect x="${px(17.4)}" y="${py(3.6)}" width="${4.2*S}" height="${3.6*S}" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>`;
+      // Glass facades F1
+      [[0.4,3.8],[4.5,8.1],[12.9,17.1],[17.7,21.2]].forEach(([a,b]) => {
+        svg += `<rect x="${px(a)}" y="${py(3.0)}" width="${(b-a)*S}" height="${3.0*S}" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>`;
+      });
+      // Central Double-Height Performance Hall Curtain Wall (3-4 axis)
+      svg += `<rect x="${px(8.55)}" y="${py(6.75)}" width="${3.9*S}" height="${6.75*S}" fill="#bae6fd" stroke="#0284c7" stroke-width="1.2"/>`;
+      // Warm Wood Louver accents
+      [[8.55,9.35,3.6,6.75],[11.65,12.45,3.6,6.75],[7.15,7.95,3.6,6.4],[13.05,13.85,3.6,6.4]].forEach(([a,b,y1,y2]) => {
+        svg += `<rect x="${px(a)}" y="${py(y2)}" width="${(b-a)*S}" height="${(y2-y1)*S}" fill="rgba(180,83,9,0.22)" stroke="#b45309" stroke-width="1"/>`;
+      });
+      // F2 Windows (Tatami 1 setback + VIP 1 + VIP 2)
+      [[0.7,3.5,3.8,6.3],[4.65,7.95,3.6,6.4],[13.05,16.95,3.6,6.4]].forEach(([a,b,y1,y2]) => {
+        svg += `<rect x="${px(a)}" y="${py(y2)}" width="${(b-a)*S}" height="${(y2-y1)*S}" fill="#bae6fd" stroke="#0284c7" stroke-width="1"/>`;
+      });
+      // F1 Veranda horizontal overhanging eave & slender columns
+      svg += `<rect x="${px(-0.6)}" y="${py(3.5)}" width="${22.8*S}" height="${0.26*S}" fill="#475569" stroke="#1e293b"/>`;
+      [0,4.2,8.4,12.6,17.4,21.6].forEach(x => {
+        svg += `<rect x="${px(x)-2.5}" y="${py(3.24)}" width="5" height="${3.24*S}" fill="#334155"/>`;
+      });
+      // F2 Railings (Terrace + Balconies + SE Pavilion)
+      [[0,4.2],[4.2,8.4],[12.6,17.4],[17.4,21.6]].forEach(([a,b]) => {
+        svg += `<rect x="${px(a)}" y="${py(4.7)}" width="${(b-a)*S}" height="${1.1*S}" fill="rgba(255,255,255,0.45)" stroke="#b45309" stroke-width="1.2"/>`;
+      });
+      // SE Covered Pavilion Slender Columns
+      [17.4, 21.6].forEach(x => {
+        svg += `<rect x="${px(x)-2.5}" y="${py(6.5)}" width="5" height="${2.9*S}" fill="#92400e"/>`;
+      });
+      // Main High Pitched Roof (1-5 axis: +6.9 -> +8.4)
+      svg += `<polygon points="${px(-0.9)},${py(6.9)} ${px(18.2)},${py(6.9)} ${px(17.9)},${py(8.4)} ${px(-0.6)},${py(8.4)}" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>`;
+      // Lower Stepped Pavilion Roof (5-6 axis: +6.5 -> +7.6)
+      svg += `<polygon points="${px(17.2)},${py(6.5)} ${px(22.5)},${py(6.5)} ${px(22.2)},${py(7.6)} ${px(17.4)},${py(7.6)}" fill="#475569" stroke="#0f172a" stroke-width="1.5"/>`;
+
+      // Annotations
+      svg += `<text x="${px(2.1)}" y="${py(4.9)}" text-anchor="middle" font-size="11" fill="#0f172a">林荫露台</text>`;
+      svg += `<text x="${px(10.5)}" y="${py(5.1)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">表演大厅通高幕墙</text>`;
+      svg += `<text x="${px(19.5)}" y="${py(5.4)}" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">有盖观湖亭廊</text>`;
+      svg += levelBadge(px(22.7), py(-0.8), '-0.800 水面');
+      svg += levelBadge(px(22.7), py(0), '±0.000');
+      svg += levelBadge(px(22.7), py(3.6), '+3.600');
+      svg += levelBadge(px(22.7), py(6.5), '+6.500 亭廊');
+      svg += levelBadge(px(22.7), py(6.9), '+6.900 檐口');
+      svg += levelBadge(px(22.7), py(8.4), '+8.400 屋脊');
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderEast() {
+      const S = 28, ox = 150, y0 = 330;
+      const px = m => ox + m * S;
+      const py = m => y0 - m * S;
+      let svg = `<svg viewBox="0 0 760 410" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="0" y="0" width="760" height="${py(-0.45)}" fill="#f8fafc"/>`;
+      svg += `<rect x="0" y="${py(-0.8)}" width="760" height="${410 - py(-0.8)}" fill="#e0f2fe"/>`;
+      svg += `<line x1="20" y1="${py(-0.8)}" x2="740" y2="${py(-0.8)}" stroke="#0284c7" stroke-width="1.4"/>`;
+      svg += axisRow(ox, y0, S, [0, 2.4, 7.2, 11.4, 15.6], ['A','B','C','D','E']);
+
+      // Plinth
+      svg += `<rect x="${px(-0.3)}" y="${py(0)}" width="${16.2*S}" height="${0.45*S}" fill="#cbd5e1" stroke="#334155"/>`;
+      // Setback D-E (Guest WC wall at 5-axis)
+      svg += `<rect x="${px(11.4)}" y="${py(6.9)}" width="${4.2*S}" height="${6.9*S}" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>`;
+      svg += `<rect x="${px(12.3)}" y="${py(2.9)}" width="${2.4*S}" height="${1.3*S}" fill="rgba(180,83,9,0.22)" stroke="#b45309"/>`;
+      svg += `<rect x="${px(12.3)}" y="${py(6.2)}" width="${2.4*S}" height="${1.2*S}" fill="rgba(180,83,9,0.22)" stroke="#b45309"/>`;
+      // Foreground C-D (VIP 3 Solid White Wall + Framed Picture Window)
+      svg += `<rect x="${px(7.2)}" y="${py(6.9)}" width="${4.2*S}" height="${6.9*S}" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>`;
+      svg += `<rect x="${px(7.5)}" y="${py(3.0)}" width="${3.6*S}" height="${3.0*S}" fill="#bae6fd" stroke="#0284c7"/>`;
+      svg += `<rect x="${px(7.8)}" y="${py(6.1)}" width="${3.0*S}" height="${1.7*S}" fill="#bae6fd" stroke="#0f172a" stroke-width="2.2"/>`;
+      // Foreground B-C (SE Tea Hall + F2 Open Pavilion)
+      svg += `<rect x="${px(2.4)}" y="${py(3.6)}" width="${4.8*S}" height="${3.6*S}" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>`;
+      svg += `<rect x="${px(2.7)}" y="${py(3.0)}" width="${4.2*S}" height="${3.0*S}" fill="#bae6fd" stroke="#0284c7"/>`;
+      svg += `<rect x="${px(2.4)}" y="${py(4.7)}" width="${4.8*S}" height="${1.1*S}" fill="rgba(255,255,255,0.5)" stroke="#b45309" stroke-width="1.2"/>`;
+      [2.4, 7.2].forEach(x => svg += `<rect x="${px(x)-2.5}" y="${py(6.5)}" width="5" height="${2.9*S}" fill="#92400e"/>`);
+      // A-B Veranda side profile
+      svg += `<rect x="${px(0)-2.5}" y="${py(3.2)}" width="5" height="${3.2*S}" fill="#334155"/>`;
+      svg += `<polygon points="${px(-0.6)},${py(3.2)} ${px(2.4)},${py(3.55)} ${px(2.4)},${py(3.75)} ${px(-0.6)},${py(3.38)}" fill="#475569" stroke="#0f172a"/>`;
+      // Main High Gable Roof (C-E)
+      svg += `<polygon points="${px(6.4)},${py(6.9)} ${px(11.4)},${py(8.4)} ${px(16.5)},${py(6.9)} ${px(16.5)},${py(7.1)} ${px(11.4)},${py(8.6)} ${px(6.4)},${py(7.1)}" fill="#334155" stroke="#0f172a" stroke-width="1.4"/>`;
+      // Lower Pavilion Gable Roof (B-C)
+      svg += `<polygon points="${px(1.6)},${py(6.5)} ${px(4.8)},${py(7.6)} ${px(8.0)},${py(6.5)} ${px(8.0)},${py(6.7)} ${px(4.8)},${py(7.8)} ${px(1.6)},${py(6.7)}" fill="#475569" stroke="#0f172a" stroke-width="1.4"/>`;
+
+      svg += `<text x="${px(4.8)}" y="${py(5.5)}" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">有盖观湖亭廊</text>`;
+      svg += `<text x="${px(9.3)}" y="${py(5.2)}" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">雅间3画框窗</text>`;
+      svg += `<text x="${px(13.5)}" y="${py(4.0)}" text-anchor="middle" font-size="11" fill="#475569">东北退让体块</text>`;
+      svg += levelBadge(px(16.7), py(-0.8), '-0.800 水面');
+      svg += levelBadge(px(16.7), py(0), '±0.000');
+      svg += levelBadge(px(16.7), py(3.6), '+3.600');
+      svg += levelBadge(px(16.7), py(6.9), '+6.900');
+      svg += levelBadge(px(16.7), py(8.4), '+8.400');
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderSec1() {
+      const S = 28, ox = 150, y0 = 330;
+      const px = m => ox + m * S;
+      const py = m => y0 - m * S;
+      let svg = `<svg viewBox="0 0 760 410" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="0" y="0" width="760" height="${py(-0.45)}" fill="#f8fafc"/>`;
+      svg += `<rect x="0" y="${py(-0.8)}" width="${px(0)}" height="${410 - py(-0.8)}" fill="#e0f2fe"/>`;
+      svg += `<line x1="10" y1="${py(-0.8)}" x2="${px(0)}" y2="${py(-0.8)}" stroke="#0284c7" stroke-width="1.6"/>`;
+      svg += axisRow(ox, y0, S, [0, 2.4, 7.2, 11.4, 15.6], ['A','B','C','D','E']);
+
+      // Ground cut slab & wood deck
+      svg += `<rect x="${px(-2.4)}" y="${py(-0.45)}" width="${2.4*S}" height="${0.18*S}" fill="#b45309" opacity="0.7"/>`;
+      svg += `<rect x="${px(0)}" y="${py(0)}" width="${15.7*S}" height="${0.45*S}" fill="#334155"/>`;
+      // Veranda cut slab & column
+      svg += `<rect x="${px(-0.6)}" y="${py(3.45)}" width="${3.0*S}" height="${0.25*S}" fill="#334155"/>`;
+      svg += `<rect x="${px(0)-2.5}" y="${py(3.2)}" width="5" height="${3.2*S}" fill="#334155"/>`;
+      // Double-Height Performance Hall (B-C: 2.4..7.2)
+      svg += `<rect x="${px(2.4)}" y="${py(6.9)}" width="${4.8*S}" height="${6.9*S}" fill="#fffbeb" opacity="0.65"/>`;
+      svg += `<rect x="${px(3.4)}" y="${py(0.15)}" width="${3.0*S}" height="${0.15*S}" fill="#b45309"/>`;
+      svg += `<rect x="${px(3.2)}" y="${py(6.2)}" width="${3.2*S}" height="${2.0*S}" fill="rgba(180,83,9,0.16)" stroke="#b45309" stroke-dasharray="3 2"/>`;
+      // Exposed Timber Sloped Roof Cut over B-C
+      svg += `<polygon points="${px(1.8)},${py(6.75)} ${px(4.8)},${py(8.2)} ${px(7.6)},${py(6.85)} ${px(7.6)},${py(7.1)} ${px(4.8)},${py(8.45)} ${px(1.8)},${py(7.0)}" fill="#1e293b"/>`;
+      // Open-to-sky Bamboo Water Courtyard (C-D: 7.2..11.4)
+      svg += `<rect x="${px(7.2)}" y="${py(-0.08)}" width="${4.2*S}" height="${0.24*S}" fill="#38bdf8" opacity="0.5"/>`;
+      [8.9, 9.3, 9.7].forEach((bx, i) => {
+        svg += `<line x1="${px(bx)}" y1="${py(-0.1)}" x2="${px(bx + (i-1)*0.15)}" y2="${py(5.8 - i*0.5)}" stroke="#059669" stroke-width="2.2"/>`;
+        svg += `<circle cx="${px(bx + (i-1)*0.15)}" cy="${py(5.8 - i*0.5)}" r="10" fill="rgba(16,185,129,0.28)"/>`;
+      });
+      // Glass enclosure walls at B, C, D
+      [2.4, 7.2, 11.4].forEach(gx => svg += `<line x1="${px(gx)}" y1="${py(0)}" x2="${px(gx)}" y2="${py(6.9)}" stroke="#0284c7" stroke-width="3"/>`);
+      // North Wing D-E (2 storeys)
+      svg += `<rect x="${px(11.4)}" y="${py(3.6)}" width="${4.3*S}" height="${0.2*S}" fill="#1e293b"/>`; // F2 slab cut
+      svg += `<rect x="${px(15.5)}" y="${py(6.9)}" width="${0.24*S}" height="${6.9*S}" fill="#1e293b"/>`; // E wall cut
+      svg += `<polygon points="${px(11.0)},${py(6.85)} ${px(13.5)},${py(8.0)} ${px(16.4)},${py(6.75)} ${px(16.4)},${py(7.0)} ${px(13.5)},${py(8.25)} ${px(11.0)},${py(7.1)}" fill="#1e293b"/>`;
+
+      svg += `<text x="${px(-1.2)}" y="${py(0.3)}" text-anchor="middle" font-size="11" fill="#b45309">亲水木平台</text>`;
+      svg += `<text x="${px(1.2)}" y="${py(1.6)}" text-anchor="middle" font-size="11" fill="#0f172a">滨水檐廊</text>`;
+      svg += `<text x="${px(4.8)}" y="${py(4.7)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">两层通高表演大厅</text>`;
+      svg += `<text x="${px(4.8)}" y="${py(0.5)}" text-anchor="middle" font-size="10.5" fill="#92400e">表演台 +0.150</text>`;
+      svg += `<text x="${px(9.3)}" y="${py(7.2)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#059669">露天竹影水庭院(天光井)</text>`;
+      svg += `<text x="${px(13.5)}" y="${py(1.8)}" text-anchor="middle" font-size="11" fill="#0f172a">一层后勤服务</text>`;
+      svg += `<text x="${px(13.5)}" y="${py(5.2)}" text-anchor="middle" font-size="11" fill="#0f172a">二层茶器展廊</text>`;
+      svg += levelBadge(px(16.7), py(-0.8), '-0.800 水面');
+      svg += levelBadge(px(16.7), py(0), '±0.000');
+      svg += levelBadge(px(16.7), py(3.6), '+3.600');
+      svg += levelBadge(px(16.7), py(6.9), '+6.900');
+      svg += levelBadge(px(16.7), py(8.4), '+8.400');
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderSec2() {
+      const S = 26, ox = 110, y0 = 330;
+      const px = m => ox + m * S;
+      const py = m => y0 - m * S;
+      let svg = `<svg viewBox="0 0 820 410" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="0" y="0" width="820" height="${py(-0.45)}" fill="#f8fafc"/>`;
+      svg += `<rect x="${px(22.2)}" y="${py(-0.8)}" width="240" height="${410 - py(-0.8)}" fill="#e0f2fe"/>`;
+      svg += `<line x1="${px(22.2)}" y1="${py(-0.8)}" x2="800" y2="${py(-0.8)}" stroke="#0284c7" stroke-width="1.6"/>`;
+      svg += axisRow(ox, y0, S, [0, 4.2, 8.4, 12.6, 17.4, 21.6], ['1','2','3','4','5','6']);
+
+      // Ground slab + East wood deck
+      svg += `<rect x="${px(0)}" y="${py(0)}" width="${21.7*S}" height="${0.45*S}" fill="#334155"/>`;
+      svg += `<rect x="${px(21.7)}" y="${py(-0.45)}" width="${2.4*S}" height="${0.18*S}" fill="#b45309" opacity="0.7"/>`;
+      // Central Void highlight
+      svg += `<rect x="${px(8.4)}" y="${py(6.9)}" width="${4.2*S}" height="${6.9*S}" fill="#fffbeb" opacity="0.7"/>`;
+      svg += `<rect x="${px(9.0)}" y="${py(0.15)}" width="${3.0*S}" height="${0.15*S}" fill="#b45309"/>`;
+      // F2 Slabs Cut (1-3 and 4-6; NONE in 3-4!)
+      svg += `<rect x="${px(0)}" y="${py(3.6)}" width="${8.4*S}" height="${0.2*S}" fill="#1e293b"/>`;
+      svg += `<rect x="${px(12.6)}" y="${py(3.6)}" width="${9.1*S}" height="${0.2*S}" fill="#1e293b"/>`;
+      // Cut Walls
+      svg += `<rect x="${px(0)-3}" y="${py(3.6)}" width="6" height="${3.6*S}" fill="#1e293b"/>`;
+      svg += `<rect x="${px(4.2)-3}" y="${py(6.9)}" width="6" height="${3.3*S}" fill="#1e293b"/>`;
+      [8.4, 12.6, 17.4].forEach(x => svg += `<line x1="${px(x)}" y1="${py(3.6)}" x2="${px(x)}" y2="${py(6.9)}" stroke="#0f172a" stroke-width="2.5"/>`);
+      svg += `<line x1="${px(21.6)}" y1="${py(0)}" x2="${px(21.6)}" y2="${py(3.6)}" stroke="#0284c7" stroke-width="3"/>`;
+      // West Terrace & SE Pavilion railings
+      svg += `<rect x="${px(0)}" y="${py(4.7)}" width="${4.2*S}" height="${1.1*S}" fill="none" stroke="#b45309" stroke-width="1.3"/>`;
+      svg += `<rect x="${px(17.4)}" y="${py(4.7)}" width="${4.2*S}" height="${1.1*S}" fill="none" stroke="#b45309" stroke-width="1.3"/>`;
+      svg += `<rect x="${px(21.6)-2.5}" y="${py(6.5)}" width="5" height="${2.9*S}" fill="#92400e"/>`;
+      // Background Staircase steps in 4-5 axis
+      let st = `M ${px(13.4)} ${py(0)}`;
+      for (let i = 0; i < 10; i++) st += ` L ${px(13.4+(i+1)*0.28)} ${py(i*0.18)} L ${px(13.4+(i+1)*0.28)} ${py((i+1)*0.18)}`;
+      st += ` L ${px(17.1)} ${py(1.8)}`;
+      for (let i = 0; i < 10; i++) st += ` L ${px(16.2-i*0.28)} ${py(1.8+(i+1)*0.18)}`;
+      svg += `<path d="${st}" fill="none" stroke="#64748b" stroke-width="1.3"/>`;
+      // Roofs Cut (Stepped!)
+      svg += `<rect x="${px(3.4)}" y="${py(7.15)}" width="${14.8*S}" height="${0.25*S}" fill="#1e293b"/>`;
+      svg += `<polygon points="${px(3.4)},${py(7.15)} ${px(3.8)},${py(8.4)} ${px(17.8)},${py(8.4)} ${px(18.2)},${py(7.15)}" fill="#475569" opacity="0.85"/>`;
+      svg += `<rect x="${px(17.4)}" y="${py(6.7)}" width="${5.1*S}" height="${0.2*S}" fill="#1e293b"/>`;
+      svg += `<polygon points="${px(17.4)},${py(6.7)} ${px(17.4)},${py(7.6)} ${px(22.1)},${py(7.6)} ${px(22.5)},${py(6.7)}" fill="#64748b" opacity="0.85"/>`;
+
+      svg += `<text x="${px(2.1)}" y="${py(1.7)}" text-anchor="middle" font-size="11" fill="#0f172a">林下展陈</text>`;
+      svg += `<text x="${px(6.3)}" y="${py(1.7)}" text-anchor="middle" font-size="11" fill="#0f172a">西侧散座</text>`;
+      svg += `<text x="${px(10.5)}" y="${py(4.7)}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">表演厅挑空</text>`;
+      svg += `<text x="${px(15.0)}" y="${py(1.1)}" text-anchor="middle" font-size="11" fill="#0f172a">主厅(背见楼梯)</text>`;
+      svg += `<text x="${px(19.5)}" y="${py(1.7)}" text-anchor="middle" font-size="11" fill="#0f172a">东南观湖座</text>`;
+      svg += `<text x="${px(2.1)}" y="${py(5.2)}" text-anchor="middle" font-size="11" fill="#059669">林荫露台</text>`;
+      svg += `<text x="${px(6.3)}" y="${py(5.1)}" text-anchor="middle" font-size="11" fill="#0f172a">临湖雅间1</text>`;
+      svg += `<text x="${px(15.0)}" y="${py(5.1)}" text-anchor="middle" font-size="11" fill="#0f172a">临湖雅间2</text>`;
+      svg += `<text x="${px(19.5)}" y="${py(5.3)}" text-anchor="middle" font-size="11" font-weight="600" fill="#92400e">有盖观湖亭廊</text>`;
+
+      svg += levelBadge(px(22.7), py(-0.8), '-0.800 湖面');
+      svg += levelBadge(px(22.7), py(0), '±0.000');
+      svg += levelBadge(px(22.7), py(3.6), '+3.600');
+      svg += levelBadge(px(22.7), py(6.5), '+6.500');
+      svg += levelBadge(px(22.7), py(6.9), '+6.900');
+      svg += levelBadge(px(22.7), py(8.4), '+8.400');
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function render() {
+      const host = document.getElementById('svg-host');
+      if (currentView === 'south') host.innerHTML = renderSouth();
+      else if (currentView === 'east') host.innerHTML = renderEast();
+      else if (currentView === 'sec1') host.innerHTML = renderSec1();
+      else host.innerHTML = renderSec2();
+    }
+
+    setView('south');
+  </script>
+</body>
+</html>

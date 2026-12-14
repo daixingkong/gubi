@@ -1,0 +1,296 @@
+[
+  {
+    "id": "shui_plan",
+    "title": "山湖叠韵 · 滨水景观方案总平面 CAD",
+    "filename": "滨水景观设计-方案总平面图.dxf",
+    "scale": "1:500",
+    "project": "01 / 滨水景观",
+    "entities": 7774,
+    "layer_count": 85,
+    "width_units": 99407.42,
+    "height_units": 1074.11,
+    "image": "assets/cad/cad_shui_plan.png",
+    "top_layers": [
+      {
+        "name": "0",
+        "count": 4037
+      },
+      {
+        "name": "41",
+        "count": 1280
+      },
+      {
+        "name": "地形",
+        "count": 1279
+      },
+      {
+        "name": "坐标",
+        "count": 390
+      },
+      {
+        "name": "规划",
+        "count": 297
+      },
+      {
+        "name": "DESIGN_绿化乔木",
+        "count": 184
+      },
+      {
+        "name": "图框",
+        "count": 121
+      },
+      {
+        "name": "DESIGN_照明设施",
+        "count": 40
+      },
+      {
+        "name": "99",
+        "count": 28
+      },
+      {
+        "name": "中心线",
+        "count": 19
+      },
+      {
+        "name": "DESIGN_叠水与海绵湿地",
+        "count": 18
+      },
+      {
+        "name": "DESIGN_节点标注与说明",
+        "count": 16
+      },
+      {
+        "name": "70",
+        "count": 12
+      },
+      {
+        "name": "DESIGN_道路与铺装",
+        "count": 9
+      }
+    ]
+  },
+  {
+    "id": "chashi_plan",
+    "title": "曲水茶院 · 建筑平面及总图 CAD 底图",
+    "filename": "曲水茶院_平面及总图底图.dxf",
+    "scale": "1:100",
+    "project": "02 / 曲水茶院",
+    "entities": 1159,
+    "layer_count": 17,
+    "width_units": 161570.0,
+    "height_units": 93340.0,
+    "image": "assets/cad/cad_chashi_plan.png",
+    "top_layers": [
+      {
+        "name": "05-DOOR-WIN",
+        "count": 275
+      },
+      {
+        "name": "09-DIM",
+        "count": 204
+      },
+      {
+        "name": "03-COLUMN",
+        "count": 168
+      },
+      {
+        "name": "04-WALL",
+        "count": 106
+      },
+      {
+        "name": "07-FURNITURE",
+        "count": 98
+      },
+      {
+        "name": "02-AXIS-NO",
+        "count": 88
+      },
+      {
+        "name": "10-TEXT",
+        "count": 77
+      },
+      {
+        "name": "06-STAIR",
+        "count": 54
+      },
+      {
+        "name": "01-AXIS",
+        "count": 22
+      },
+      {
+        "name": "14-SITE-TREE",
+        "count": 20
+      },
+      {
+        "name": "08-DECK-ROOF",
+        "count": 15
+      },
+      {
+        "name": "11-FLOW",
+        "count": 14
+      },
+      {
+        "name": "15-SITE-CONTOUR",
+        "count": 8
+      },
+      {
+        "name": "13-SITE-ROAD",
+        "count": 6
+      }
+    ]
+  },
+  {
+    "id": "chashi_elev",
+    "title": "曲水茶院 · 南东立面及 1-1/2-2 剖面 CAD",
+    "filename": "曲水茶院_立面及剖面底图.dxf",
+    "scale": "1:100",
+    "project": "02 / 曲水茶院",
+    "entities": 1647,
+    "layer_count": 11,
+    "width_units": 65000.0,
+    "height_units": 33280.0,
+    "image": "assets/cad/cad_chashi_elev.png",
+    "top_layers": [
+      {
+        "name": "04-SECTION-CUT",
+        "count": 642
+      },
+      {
+        "name": "05-DOOR-WIN",
+        "count": 409
+      },
+      {
+        "name": "08-LEVEL-DIM",
+        "count": 291
+      },
+      {
+        "name": "07-LANDSCAPE",
+        "count": 112
+      },
+      {
+        "name": "03-ELEV-OUTLINE",
+        "count": 47
+      },
+      {
+        "name": "02-AXIS-NO",
+        "count": 44
+      },
+      {
+        "name": "06-ROOF-TILE",
+        "count": 40
+      },
+      {
+        "name": "09-TEXT",
+        "count": 40
+      },
+      {
+        "name": "01-AXIS",
+        "count": 22
+      }
+    ]
+  },
+  {
+    "id": "villa_cn_plan",
+    "title": "富源半山雅墅 · 新中式景观总平 CAD",
+    "filename": "03_富源晏总半山别墅_园林景观总平面图.dxf",
+    "scale": "1:150",
+    "project": "03 / 富源半山雅墅",
+    "entities": 1231,
+    "layer_count": 11,
+    "width_units": 34100.0,
+    "height_units": 24800.0,
+    "image": "assets/cad/cad_villa_cn_plan.png",
+    "top_layers": [
+      {
+        "name": "01_BASE_BLDG",
+        "count": 990
+      },
+      {
+        "name": "07_BAMBOO_SHRUBS",
+        "count": 87
+      },
+      {
+        "name": "05_TREES_EVERGREEN",
+        "count": 48
+      },
+      {
+        "name": "08_ANNOTATIONS",
+        "count": 44
+      },
+      {
+        "name": "06_TREES_DECIDUOUS",
+        "count": 21
+      },
+      {
+        "name": "03_WATER_ROCKS",
+        "count": 19
+      },
+      {
+        "name": "02_PATHS_PAVING",
+        "count": 13
+      },
+      {
+        "name": "04_PAVILION_WALLS",
+        "count": 8
+      },
+      {
+        "name": "00_REDLINE",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": "villa_fr_plan",
+    "title": "富源半山雅墅 · 法式古典庄园总平 CAD",
+    "filename": "03_法式古典庄园_园林景观总平面图.dxf",
+    "scale": "1:150",
+    "project": "04 / 法式古典庄园",
+    "entities": 1185,
+    "layer_count": 12,
+    "width_units": 33850.0,
+    "height_units": 23550.0,
+    "image": "assets/cad/cad_villa_fr_plan.png",
+    "top_layers": [
+      {
+        "name": "01_BASE_BLDG",
+        "count": 990
+      },
+      {
+        "name": "07_CYPRESS_EVERGREEN",
+        "count": 93
+      },
+      {
+        "name": "09_ANNOTATIONS",
+        "count": 33
+      },
+      {
+        "name": "05_PARTERRE_HEDGE",
+        "count": 18
+      },
+      {
+        "name": "08_DECIDUOUS_ALLEE",
+        "count": 18
+      },
+      {
+        "name": "03_VERSAILLES_PATHS",
+        "count": 16
+      },
+      {
+        "name": "04_FOUNTAIN_WATER",
+        "count": 9
+      },
+      {
+        "name": "06_GAZEBO_PERGOLA",
+        "count": 5
+      },
+      {
+        "name": "02_FRENCH_AXIS",
+        "count": 2
+      },
+      {
+        "name": "00_REDLINE",
+        "count": 1
+      }
+    ]
+  }
+]
