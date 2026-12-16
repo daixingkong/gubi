@@ -77,8 +77,8 @@
 
       <div class="hero-visual">
         <div class="hero-frame">
-          <img
-            src="assets/images/chashi/render_01_lakeside.jpg"
+          <img fetchpriority="high" decoding="async"
+            src="assets/thumbs/images/chashi/render_01_lakeside.webp"
             alt="曲水茶院 东南临湖主视角透视图"
             style="cursor:zoom-in"
             data-lightbox="assets/images/chashi/render_01_lakeside.jpg"
@@ -93,19 +93,19 @@
 
         <div class="hero-mini-strip" style="grid-template-columns:repeat(4,1fr);">
           <a href="#proj-01" class="hero-mini-card">
-            <img src="assets/images/shui/render_01_aerial.jpg" alt="山湖叠韵 滨水景观鸟瞰" />
+            <img loading="lazy" decoding="async" src="assets/thumbs/images/shui/render_01_aerial.webp" alt="山湖叠韵 滨水景观鸟瞰" />
             <span>01 · 山湖叠韵滨水</span>
           </a>
           <a href="#proj-03" class="hero-mini-card">
-            <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="富源半山雅墅 新中式总平" />
+            <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_cn/board_01_masterplan.webp" alt="富源半山雅墅 新中式总平" />
             <span>03 · 半山雅墅新中式</span>
           </a>
           <a href="#proj-04" class="hero-mini-card">
-            <img src="assets/images/villa_fr/board_01_masterplan.jpg" alt="富源半山雅墅 法式古典总平" />
+            <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_fr/board_01_masterplan.webp" alt="富源半山雅墅 法式古典总平" />
             <span>04 · 法式古典庄园</span>
           </a>
           <a href="#proj-05" class="hero-mini-card">
-            <img src="assets/images/plaza/render_01_aerial.jpg" alt="环韵城角绿核 城市广场鸟瞰" />
+            <img loading="lazy" decoding="async" src="assets/thumbs/images/plaza/render_01_aerial.webp" alt="环韵城角绿核 城市广场鸟瞰" />
             <span>05 · 城市广场绿地</span>
           </a>
         </div>
@@ -283,7 +283,7 @@
             </div>
           </div>
           <div id="cad-img-stage" class="cad-img-stage" title="点击进入 400% 高清缩放放大镜">
-            <img id="cad-main-img" src="assets/cad/cad_shui_plan.png" alt="CAD 图纸预览" />
+            <img loading="lazy" decoding="async" id="cad-main-img" src="assets/thumbs/cad/cad_shui_plan.webp" alt="CAD 图纸预览" />
             <span class="cad-zoom-hint">🔍 点击图纸进入 400% 无损拖拽缩放检视</span>
           </div>
         </div>
@@ -364,11 +364,23 @@
 
       <div class="su-stage-wrap">
         <div class="su-stage-bar">
-          <span id="su-stage-label">正在加载交互式 3D 模型...</span>
-          <button id="btn-su-fullscreen" class="cad-btn">⛶ 全屏沉浸体验</button>
+          <span id="su-stage-label">待机省电模式（点击下方启动 3D 交互）</span>
+          <div style="display:flex;gap:7px;">
+            <button id="btn-su-stop" class="cad-btn" style="display:none;">⏹ 关闭 3D 释放显存</button>
+            <button id="btn-su-fullscreen" class="cad-btn">⛶ 全屏沉浸体验</button>
+          </div>
         </div>
         <div class="su-iframe-box">
-          <iframe id="su-iframe" title="SketchUp 1:1 交互式三维模型" loading="lazy"></iframe>
+          <div id="su-cover" class="su-cover">
+            <img id="su-cover-bg" class="su-cover-bg" src="assets/thumbs/images/villa_cn/board_03_3d_views.webp" alt="3D 模型预览封面" loading="lazy" decoding="async" />
+            <div class="su-cover-inner">
+              <div style="font-family:var(--font-mono);font-size:11px;color:#d6a96a;letter-spacing:1.2px;margin-bottom:6px;">ON-DEMAND WEBGL2 · 零显存待机</div>
+              <h4 id="su-cover-title">富源半山雅墅 · 新中式 1:1 实景漫游</h4>
+              <p id="su-cover-desc">为保证整页 60fps 丝滑浏览，3D 引擎采用按需启动模式。点击下方按钮或切换上方任意模型卡片即可加载实时 360° 轨道漫游。</p>
+              <button id="btn-su-launch" class="su-launch-btn">▶ 点击启动 1:1 实时 3D 模型交互</button>
+            </div>
+          </div>
+          <iframe id="su-iframe" title="SketchUp 1:1 交互式三维模型" src="about:blank"></iframe>
         </div>
       </div>
 
@@ -444,7 +456,7 @@
         <div class="proj-hero-grid">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_01_aerial.jpg" data-group="shui-renders" data-title="《山湖叠韵 · 洄澜书境》整体鸟瞰效果图" data-sub="东南向西北俯瞰全园 · 呈现环湖慢行闭环、临波书阁栈道、枕山剧场与东北叠水湿地">
-              <img src="assets/images/shui/render_01_aerial.jpg" alt="山湖叠韵整体鸟瞰图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/shui/render_01_aerial.webp" alt="山湖叠韵整体鸟瞰图" />
               <span class="figure-badge">3D AERIAL RENDER · 东南向西北俯瞰</span>
             </div>
             <figcaption class="figure-cap">
@@ -487,7 +499,7 @@
           <div id="shui-map-pills" class="map-pills"></div>
           <div class="deck-stage">
             <div id="shui-deck-zoom" class="deck-img-box" title="点击进入高清画廊放大镜">
-              <img id="shui-deck-img" src="assets/images/shui/map_01_masterplan.jpg" alt="滨水景观专项分析图" />
+              <img loading="lazy" decoding="async" id="shui-deck-img" src="assets/thumbs/images/shui/map_01_masterplan.webp" alt="滨水景观专项分析图" />
             </div>
             <div class="deck-info">
               <div id="shui-deck-meta" class="deck-meta">ANALYSIS SHEET 01 / 10</div>
@@ -502,21 +514,21 @@
         <div class="gallery-3">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_02_amphitheater.jpg" data-group="shui-renders" data-title="节点 05/06 · 枕山剧场与晴川草坪" data-sub="6 级青石嵌草扇形露天剧场（可容 250 人）衔接 770 ㎡ 向阳大草坪">
-              <img src="assets/images/shui/render_02_amphitheater.jpg" alt="枕山剧场与晴川草坪" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/shui/render_02_amphitheater.webp" alt="枕山剧场与晴川草坪" />
               <span class="figure-badge">NODE 05 / 06</span>
             </div>
             <figcaption class="figure-cap"><span><strong>枕山剧场与晴川草坪</strong>（+296.8m）</span><small>可容 250 人</small></figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_03_deck.jpg" data-group="shui-renders" data-title="节点 02 · 临波书阁亲水挑台" data-sub="紧贴二教学楼南岸的碳化重竹架空栈道、观水挑台与阅读廊架">
-              <img src="assets/images/shui/render_03_deck.jpg" alt="临波书阁亲水挑台" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/shui/render_03_deck.webp" alt="临波书阁亲水挑台" />
               <span class="figure-badge">NODE 02</span>
             </div>
             <figcaption class="figure-cap"><span><strong>临波书阁亲水挑台</strong>（+294.5m）</span><small>碳化重竹栈道</small></figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/shui/render_04_cascade.jpg" data-group="shui-renders" data-title="节点 03 · 落英跌谷溢流叠水湿地" data-sub="化东北角 2.7 m 负高差为三级青石溢流跌水与水杉净水湿地栈桥">
-              <img src="assets/images/shui/render_04_cascade.jpg" alt="落英跌谷叠水湿地" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/shui/render_04_cascade.webp" alt="落英跌谷叠水湿地" />
               <span class="figure-badge">NODE 03</span>
             </div>
             <figcaption class="figure-cap"><span><strong>落英跌谷叠水湿地</strong>（+292.5m）</span><small>2.7m 跌水净化</small></figcaption>
@@ -553,7 +565,7 @@
         <div class="proj-hero-grid">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/chashi/render_02_interior.jpg" data-group="chashi-renders" data-title="《曲水茶院》室内两层通高表演厅与露天竹影水庭院" data-sub="左借露天竹影水庭天光，右揽折叠门外开阔湖景，顶部外露暖胡桃木双坡梁架">
-              <img src="assets/images/chashi/render_02_interior.jpg" alt="曲水茶院室内表演厅透视图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/chashi/render_02_interior.webp" alt="曲水茶院室内表演厅透视图" />
               <span class="figure-badge">INTERIOR PERSPECTIVE · 两层通高表演厅</span>
             </div>
             <figcaption class="figure-cap">
@@ -592,14 +604,14 @@
         <div class="gallery-2">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/chashi/render_01_lakeside.jpg" data-group="chashi-renders" data-title="《曲水茶院》东南临湖主视角透视图" data-sub="主檐口 +6.900 / 屋脊 +8.400 · 素白粉墙、深灰钛锌板屋面与超白落地折叠门">
-              <img src="assets/images/chashi/render_01_lakeside.jpg" alt="东南临湖主视角透视图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/chashi/render_01_lakeside.webp" alt="东南临湖主视角透视图" />
               <span class="figure-badge">EXTERIOR 01 · 东南临湖主视角</span>
             </div>
             <figcaption class="figure-cap"><span><strong>东南临湖主立面透视</strong> — 全长 2.4 m 深挑檐压低亲水尺度</span><small>轴 1–6 (21.6 m)</small></figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/chashi/render_03_entrance.jpg" data-group="chashi-renders" data-title="《曲水茶院》西侧林荫入口透视图" data-sub="素白景墙水平画框透视远湖，青石步径穿林引客入竹影门厅">
-              <img src="assets/images/chashi/render_03_entrance.jpg" alt="西侧林荫入口透视图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/chashi/render_03_entrance.webp" alt="西侧林荫入口透视图" />
               <span class="figure-badge">EXTERIOR 02 · 西侧林荫入口</span>
             </div>
             <figcaption class="figure-cap"><span><strong>西侧林荫入口透视</strong> — 景墙画框漏景与苔藓青石归茶径</span><small>人行主入口</small></figcaption>
@@ -636,7 +648,7 @@
         <div class="proj-hero-grid">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/villa_cn/board_01_masterplan.jpg" data-group="villa-cn" data-title="富源半山雅墅 · 新中式园林景观设计总平面图 (LD-01)" data-sub="1:150 @ A3 · 16 大景观节点 + 原始测绘底图零误差套绘">
-              <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="富源半山雅墅总平面图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_cn/board_01_masterplan.webp" alt="富源半山雅墅总平面图" />
               <span class="figure-badge">SHEET LD-01 · 1:150 彩色总平面图</span>
             </div>
             <figcaption class="figure-cap">
@@ -670,14 +682,14 @@
         <div class="gallery-2">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/villa_cn/board_02_analysis.jpg" data-group="villa-cn" data-title="富源半山雅墅 · 场地微气候、功能流线与低能耗推导分析图 (LD-02)" data-sub="A3 四宫格推导展板：微气候水文 / 功能分区 / 三合一逃生环路 / 南北与东西节能剖面">
-              <img src="assets/images/villa_cn/board_02_analysis.jpg" alt="微气候与流线推导分析图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_cn/board_02_analysis.webp" alt="微气候与流线推导分析图" />
               <span class="figure-badge">SHEET LD-02 · 微气候与节能推导</span>
             </div>
             <figcaption class="figure-cap"><span><strong>四宫格推导分析展板 (LD-02)</strong> — 含 41° 冬阳与过风降温双剖面</span><small>A3 横版</small></figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/villa_cn/board_03_3d_views.jpg" data-group="villa-cn" data-title="富源半山雅墅 · 1:1 三维建筑景观模型与微气候日照实测图 (LD-03)" data-sub="实测冬至 12:00 (41.0°) 采暖透光与夏季 16:30 (32°) 西晒落叶林+紫藤花架控晒">
-              <img src="assets/images/villa_cn/board_03_3d_views.jpg" alt="3D多角度鸟瞰与日照实测图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_cn/board_03_3d_views.webp" alt="3D多角度鸟瞰与日照实测图" />
               <span class="figure-badge">SHEET LD-03 · SU 3D 日照阴影实测</span>
             </div>
             <figcaption class="figure-cap"><span><strong>三维日照阴影实测展板 (LD-03)</strong> — 冬至采暖与夏季控晒可视化校核</span><small>GLB / SKP 1:1</small></figcaption>
@@ -720,9 +732,9 @@
           </div>
 
           <div id="compare-viewport" class="compare-viewport">
-            <img id="cmp-img-right" src="assets/images/villa_fr/board_01_masterplan.jpg" alt="方案 B 法式古典庄园" />
+            <img loading="lazy" decoding="async" id="cmp-img-right" src="assets/thumbs/images/villa_fr/board_01_masterplan.webp" alt="方案 B 法式古典庄园" />
             <div id="compare-overlay" class="compare-overlay">
-              <img id="cmp-img-left" src="assets/images/villa_cn/board_01_masterplan.jpg" alt="方案 A 新中式自然山居" />
+              <img loading="lazy" decoding="async" id="cmp-img-left" src="assets/thumbs/images/villa_cn/board_01_masterplan.webp" alt="方案 A 新中式自然山居" />
             </div>
             <div id="compare-divider" class="compare-divider">
               <div class="compare-handle">⇄</div>
@@ -772,14 +784,14 @@
         <div class="gallery-2">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/villa_fr/board_02_analysis.jpg" data-group="villa-fr" data-title="富源半山雅墅 · 法式古典风格特征解析与微气候耦合展板 (FL-02)" data-sub="拆解三层重力喷泉立面、八角穹顶亭、凡尔赛菱格铺装、刺绣模纹色板与节能剖面">
-              <img src="assets/images/villa_fr/board_02_analysis.jpg" alt="法式古典风格解析展板" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_fr/board_02_analysis.webp" alt="法式古典风格解析展板" />
               <span class="figure-badge">SHEET FL-02 · 法式语汇拆解与色板</span>
             </div>
             <figcaption class="figure-cap"><span><strong>风格语汇拆解展板 (FL-02)</strong> — 古典构筑立面、材质基因色板与节能剖面</span><small>A3 横版</small></figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/villa_fr/board_03_3d_views.jpg" data-group="villa-fr" data-title="富源半山雅墅 · 法式古典对称庄园 1:1 三维实景与日照阴影图 (FL-03)" data-sub="基于 Build_French_In_SketchUp.rb 生成，对接 Lumion 12 渲染底模">
-              <img src="assets/images/villa_fr/board_03_3d_views.jpg" alt="法式古典庄园3D多角度实景图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/villa_fr/board_03_3d_views.webp" alt="法式古典庄园3D多角度实景图" />
               <span class="figure-badge">SHEET FL-03 · 法式 3D 实景表现</span>
             </div>
             <figcaption class="figure-cap">
@@ -819,7 +831,7 @@
         <div class="proj-hero-grid">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/plaza/render_01_aerial.jpg" data-group="plaza-renders" data-title="《环韵 · 城角绿核》东南向整体鸟瞰全景" data-sub="城绿交融的全景空间格局 · 东南林荫降噪缓冲、西北向既有工业建筑群开放对话">
-              <img src="assets/images/plaza/render_01_aerial.jpg" alt="环韵城角绿核整体鸟瞰图" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/plaza/render_01_aerial.webp" alt="环韵城角绿核整体鸟瞰图" />
               <span class="figure-badge">VIEW 01 · 东南向整体鸟瞰全景</span>
             </div>
             <figcaption class="figure-cap">
@@ -862,7 +874,7 @@
           <div id="plaza-sheet-pills" class="map-pills"></div>
           <div class="deck-stage">
             <div id="plaza-deck-zoom" class="deck-img-box" title="点击进入 400% 高清画廊放大镜">
-              <img id="plaza-deck-img" src="assets/images/plaza/sheet_2_1_plan.jpg" alt="环韵城角绿核专项展板" />
+              <img loading="lazy" decoding="async" id="plaza-deck-img" src="assets/thumbs/images/plaza/sheet_2_1_plan.webp" alt="环韵城角绿核专项展板" />
             </div>
             <div class="deck-info">
               <div id="plaza-deck-meta" class="deck-meta">SPECIALIST SHEET 01 / 08</div>
@@ -877,14 +889,14 @@
         <div class="gallery-2">
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/plaza/render_02_day.jpg" data-group="plaza-renders" data-title="VIEW 02 · 东南台地入口与环翠木韵休憩廊（日景透视）" data-sub="浅灰荔枝面与深灰火烧面花岗岩拼缝清晰，弧形菠萝格木坐凳结合台地草阶营造全龄林荫活力场域">
-              <img src="assets/images/plaza/render_02_day.jpg" alt="核心节点日景透视" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/plaza/render_02_day.webp" alt="核心节点日景透视" />
               <span class="figure-badge">VIEW 02 · 日景近人尺度透视</span>
             </div>
             <figcaption class="figure-cap"><span><strong>东南台地草阶与环翠木韵休憩廊</strong> — 全龄林荫社交场域</span><small>菠萝格木 × 花岗岩</small></figcaption>
           </figure>
           <figure class="figure-card">
             <div class="figure-img-wrap" data-lightbox="assets/images/plaza/render_03_dusk.jpg" data-group="plaza-renders" data-title="VIEW 03 · 镜面叠水雕塑池与文化灯柱（黄昏夜景透视）" data-sub="180mm 黑金沙镜面水池倒映晚霞与 +5.800 双翼地标雕塑，坐凳挑口暗藏暖白 LED 洗脚灯带与东侧镂空灯柱交相辉映">
-              <img src="assets/images/plaza/render_03_dusk.jpg" alt="镜面水景与灯柱黄昏透视" />
+              <img loading="lazy" decoding="async" src="assets/thumbs/images/plaza/render_03_dusk.webp" alt="镜面水景与灯柱黄昏透视" />
               <span class="figure-badge">VIEW 03 · 黄昏镜面水景与灯光透视</span>
             </div>
             <figcaption class="figure-cap"><span><strong>中央镜面叠水雕塑池与韵律灯柱</strong> — 夜间温馨倒影光影</span><small>IP67 暗藏洗脚灯带</small></figcaption>
@@ -921,7 +933,7 @@
         <!-- Board 1 -->
         <article class="board-card" data-cat="a0">
           <div class="board-thumb" data-lightbox="assets/images/shui/board_a0_01.jpg" data-group="all-boards" data-title="A0 展板 01/02 · 《山湖叠韵 · 洄澜书境》方案总平与场地分析" data-sub="1189 × 841 mm · 双栏非对称网格 · 深蓝页眉 + 指标表 + 4 宫格分析 + 1:500 总平 + 鸟瞰">
-            <img src="assets/images/shui/board_a0_01.jpg" alt="A0展板 01" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/shui/board_a0_01.webp" alt="A0展板 01" loading="lazy" />
             <span class="board-size-pill">A0 · 1189×841mm</span>
           </div>
           <div class="board-body">
@@ -940,7 +952,7 @@
         <!-- Board 2 -->
         <article class="board-card" data-cat="a0">
           <div class="board-thumb" data-lightbox="assets/images/shui/board_a0_02.jpg" data-group="all-boards" data-title="A0 展板 02/02 · 《山湖叠韵 · 洄澜书境》专项配置与效果表现" data-sub="1189 × 841 mm · 上中下三段式叙事：4 专项图谱 + 4 剖立面详图 + 3 节点透视">
-            <img src="assets/images/shui/board_a0_02.jpg" alt="A0展板 02" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/shui/board_a0_02.webp" alt="A0展板 02" loading="lazy" />
             <span class="board-size-pill">A0 · 1189×841mm</span>
           </div>
           <div class="board-body">
@@ -959,7 +971,7 @@
         <!-- Board 3 -->
         <article class="board-card" data-cat="plan">
           <div class="board-thumb" data-lightbox="assets/images/villa_cn/board_01_masterplan.jpg" data-group="all-boards" data-title="A3 图号 LD-01 · 富源半山雅墅新中式景观总平面图" data-sub="420 × 297 mm · 1:150 · 规范工程图框 + 右侧深青色图签栏 + 16 节点精准引线">
-            <img src="assets/images/villa_cn/board_01_masterplan.jpg" alt="LD-01 总平面图" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/villa_cn/board_01_masterplan.webp" alt="LD-01 总平面图" loading="lazy" />
             <span class="board-size-pill">A3 · LD-01</span>
           </div>
           <div class="board-body">
@@ -978,7 +990,7 @@
         <!-- Board 4 -->
         <article class="board-card" data-cat="plan">
           <div class="board-thumb" data-lightbox="assets/images/villa_fr/board_01_masterplan.jpg" data-group="all-boards" data-title="A3 图号 FL-01 · 法式古典对称庄园景观设计总平面图" data-sub="420 × 297 mm · 1:150 · 与 LD-01 统一工程图签模板，突出法式十字轴线与刺绣模纹">
-            <img src="assets/images/villa_fr/board_01_masterplan.jpg" alt="FL-01 法式总平面图" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/villa_fr/board_01_masterplan.webp" alt="FL-01 法式总平面图" loading="lazy" />
             <span class="board-size-pill">A3 · FL-01</span>
           </div>
           <div class="board-body">
@@ -997,7 +1009,7 @@
         <!-- Board 5 -->
         <article class="board-card" data-cat="analysis">
           <div class="board-thumb" data-lightbox="assets/images/villa_cn/board_02_analysis.jpg" data-group="all-boards" data-title="A3 图号 LD-02 · 场地微气候与功能流线推导分析图" data-sub="420 × 297 mm · 模块化四宫格信息图表设计">
-            <img src="assets/images/villa_cn/board_02_analysis.jpg" alt="LD-02 分析图" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/villa_cn/board_02_analysis.webp" alt="LD-02 分析图" loading="lazy" />
             <span class="board-size-pill">A3 · LD-02</span>
           </div>
           <div class="board-body">
@@ -1016,7 +1028,7 @@
         <!-- Board 6 -->
         <article class="board-card" data-cat="analysis">
           <div class="board-thumb" data-lightbox="assets/images/villa_fr/board_02_analysis.jpg" data-group="all-boards" data-title="A3 图号 FL-02 · 法式古典风格特征解析与微气候耦合展板" data-sub="420 × 297 mm · 包含喷泉立面、八角亭细部、铺装大样与材质基因色板">
-            <img src="assets/images/villa_fr/board_02_analysis.jpg" alt="FL-02 法式风格推导展板" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/villa_fr/board_02_analysis.webp" alt="FL-02 法式风格推导展板" loading="lazy" />
             <span class="board-size-pill">A3 · FL-02</span>
           </div>
           <div class="board-body">
@@ -1035,7 +1047,7 @@
         <!-- Board 7 -->
         <article class="board-card" data-cat="render3d">
           <div class="board-thumb" data-lightbox="assets/images/villa_cn/board_03_3d_views.jpg" data-group="all-boards" data-title="A3 图号 LD-03 · 新中式 1:1 三维模型与微气候日照实测图" data-sub="420 × 297 mm · 四视角统一深色图头与半透明注解条排版">
-            <img src="assets/images/villa_cn/board_03_3d_views.jpg" alt="LD-03 3D实景展板" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/villa_cn/board_03_3d_views.webp" alt="LD-03 3D实景展板" loading="lazy" />
             <span class="board-size-pill">A3 · LD-03</span>
           </div>
           <div class="board-body">
@@ -1054,7 +1066,7 @@
         <!-- Board 8 -->
         <article class="board-card" data-cat="render3d">
           <div class="board-thumb" data-lightbox="assets/images/villa_fr/board_03_3d_views.jpg" data-group="all-boards" data-title="A3 图号 FL-03 · 法式古典对称庄园 1:1 三维实景与日照阴影图" data-sub="420 × 297 mm · 西南全景 / 东南门庭 / 中心喷泉西晒实测 / 西北秘密花园">
-            <img src="assets/images/villa_fr/board_03_3d_views.jpg" alt="FL-03 法式3D展板" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/villa_fr/board_03_3d_views.webp" alt="FL-03 法式3D展板" loading="lazy" />
             <span class="board-size-pill">A3 · FL-03</span>
           </div>
           <div class="board-body">
@@ -1073,7 +1085,7 @@
         <!-- Board 9 (Plaza Masterplan) -->
         <article class="board-card" data-cat="plan">
           <div class="board-thumb" data-lightbox="assets/images/plaza/sheet_2_1_plan.jpg" data-group="all-boards" data-title="4:3 图号 01/03 · 《环韵 · 城角绿核》城市广场总平面图与八大节点索引" data-sub="1:500 · 叠加航拍底图与周边钢结构建筑群关系，右侧清晰排布 3 主 5 次节点名录">
-            <img src="assets/images/plaza/sheet_2_1_plan.jpg" alt="环韵城角绿核总平面图" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/plaza/sheet_2_1_plan.webp" alt="环韵城角绿核总平面图" loading="lazy" />
             <span class="board-size-pill">4:3 · 01/03</span>
           </div>
           <div class="board-body">
@@ -1091,7 +1103,7 @@
         <!-- Board 10 (Plaza Paving 1:10 Details) -->
         <article class="board-card" data-cat="analysis">
           <div class="board-thumb" data-lightbox="assets/images/plaza/sheet_3_2_paving.jpg" data-group="all-boards" data-title="A3 图号 02/05 · 《环韵 · 城角绿核》铺装专项与三幅 1:10 施工构造详图" data-sub="420 × 297 mm · P1–P5 铺装模数布置 + 花岗岩/透水砖盲管/弧形坐凳 1:10 剖面做法">
-            <img src="assets/images/plaza/sheet_3_2_paving.jpg" alt="铺装专项与1:10构造详图" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/plaza/sheet_3_2_paving.webp" alt="铺装专项与1:10构造详图" loading="lazy" />
             <span class="board-size-pill">A3 · 1:10 详图</span>
           </div>
           <div class="board-body">
@@ -1109,7 +1121,7 @@
         <!-- Board 11 (Plaza Furniture 1:20 Details) -->
         <article class="board-card" data-cat="analysis">
           <div class="board-thumb" data-lightbox="assets/images/plaza/sheet_3_3_furniture.jpg" data-group="all-boards" data-title="A3 图号 03/05 · 《环韵 · 城角绿核》景观小品专项平立剖详图" data-sub="420 × 297 mm · 弧形木质坐凳廊架（1:50/1:20）与东侧韵律文化灯柱（1:20）内部构造">
-            <img src="assets/images/plaza/sheet_3_3_furniture.jpg" alt="景观小品专项平立剖详图" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/plaza/sheet_3_3_furniture.webp" alt="景观小品专项平立剖详图" loading="lazy" />
             <span class="board-size-pill">A3 · 1:20 详图</span>
           </div>
           <div class="board-body">
@@ -1127,7 +1139,7 @@
         <!-- Board 12 (Plaza Final Summary) -->
         <article class="board-card" data-cat="analysis">
           <div class="board-thumb" data-lightbox="assets/images/plaza/sheet_final_summary.jpg" data-group="all-boards" data-title="A3 定稿汇总 · 《环韵 · 城角绿核》城市广场专项设计与效果图总板" data-sub="420 × 297 mm · 四象限高密度整合植物名录、1:10 构造详图、整体鸟瞰及节点实景">
-            <img src="assets/images/plaza/sheet_final_summary.jpg" alt="环韵城角绿核A3定稿总板" loading="lazy" />
+            <img decoding="async" src="assets/thumbs/images/plaza/sheet_final_summary.webp" alt="环韵城角绿核A3定稿总板" loading="lazy" />
             <span class="board-size-pill">A3 · 定稿总板</span>
           </div>
           <div class="board-body">

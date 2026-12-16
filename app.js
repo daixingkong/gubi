@@ -136,12 +136,19 @@ const CAD_DRAWINGS = [
   }
 ];
 
+/* Helper: map original asset path to lightweight WebP preview path */
+function toThumb(path) {
+  if (!path || path.startsWith('assets/thumbs/')) return path;
+  return path.replace(/^assets\//, 'assets/thumbs/').replace(/\.(jpg|jpeg|png)$/i, '.webp');
+}
+
 const SU_MODELS = [
   {
     id: 'villa_cn',
     title: '富源半山雅墅 · 新中式 1:1 实景漫游',
     badge: 'SU + WebGL2 实时阴影',
-    desc: '支持冬至 41.0° / 夏至 87.9° / 夏季午后西晒 32° 实时阴影校核、6 个预设机位、冬季落叶态与 16 个节点空间标注开关。',
+    desc: '支持冬至 41.0° / 夏至 87.9° / 夏季午后西晒 32° 实时阴影校核、6 个预设机位、冬季落叶态与 16 节点标注开关。',
+    preview: 'assets/thumbs/images/villa_cn/board_03_3d_views.webp',
     url: 'assets/interactive/villa_cn_3d.html'
   },
   {
@@ -149,6 +156,7 @@ const SU_MODELS = [
     title: '曲水茶院 · 建筑 1:1 三维模型',
     badge: '43 构件 · 24,618 三角面',
     desc: '完整建筑柱网、双坡屋面、滨水木栈道与天光水庭院三维模型，支持材质实体 / SU 白模推敲 / 结构线框与逐构件隐藏检视。',
+    preview: 'assets/thumbs/images/chashi/render_01_lakeside.webp',
     url: 'assets/interactive/chashi_3d.html'
   },
   {
@@ -156,6 +164,7 @@ const SU_MODELS = [
     title: '富源半山雅墅 · 法式古典庄园 SU 模型',
     badge: '24 构件 · Ruby 参数化生成',
     desc: '三层圆形喷泉、八角古典穹顶茶亭、罗马柱紫藤拱廊、修剪绿篱墙与塔柏树阵 1:1 模型，支持材质 / 白模 / 线框实时切换。',
+    preview: 'assets/thumbs/images/villa_fr/board_03_3d_views.webp',
     url: 'assets/interactive/villa_fr_3d.html'
   }
 ];
@@ -294,18 +303,31 @@ function initScrollProgress() {
   const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
   const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
+  // GPU-composited scroll progress throttled via requestAnimationFrame (zero reflow)
+  let ticking = false;
   window.addEventListener('scroll', () => {
-    const h = document.documentElement;
-    const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
-    bar.style.width = pct + '%';
-
-    let current = '';
-    const y = window.scrollY + 140;
-    sections.forEach(sec => {
-      if (sec.offsetTop <= y) current = '#' + sec.id;
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement;
+      const ratio = Math.min(1, Math.max(0, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      ticking = false;
     });
-    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
   }, { passive: true });
+
+  // Use IntersectionObserver instead of querying offsetTop on every scroll tick
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const id = '#' + en.target.id;
+          navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-22% 0px -65% 0px', threshold: 0 });
+    sections.forEach(sec => io.observe(sec));
+  }
 }
 
 /* ==========================================================================
@@ -359,7 +381,7 @@ function renderCadState() {
   document.getElementById('btn-cad-mode-col').classList.toggle('active', cadShowColor);
 
   const imgEl = document.getElementById('cad-main-img');
-  imgEl.src = cadShowColor ? d.colorImg : d.blueprintImg;
+  imgEl.src = toThumb(cadShowColor ? d.colorImg : d.blueprintImg);
   imgEl.alt = d.title;
 
   document.getElementById('cad-vp-meta').textContent = `${d.project}  |  ${d.dim}  |  SCALE ${d.scale}`;
@@ -394,32 +416,69 @@ function renderCadState() {
 }
 
 /* ==========================================================================
-   SKETCHUP 3D WORKSHOP
+   SKETCHUP 3D WORKSHOP (CLICK-TO-LAUNCH FOR ZERO IDLE GPU LOAD)
    ========================================================================== */
 let currentSuIdx = 0;
+let suActive = false;
 
 function initSuWorkshop() {
   const tabs = document.querySelectorAll('.su-tab');
   const frame = document.getElementById('su-iframe');
   const lbl = document.getElementById('su-stage-label');
   const fsBtn = document.getElementById('btn-su-fullscreen');
+  const stopBtn = document.getElementById('btn-su-stop');
+  const cover = document.getElementById('su-cover');
+  const coverBg = document.getElementById('su-cover-bg');
+  const coverTitle = document.getElementById('su-cover-title');
+  const coverDesc = document.getElementById('su-cover-desc');
+  const launchBtn = document.getElementById('btn-su-launch');
 
-  function selectSu(idx) {
+  function updateCover(m) {
+    coverBg.src = m.preview;
+    coverTitle.textContent = m.title;
+    coverDesc.textContent = m.desc;
+  }
+
+  function launchCurrent() {
+    const m = SU_MODELS[currentSuIdx];
+    suActive = true;
+    cover.classList.add('hidden');
+    frame.src = m.url;
+    if (stopBtn) stopBtn.style.display = 'inline-block';
+    lbl.textContent = `运行中：${m.title} — ${m.desc}`;
+  }
+
+  function stopSu() {
+    suActive = false;
+    frame.src = 'about:blank';
+    cover.classList.remove('hidden');
+    if (stopBtn) stopBtn.style.display = 'none';
+    const m = SU_MODELS[currentSuIdx];
+    lbl.textContent = `待机省电模式（点击下方启动 3D）：${m.title}`;
+  }
+
+  function selectSu(idx, autoLaunch) {
     currentSuIdx = idx;
     const m = SU_MODELS[idx];
     tabs.forEach((t, i) => t.classList.toggle('active', i === idx));
-    frame.src = m.url;
-    lbl.textContent = `${m.title} — ${m.desc}`;
+    updateCover(m);
+    if (autoLaunch || suActive) {
+      launchCurrent();
+    } else {
+      lbl.textContent = `待机省电模式（点击下方启动 3D）：${m.title}`;
+    }
   }
 
-  tabs.forEach((tab, idx) => tab.addEventListener('click', () => selectSu(idx)));
+  tabs.forEach((tab, idx) => tab.addEventListener('click', () => selectSu(idx, true)));
+  if (launchBtn) launchBtn.addEventListener('click', launchCurrent);
+  if (stopBtn) stopBtn.addEventListener('click', stopSu);
   fsBtn.addEventListener('click', () => {
     const m = SU_MODELS[currentSuIdx];
     openStudioModal(m.title, m.url);
   });
 
-  // Load first model immediately
-  selectSu(0);
+  // Initial lightweight standby state (no WebGL context until user clicks)
+  selectSu(0, false);
 }
 
 /* ==========================================================================
@@ -443,7 +502,7 @@ function initShuiAnalysisDeck() {
     cur = idx;
     const m = SHUI_MAPS[idx];
     pillsEl.querySelectorAll('.map-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
-    imgEl.src = m.img;
+    imgEl.src = toThumb(m.img);
     imgEl.alt = m.title;
     metaEl.textContent = `ANALYSIS SHEET ${m.key} / 10  ·  ${m.meta}`;
     titleEl.textContent = m.title;
@@ -483,7 +542,7 @@ function initPlazaSheetsDeck() {
     cur = idx;
     const s = PLAZA_SHEETS[idx];
     pillsEl.querySelectorAll('.map-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
-    imgEl.src = s.img;
+    imgEl.src = toThumb(s.img);
     imgEl.alt = s.title;
     metaEl.textContent = `SPECIALIST SHEET ${s.key} / 08  ·  ${s.meta}`;
     titleEl.textContent = s.title;
@@ -540,13 +599,13 @@ function initDualStyleCompare() {
       document.querySelectorAll('[data-cmp-mode]').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       if (btn.dataset.cmpMode === 'plan') {
-        imgLeft.src = 'assets/images/villa_cn/board_01_masterplan.jpg';
-        imgRight.src = 'assets/images/villa_fr/board_01_masterplan.jpg';
+        imgLeft.src = toThumb('assets/images/villa_cn/board_01_masterplan.jpg');
+        imgRight.src = toThumb('assets/images/villa_fr/board_01_masterplan.jpg');
         lblLeft.textContent = '方案 A · 新中式自然山居总平 (LD-01)';
         lblRight.textContent = '方案 B · 法式古典对称庄园总平 (FL-01)';
       } else {
-        imgLeft.src = 'assets/images/villa_cn/board_03_3d_views.jpg';
-        imgRight.src = 'assets/images/villa_fr/board_03_3d_views.jpg';
+        imgLeft.src = toThumb('assets/images/villa_cn/board_03_3d_views.jpg');
+        imgRight.src = toThumb('assets/images/villa_fr/board_03_3d_views.jpg');
         lblLeft.textContent = '方案 A · 新中式 3D 日照实测 (LD-03)';
         lblRight.textContent = '方案 B · 法式庄园 3D 实景 (FL-03)';
       }
