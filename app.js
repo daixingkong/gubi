@@ -223,6 +223,57 @@ const SHUI_MAPS = [
   }
 ];
 
+const PLAZA_SHEETS = [
+  {
+    key: '01', label: '2-1 总平面图', title: '城市广场总平面图与八大节点索引（1:500）',
+    meta: '一核 · 一轴 · 两带 · 3主5次8大节点 · 2主3次出入口',
+    img: 'assets/images/plaza/sheet_2_1_plan.jpg',
+    desc: '场地位于城市主干道交叉口与西北钢结构建筑群交汇处，采用“东南林荫缓冲降噪、西北开放共享对话”策略，以中央椭圆镜面水景雕塑广场为核心，衔接环翠木韵休憩廊与东侧文化长廊。'
+  },
+  {
+    key: '02', label: '2-2 功能与交通', title: '六大功能分区与三级无障碍交通流线分析',
+    meta: '动态活力核 → 静态林荫休憩环 → 生态缓冲外带 · 人车分流',
+    img: 'assets/images/plaza/sheet_2_2_analysis.jpg',
+    desc: '由内向外形成三级圈层功能递进；外围市政车行与内部纯步行系统严格人车分流，构建一级主轴（4–6m）、二级外环漫步道（2.5–3.5m）与三级生态穿行小径（1.5m）无障碍慢行网。'
+  },
+  {
+    key: '03', label: '2-3 节点与构思', title: '主次景观节点视线分析与四步构思推演',
+    meta: '主景观轴线（东南门户—核心雕塑—西北展演界面）· 海绵微地形',
+    img: 'assets/images/plaza/sheet_2_3_concept.jpg',
+    desc: '四步图文推演清晰展示场地文脉回应、向心骨架生成、人车分流组织与微地形雨水花园滞蓄策略，串联合抱式弧形木廊与 3 主 5 次共 8 处主题节点。'
+  },
+  {
+    key: '04', label: '3-1 植物专项', title: '复层乔灌草植物种植专项设计与名录表',
+    meta: '49 株骨干乔木（榉树/银杏/香樟/染井吉野樱）· 四季季相交替',
+    img: 'assets/images/plaza/sheet_3_1_planting.jpg',
+    desc: '外围香樟密植隔噪滞尘，弧廊周边配榉树、银杏形成林荫微气候，东侧长廊列植染井吉野樱，下层结合无尽夏绣球、玉簪、细叶芒与西南黄菖蒲雨水花园，达成四季有景。'
+  },
+  {
+    key: '05', label: '3-2 铺装与 1:10 详图', title: '广场铺装专项布置与三幅 1:10 建筑构造剖面详图',
+    meta: 'P1–P5 模数石材/菠萝格木/高透水砖 · DN100 穿孔渗排盲管',
+    img: 'assets/images/plaza/sheet_3_2_paving.jpg',
+    desc: '清晰划分浅灰荔枝面花岗岩、深灰火烧面嵌边、菠萝格防腐木、生态透水砖及人字纹防滑石材 5 类铺装，配套 3 幅 1:10 施工级构造剖面详图，涵盖基层压实、透水蓄水与坐凳收边做法。'
+  },
+  {
+    key: '06', label: '3-3 小品平立剖 1:20', title: '弧形木质休憩廊与韵律文化灯柱平立剖详图',
+    meta: '控制半径 R=18500mm · 105° 人体工学靠背 · 6.0m 模数灯柱 12 组',
+    img: 'assets/images/plaza/sheet_3_3_furniture.jpg',
+    desc: '深化两大核心定制小品：弧形菠萝格木坐凳配 105° 靠背与挑口暗藏 IP67 暖白 LED 洗脚灯带；东侧 2.4m 镂空氟碳铝板文化灯柱（380×380mm）内置磨砂亚克力匀光罩，附 1:50/1:20 平立剖构造图。'
+  },
+  {
+    key: '07', label: '3-4 核心水景 1:50', title: '中央椭圆镜面叠水雕塑池专项设计与全断面剖面',
+    meta: '长轴 14600mm × 短轴 9800mm · 180mm 安全浅水 · 旱/湿双模式',
+    img: 'assets/images/plaza/sheet_3_4_water.jpg',
+    desc: '中央 +5.800 拉丝不锈钢/仿铜双翼地标雕塑坐落于微地形苔石草岛，四周环绕 180mm 镜面浅水池（C30 P6 抗渗混凝土 + 4mm SBS 防水），配地埋闭式循环净化井，支持夏季降温与冬季枯山水双模式切换。'
+  },
+  {
+    key: '08', label: 'A3 定稿汇总展板', title: '《环韵 · 城角绿核》A3 横屏定稿汇总展板',
+    meta: '420 × 297 mm · 植物种植 + 铺装 1:10 详图 + 鸟瞰与节点效果',
+    img: 'assets/images/plaza/sheet_final_summary.jpg',
+    desc: '单张 A3 横屏高密度整合植物名录、铺装构造详图、整体鸟瞰及近人尺度透视，展示清晰的模块化网格排版与工程深化表达能力。'
+  }
+];
+
 /* ==========================================================================
    INITIALIZATION
    ========================================================================== */
@@ -231,6 +282,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCadLab();
   initSuWorkshop();
   initShuiAnalysisDeck();
+  initPlazaSheetsDeck();
   initDualStyleCompare();
   initBoardFilters();
   initLightbox();
@@ -408,6 +460,46 @@ function initShuiAnalysisDeck() {
   });
 
   renderMap(0);
+}
+
+/* ==========================================================================
+   PROJECT 05 — 8-BOARD URBAN PLAZA SPECIALIST DECK
+   ========================================================================== */
+function initPlazaSheetsDeck() {
+  const pillsEl = document.getElementById('plaza-sheet-pills');
+  if (!pillsEl) return;
+
+  let cur = 0;
+  pillsEl.innerHTML = PLAZA_SHEETS.map((s, i) => `
+    <button class="map-pill ${i === 0 ? 'active' : ''}" data-idx="${i}">${s.label}</button>
+  `).join('');
+
+  const imgEl = document.getElementById('plaza-deck-img');
+  const metaEl = document.getElementById('plaza-deck-meta');
+  const titleEl = document.getElementById('plaza-deck-title');
+  const descEl = document.getElementById('plaza-deck-desc');
+
+  function renderSheet(idx) {
+    cur = idx;
+    const s = PLAZA_SHEETS[idx];
+    pillsEl.querySelectorAll('.map-pill').forEach((b, i) => b.classList.toggle('active', i === idx));
+    imgEl.src = s.img;
+    imgEl.alt = s.title;
+    metaEl.textContent = `SPECIALIST SHEET ${s.key} / 08  ·  ${s.meta}`;
+    titleEl.textContent = s.title;
+    descEl.textContent = s.desc;
+  }
+
+  pillsEl.querySelectorAll('.map-pill').forEach(btn => {
+    btn.addEventListener('click', () => renderSheet(+btn.dataset.idx));
+  });
+
+  document.getElementById('plaza-deck-zoom').addEventListener('click', () => {
+    const items = PLAZA_SHEETS.map(s => ({ src: s.img, title: s.title, sub: s.meta }));
+    openLightboxGallery(items, cur);
+  });
+
+  renderSheet(0);
 }
 
 /* ==========================================================================
